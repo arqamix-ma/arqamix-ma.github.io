@@ -1935,7 +1935,8 @@ window.App = (function () {
     },
     email: { ar: 'البريد الإلكتروني', fr: 'Adresse e-mail', en: 'Email address' },
     emailErr: { ar: 'اكتب بريدا إلكترونيا صحيحا', fr: 'Écris une adresse e-mail valide', en: 'Write a valid email address' },
-    tSchoolPh: { ar: 'اسم المؤسسة التي تدرّس بها', fr: 'Ton établissement', en: 'Your school' },
+    tSchoolOpt: { ar: 'مؤسساتك (اختياري)', fr: 'Établissement(s) (facultatif)', en: 'School(s) (optional)' },
+    tSchoolPh: { ar: 'اسم مؤسستك', fr: 'Ton établissement', en: 'Your school' },
     or: { ar: 'أو', fr: 'ou', en: 'or' },
     independent: { ar: 'أستاذ مستقل', fr: 'Professeur indépendant', en: 'Independent teacher' },
     tSchoolErr: { ar: 'اكتب اسم مؤسستك أو اختر «أستاذ مستقل»', fr: 'Écris ton établissement ou choisis « Professeur indépendant »', en: 'Write your school or choose “Independent teacher”' },
@@ -2447,7 +2448,7 @@ window.App = (function () {
     wlOk: { ar: 'رائع! 👍', fr: 'Super ! 👍', en: 'Great! 👍' },
   };
   App.lang = 'ar';
-  App.VERSION = 'v1 (معاينة)';
+  App.VERSION = '2.0.2';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
   App.t = function (key) { const e = T[key]; return e ? (e[App.lang] || e.ar) : key; };
   /* لغة الواجهة التي اختارها اللاعب. App.lang قد تختلف عنها مؤقتا داخل شاشات مادة لغتها ثابتة (العربية، الفرنسية) */
   App.uiLang = 'ar';
@@ -2564,6 +2565,13 @@ window.App = (function () {
       d.querySelector('.d-stay').onclick = () => { d.remove(); if (o.onStay) o.onStay(); };
       d.querySelector('.d-go').onclick = () => { d.remove(); o.onGo(); };
       document.body.appendChild(d);
+    },
+    /* سطر مؤسسة الأستاذ: المستقل يقدر يكتب مؤسسة (ولا بزاف) ولا يخليها خاوية */
+    schoolLine(o, short) {
+      const s = String((o && o.school) || '').trim();
+      if (!(o && o.indep)) return s;
+      const w = App.t(short ? 'independentShort' : 'independent');
+      return s ? w + ' · ' + s : w;
     },
     /* نسخ نص إلى الحافظة، ثم ok() */
     copy(text, ok) {
@@ -3021,7 +3029,7 @@ window.App = (function () {
           body: JSON.stringify({ service_id: M.service, template_id: M.template, user_id: M.key, template_params: { email: mail, passcode: code, time } }) });
       } catch (e) { throw new Error('net'); }
       if (r.status === 429) throw new Error('rate');
-      if (!r.ok) throw new Error('mail');
+      if (!r.ok) { const e = new Error('mail'); e.detail = r.status + ' ' + String(await r.text().catch(() => '')).slice(0, 140); throw e; }   // سبب الرفض كيما قالو EmailJS
       mailCode = { code, mail, exp, bad: 0 };   // الرمز الجديد يلغي القديم
       return { exp };
     },
@@ -3037,7 +3045,7 @@ window.App = (function () {
     /* حساب الأستاذ بعد التحقق: ينتظر موافقة الإدارة */
     async sendTeacherAccount(data) {
       const acc = await App.fire.create(), B = await App.fire.init();
-      const doc = { role: 'teacher', code: acc.code, name: data.name, mail: data.mail, school: data.indep ? '' : data.school, indep: !!data.indep, status: 'pending', created: Date.now() };
+      const doc = { role: 'teacher', code: acc.code, name: data.name, mail: data.mail, school: data.school || '', indep: !!data.indep, status: 'pending', created: Date.now() };
       await codes(B.db).doc(acc.code).set({ uid: acc.uid, role: 'teacher', name: data.name, school: doc.school, indep: doc.indep, ok: false });
       await users(B.db).doc(acc.uid).set(doc);
       App.store.set('teacherAccount', Object.assign({ at: Date.now() }, doc, { secret: acc.secret, uid: acc.uid }));
@@ -4961,7 +4969,6 @@ window.App = (function () {
             '<input id="ti-school" type="text" maxlength="80" placeholder="' + t('tSchoolPh') + '"></div>' +
           '<div class="ui-err" id="e-school"></div>' +
 
-          '<div class="ui-or">' + t('or') + '</div>' +
           '<label class="ui-check" id="ti-indep-l"><input type="checkbox" id="ti-indep"><span class="box"></span>' + t('independent') + '</label>' +
 
           '<button class="ui-btn ti-save" disabled>' + t('saveContinue') + '</button>' +
@@ -4970,7 +4977,7 @@ window.App = (function () {
       const $ = s => el.querySelector(s);
       const mail = $('#ti-mail'), sch = $('#ti-school'), ind = $('#ti-indep'), save = $('.ti-save');
       mail.value = d.mail || '';
-      sch.value = d.indep ? '' : (d.school || '');
+      sch.value = d.school || '';
       ind.checked = !!d.indep;
 
       function setErr(name, msg) {
@@ -4981,16 +4988,15 @@ window.App = (function () {
       }
       function refresh() {
         $('#ti-indep-l').classList.toggle('on', ind.checked);
-        sch.disabled = ind.checked;
-        $('#f-school').classList.toggle('off', ind.checked);
+        sch.placeholder = t(ind.checked ? 'tSchoolOpt' : 'tSchoolPh');   // المستقل: المؤسسة اختيارية
         save.disabled = !(mail.value.trim().length >= 5 && (ind.checked || sch.value.trim().length >= 2));
       }
       function draft() {
-        return { mail: mail.value.trim().toLowerCase(), school: ind.checked ? '' : sch.value.trim().replace(/\s+/g, ' '), indep: ind.checked };
+        return { mail: mail.value.trim().toLowerCase(), school: sch.value.trim().replace(/\s+/g, ' '), indep: ind.checked };
       }
       mail.addEventListener('input', () => { setErr('mail'); refresh(); });
       sch.addEventListener('input', () => { setErr('school'); refresh(); });
-      ind.addEventListener('change', () => { if (ind.checked) { sch.value = ''; setErr('school'); } refresh(); });
+      ind.addEventListener('change', () => { setErr('school'); refresh(); });
 
       $('.ui-back').addEventListener('click', () => { App.store.set('teacherDraft', draft()); App.go('signup'); });
       save.addEventListener('click', () => {
@@ -5080,7 +5086,7 @@ window.App = (function () {
         }).catch(e => {
           expEl.textContent = '';
           const m = e && e.message;
-          err.textContent = t(m === 'rate' ? 'mailRate' : m === 'net' ? 'netErr' : 'mailErr');
+          err.textContent = t(m === 'rate' ? 'mailRate' : m === 'net' ? 'netErr' : 'mailErr') + (e && e.detail ? ' [' + e.detail + ']' : '');   // السبب التقني باش نعرفو المشكل
           clearTimeout(timer); re.disabled = false; re.textContent = t('resend');   // يمكنه المحاولة مجددا مباشرة
         });
       }
@@ -5169,7 +5175,7 @@ window.App = (function () {
     mount(el) {
       const a = App.store.get('teacherAccount') || {};
       view(el, { title: App.t('signupTeacher'), step: 4, h2: App.t('tWaitTitle'), text: App.t('tWaitText'),
-        name: a.name, line: (a.indep ? App.t('independentShort') : (a.school || '')) + ' · ' + (a.mail || ''), key: 'teacherAccount', code: a.code, secret: a.secret });
+        name: a.name, line: App.ui.schoolLine(a, true) + ' · ' + (a.mail || ''), key: 'teacherAccount', code: a.code, secret: a.secret });
     },
     unmount() { if (stop) stop(); stop = null; }
   });
@@ -5230,7 +5236,7 @@ window.App = (function () {
       if (tch && !(prm && prm.game)) { App.teacherHome(el); return; }
       const pw = App.rules.power(p.wins, p.losses);
       const acc = App.store.get('teacherAccount') || {};
-      const lv = tch ? (acc.indep || p.indep ? t('independentShort') : (acc.school || p.school || '')) : (App.t('levels')[(p.level || 1) - 1] || '');
+      const lv = tch ? App.ui.schoolLine({ indep: acc.indep || p.indep, school: acc.school || p.school }, true) : (App.t('levels')[(p.level || 1) - 1] || '');
       el.innerHTML = (tch ? '<button class="ui-back" aria-label="back"></button>' : '') +
         '<div class="hm-top">' +
           '<button class="hm-ic hm-set" aria-label="settings"><img alt="" src="' + A.icSettings + '"></button>' +
@@ -7177,7 +7183,7 @@ window.App = (function () {
         '<button class="th-big stat"><span class="ic"><img alt="" src="' + A().navStats + '"></span><span class="tx"><b>' + t('tStats') + '</b><small class="th-sum">…</small></span><i class="go"></i></button>' +
       '</div>';
     el.querySelector('.th-name').textContent = p.name || acc.name || '';
-    el.querySelector('.th-sch span').textContent = acc.indep || p.indep ? t('independentShort') : (acc.school || p.school || '');
+    el.querySelector('.th-sch span').textContent = App.ui.schoolLine({ indep: acc.indep || p.indep, school: acc.school || p.school }, true);
     const cb = el.querySelector('.th-code');
     cb.addEventListener('click', () => App.ui.copy(code, () => { cb.classList.add('done'); cb.querySelector('b').textContent = t('cxCopied'); setTimeout(() => { cb.classList.remove('done'); cb.querySelector('b').textContent = code; }, 1400); }));
     el.querySelector('.game').addEventListener('click', () => App.go('home', { game: true }));
@@ -7461,7 +7467,7 @@ window.App = (function () {
       el.classList.add('form');
       const A = window.ASSETS, t = App.t, p = App.duel.prof(), tch = p.role === 'teacher';
       const acc = App.store.get('teacherAccount') || {}, code = App.duel.myCode(), f = App.me.facts(p);
-      const indep = !!(acc.indep || p.indep), school = indep ? '' : (acc.school || p.school || '');
+      const indep = !!(acc.indep || p.indep), school = acc.school || p.school || '';
       const name = p.name || acc.name || '';
       const row = (ic, label, val, tag, ltr, cls) => '<div class="mi-row ' + (cls || '') + '"><img alt="" src="' + A[ic] + '"><span class="tx"><small>' + label + '</small><b' + (ltr ? ' dir="ltr"' : '') + '>' + esc(val || '—') + '</b></span>' +
         (tag || '') + '</div>';
@@ -7493,7 +7499,7 @@ window.App = (function () {
         (fix && fix.status === 'pending' ? '<div class="mi-pend">⏳ ' + esc(t('miFixPending').replace('%', fix.value)) + '</div>' : '') +
         '<div class="mi-list">' + (tch
           ? row('icMail', t('email'), acc.mail || acc.email || p.email, lock(t('miFixed')), true) +
-            row('icSchool', t('school'), indep ? t('independent') : school) +
+            row('icSchool', t('school'), App.ui.schoolLine({ indep, school })) +
             row('icVerify', t('miStatus'), acc.status === 'pending' ? t('miWait') : t('miVerified'))
           : row('icUser', t('miMyTeacher'), '…', '<span class="mi-tag ' + (okT ? 'ok' : 'wait') + '">' + t(okT ? 'miOk' : 'miWait') + '</span>', false, 'mi-tch') +
             row('icCode', t('miTeacherCode'), p.tcode, '', true) +
@@ -7519,7 +7525,7 @@ window.App = (function () {
       App.ui.fit(cb.querySelector('b'), 30, 16);
       const fitRows = () => el.querySelectorAll('.mi-row b').forEach(b => App.ui.fit(b, 17, 11));
       fitRows();
-      $('.mi-fixb').addEventListener('click', () => fixSheet({ name, school: indep ? '' : school }, tch, () => App.go('myinfo', {}, true)));
+      $('.mi-fixb').addEventListener('click', () => fixSheet({ name, school }, tch, () => App.go('myinfo', {}, true)));
       $('.mi-sw').addEventListener('click', () => App.go('accounts'));
 
       if (tch) {
