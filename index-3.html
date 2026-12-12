@@ -2448,7 +2448,7 @@ window.App = (function () {
     wlOk: { ar: 'رائع! 👍', fr: 'Super ! 👍', en: 'Great! 👍' },
   };
   App.lang = 'ar';
-  App.VERSION = '2.0.2';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
+  App.VERSION = '2.0.3';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
   App.t = function (key) { const e = T[key]; return e ? (e[App.lang] || e.ar) : key; };
   /* لغة الواجهة التي اختارها اللاعب. App.lang قد تختلف عنها مؤقتا داخل شاشات مادة لغتها ثابتة (العربية، الفرنسية) */
   App.uiLang = 'ar';
@@ -2916,7 +2916,7 @@ window.App = (function () {
   /* EmailJS: رمز التحقق لبريد الأستاذ. القالب يستعمل {{email}} (المستلم) و {{passcode}} (الرمز) و {{time}} (وقت انتهاء الصلاحية).
      key هو «Public Key» العمومي (مصمم ليكون في الواجهة)؛ لا يوجد هنا أي مفتاح خاص.
      ttl: مدة صلاحية الرمز · tries: محاولات خاطئة قبل وجوب طلب رمز جديد */
-  App.MAIL = { service: 'service_zbwd2nb', template: 'template_bx2djls', key: 'RlvWc4K7sQgHmQSIO', ttl: 15 * 60000, tries: 5 };
+  App.MAIL = { service: 'service_zbwd2nb', template: 'template_bx2djls', key: 'RlvWc4K7sQgHmQSlO', ttl: 15 * 60000, tries: 5 };
   const VER = '10.12.2';
   const load = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error('net')); document.head.appendChild(s); });
   const mailOf = code => String(code).toLowerCase() + '@arqamx.app';
