@@ -820,7 +820,7 @@ button.cx-av{cursor:pointer}
 .cx-in::placeholder{color:#9bb0b6;font-weight:600}
 .cx-dd{width:100%;min-height:48px;border-radius:14px;background:#fff;border:2px solid #e3ecee;display:flex;align-items:center;gap:6px;padding:3px 8px;font:750 12.5px/1.25 var(--font);color:var(--ink);cursor:pointer;text-align:start}
 .cx-dd img{width:30px;height:30px;object-fit:contain;flex:none}
-.cx-dd span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cx-dd span{flex:1;min-width:0;overflow:hidden;white-space:nowrap}
 .cx-dd small{display:block;font:700 10px var(--font);color:#8aa1a7}
 .cx-dd em{font-style:normal;color:#9bb0b6}
 .cx-dd i{flex:none;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid var(--teal)}
@@ -830,8 +830,7 @@ img.cx-vs{position:absolute;left:50%;top:30px;transform:translateX(-50%);width:5
 .cx-go{margin-top:12px}
 .cx-stt{font:700 12px var(--font);font-style:normal;border-radius:99px;padding:4px 10px;background:#eef3f4;color:#5d7a82}
 .cx-stt.ok{background:#e1f4f6;color:#1f8796}.cx-stt.pk{background:#fff0dc;color:#c66a00}
-.cx-rcode{justify-content:center;margin:0 0 12px}
-.cx-rcode b{font:700 24px var(--font);color:var(--orange);letter-spacing:3px}
+.cx-rttl{margin:2px 0 14px;text-align:center;white-space:nowrap;overflow:hidden;font:750 26px/1.3 var(--font);color:var(--ink)}
 /* اللوحة السفلية لاختيار الموضوع */
 .cx-dim{position:fixed;inset:0;z-index:60;background:rgba(15,63,79,.35);animation:ui-fade .2s}
 .cx-dim.out{opacity:0;transition:opacity .2s}
@@ -1236,6 +1235,7 @@ img.cx-vs{position:absolute;left:50%;top:30px;transform:translateX(-50%);width:5
 .rs-one:has(.rs-rank) .rs-card{width:min(100%,260px,max(140px,calc(100svh - 700px)))}
 .rs-one:has(.rs-rank) .rs-emo{margin:10px 0 12px}
 .rs-rank .rr{padding:3px 10px}
+@media (max-width:340px){.mp-slots.n2 .cx-dd img{width:22px;height:22px}.mp-slots.n2 .cx-dd{gap:4px;padding:3px 6px}}   /* تيليفون صغير: الكتابة تبقى مقروءة */
 
 /* ===== حساب الأستاذ ===== */
 /* الرئيسية */
@@ -2210,7 +2210,7 @@ window.App = (function () {
     lvHardD: { ar: 'الروبو سريع جدا ونادرا ما يخطئ', fr: 'Robot très rapide, presque sans erreur', en: 'Very fast robot, rarely wrong' },
     cxYourRound: { ar: 'اختر جولتك', fr: 'Choisis ta manche', en: 'Choose your round' },
     cxTickets: { ar: 'مباريات متبقية', fr: 'matchs restants', en: 'matches left' },
-    cxNoTickets: { ar: 'أتقن جولة جديدة لتربح 3 مباريات', fr: 'Maîtrise une nouvelle manche pour gagner 3 matchs', en: 'Master a new round to earn 3 matches' },
+    cxNoTickets: { ar: 'أتقن جولة جديدة لتربح مباراتين', fr: 'Maîtrise une nouvelle manche pour gagner 2 matchs', en: 'Master a new round to earn 2 matches' },
     cxUnlimited: { ar: 'مباريات بلا حدود', fr: 'Matchs illimités', en: 'Unlimited matches' },
     cxChampions: { ar: 'تحدي الأبطال', fr: 'Défi des champions', en: 'Champions challenge' },
     cxLocal: { ar: 'نفس الهاتف', fr: 'Même téléphone', en: 'Same phone' },
@@ -2377,7 +2377,6 @@ window.App = (function () {
     cxRefuse: { ar: 'رفض', fr: 'Refuser', en: 'Decline' },
     cxInvGone: { ar: 'انتهت هذه الدعوة', fr: 'Cette invitation a expiré', en: 'This invite has expired' },
     cxRoom: { ar: 'غرفة التحدي', fr: 'Salle de défi', en: 'Challenge room' },
-    cxRoomCode: { ar: 'رمز الغرفة', fr: 'Code de la salle', en: 'Room code' },
     cxReady: { ar: 'مستعد', fr: 'Prêt', en: 'Ready' },
     cxPicked: { ar: 'اختار', fr: 'A choisi', en: 'Picked' },
     cxChoosing: { ar: 'يختار…', fr: 'Choisit…', en: 'Choosing…' },
@@ -2520,7 +2519,7 @@ window.App = (function () {
     wlOk: { ar: 'رائع! 👍', fr: 'Super ! 👍', en: 'Great! 👍' },
   };
   App.lang = 'ar';
-  App.VERSION = '2.0.5';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
+  App.VERSION = '2.0.7';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
   App.t = function (key) { const e = T[key]; return e ? (e[App.lang] || e.ar) : key; };
   /* لغة الواجهة التي اختارها اللاعب. App.lang قد تختلف عنها مؤقتا داخل شاشات مادة لغتها ثابتة (العربية، الفرنسية) */
   App.uiLang = 'ar';
@@ -4115,7 +4114,7 @@ window.App = (function () {
     /* ألوان جهتي إطار المباراة: زوج من مجموعة ثابتة يتغير من مباراة لأخرى (r مشترك بين اللاعبين) — [المضيف، الضيف] */
     PAIRS: [['#1FA3B3', '#FD7E0B'], ['#3D8BFD', '#F2545B'], ['#8B6CF0', '#22B573']],
     colors(r) { const P = App.duel.PAIRS, p = P[Math.min(P.length - 1, (r || 0) * P.length | 0)]; return (r * 1000 | 0) % 2 ? [p[1], p[0]] : p.slice(); },
-    /* رصيد مباريات الأونلاين: 3 عن كل جولة متقنة (أول مرة، تُجمع) ناقص المباريات الملعوبة (p.onl).
+    /* رصيد مباريات الأونلاين: 2 عن كل جولة متقنة (أول مرة، تُجمع) ناقص المباريات الملعوبة (p.onl).
        بلا حدود للأستاذ ولمن أتقن كل الجولات. الروبو ونفس الهاتف لا يستهلكان الرصيد. */
     tickets(p) {
       p = p || App.duel.prof();
@@ -4124,7 +4123,7 @@ window.App = (function () {
       Object.keys(App.data.subjects).forEach(sub => App.data.subjects[sub].skills.forEach(sk => {
         for (let n = 1; n <= sk.n; n++) { all++; const r = R[sub + '.' + sk.id + '.' + n]; if (r && r.acc >= App.data.MASTERY) m++; }
       }));
-      return m && m === all ? Infinity : Math.max(0, 3 * m - (p.onl || 0));
+      return m && m === all ? Infinity : Math.max(0, 2 * m - (p.onl || 0));
     },
     useTicket() {
       const p = App.duel.prof(), n = App.duel.tickets(p);
@@ -6368,6 +6367,8 @@ window.App = (function () {
         '<span><small>' + label + '</small>' + (val ? esc(val) : '<em>' + t('cxChoose') + '</em>') + '</span><i></i></button>';
       return f(I && I.subImg, t('cxSubject'), I && I.subName, 'sub') + f(I && I.img, t('cxTopic'), I && (I.name + ' · ' + I.n), 'top');
     },
+    /* المادة والموضوع: الكتابة كتصغر حتى تبان كاملة فالخانة (بلا «...») */
+    fitFields(root) { root.querySelectorAll('.cx-dd span').forEach(s => App.ui.fit(s, 12.5, 8.5)); },
     /* اللوحة السفلية: المواد في الأعلى، ثم مواضيع المادة المختارة. taken = موضوع اللاعب الآخر (باهت) */
     sheet(title, cur, list, taken, done) {
       const t = App.t, subs = Object.keys(App.data.subjects).filter(s => list.some(k => k.indexOf(s + '.') === 0));
@@ -6493,6 +6494,7 @@ window.App = (function () {
           '<div class="ui-note cx-sum"><img alt="" src="' + window.ASSETS.icInfo + '"><span>' + (dup ? t('cxSame') : ok ? t('cxMixed').replace('%', qn) : t('cxPickBoth')) + '</span></div>' +
           '<button class="ui-btn cx-go"' + (ok ? '' : ' disabled') + '>' + (list.length ? t('cxStart') + ' ▶' : '🏋️ ' + t('cxTrainBtn')) + '</button>';
         if (dup) pane.querySelector('.cx-sum').classList.add('bad');
+        App.cx.fitFields(pane);
         const inp = pane.querySelector('.cx-in'); inp.value = st.n2;
         inp.addEventListener('input', () => { st.n2 = inp.value; save(); });
         const AV = App.data.avatars.f.concat(App.data.avatars.m);
@@ -6955,11 +6957,10 @@ window.App = (function () {
       if (!App.net.code) { App.go('champions'); return; }
       el.classList.add('form', 'cx');
       el.innerHTML = '<div class="form-body">' + App.ui.head(t('cxRoom')) +
-        '<div class="ui-note cx-rcode">' + t('cxRoomCode') + ' <b dir="ltr"></b> · <span class="mp-size"></span></div>' +
+        '<h2 class="cx-rttl mp-size"></h2>' +   // عنوان الغرفة فقط (الرمز داخلي، اللاعبين كيدخلو بالدعوة)
         '<div class="mp-slots"></div>' +
         '<div class="ui-note cx-sum"><img alt="" src="' + window.ASSETS.icInfo + '"><span></span></div><button class="ui-btn cx-go"></button></div>';
       const $ = s => el.querySelector(s);
-      $('.cx-rcode b').textContent = App.net.code;
       const tag = o => o.rdy ? '<i class="cx-stt ok">✅ ' + t('cxReady') + '</i>' : o.pick ? '<i class="cx-stt pk">🎯 ' + t('cxPicked') + '</i>' : '<i class="cx-stt">🤔 ' + t('cxChoosing') + '</i>';
       const taken = () => App.net.others().map(o => o.pick).filter(Boolean);
       const pickIt = () => { const m = App.net.me() || {}; App.cx.sheet(t('cxYourTopic'), m.pick, list, taken(), k => { App.store.set('cxOnPick', k); App.net.pick(k); }); };
@@ -6988,7 +6989,7 @@ window.App = (function () {
         if (seen) { if (ids.some(u => seen.ids.indexOf(u) === -1)) App.sound.join(); else if (seen.ids.some(u => ids.indexOf(u) === -1)) App.sound.leave(); else if (rdy.some(u => seen.rdy.indexOf(u) === -1)) App.sound.ready(); }
         seen = { ids, rdy }; App.sound.waiting(P.length < size || !P.every(o => o.rdy));
         Object.keys(pend).forEach(u => { if (O.some(o => o.uid === u)) delete pend[u]; });
-        $('.mp-size').textContent = size === 2 ? t('cxRoomOf2') : t('cxRoomOf').replace('%', size);
+        $('.mp-size').textContent = size === 2 ? t('cxRoomOf2') : t('cxRoomOf').replace('%', size); App.ui.fit($('.mp-size'), 26, 16);
         const pl = Object.keys(pend).map(u => pend[u]);
         let h = '';
         for (let i = 0; i < size; i++) {
@@ -6998,7 +6999,7 @@ window.App = (function () {
           else { const pe = pl[i - P.length]; h += pe ? '<div class="mp-pc mp-empty pend"><span class="cx-av"><img alt="" src="' + C().avOf(pe.av) + '"></span><span class="cx-nm">' + C().esc(pe.n) + '</span><i class="cx-stt"><span class="cx-spin sm"></span> ' + t('cxPending') + '</i></div>'
             : '<button class="mp-pc mp-empty">' + ADD + '<span class="cx-nm">' + t('cxInviteSlot') + '</span></button>'; }
         }
-        $('.mp-slots').className = 'mp-slots n' + size; $('.mp-slots').innerHTML = h;
+        $('.mp-slots').className = 'mp-slots n' + size; $('.mp-slots').innerHTML = h; App.cx.fitFields($('.mp-slots'));
         $('.mp-slots').querySelectorAll('.me .cx-dd').forEach(b => b.onclick = () => { if (list.length) pickIt(); });
         $('.mp-slots').querySelectorAll('button.mp-empty').forEach(b => b.onclick = doInvite);
         const picks = P.map(o => o.pick).filter(Boolean), dup = new Set(picks).size !== picks.length;
