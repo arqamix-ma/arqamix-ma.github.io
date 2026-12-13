@@ -1185,11 +1185,28 @@ img.cx-vs{position:absolute;left:50%;top:30px;transform:translateX(-50%);width:5
 .mp-room b small{font:800 14px/1.25 var(--font);color:#e06f00}
 .mp-room:active{transform:translateY(3px);box-shadow:0 1px 0 #ecd3bb}
 .mp-room:disabled{opacity:.6}
-.mp-slots{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
-.mp-slots.n3 .mp-pc:first-child{grid-column:1/-1}
+/* الغرفة: اللي كيختار (أنا) ديما الفوق بالعرض. تحت منو: لاعب واحد بالعرض (غرفة 2)،
+   ولا بطاقات مربعة صغيرة فسطر واحد: 2 (غرفة 3) · 3 (غرفة 4) */
+.mp-slots{display:grid;grid-template-columns:repeat(var(--oc,1),minmax(0,1fr));gap:10px;margin-bottom:12px}
+.mp-slots.n3{--oc:2}.mp-slots.n4{--oc:3}
 .mp-pc{position:relative}
-.mp-slots.n3 .mp-pc.me,.mp-slots.n4 .mp-pc{padding:10px 6px 8px;gap:6px}
-.mp-slots.n3 .cx-av,.mp-slots.n4 .cx-av{width:58px;height:58px}
+.mp-slots .mp-pc.me,.mp-slots.n2 .mp-pc.o{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"av nm" "av st" "f f";align-items:center;column-gap:12px;row-gap:8px;padding:12px}
+.mp-slots .mp-pc.me .cx-av,.mp-slots.n2 .mp-pc.o .cx-av{grid-area:av;width:64px;height:64px;margin:4px}
+.mp-slots .mp-pc.me .cx-nm,.mp-slots.n2 .mp-pc.o .cx-nm{grid-area:nm;justify-items:start;text-align:start;background:none;height:auto;padding:0;font-size:19px;align-self:end}
+.mp-slots .mp-pc.me .cx-stt,.mp-slots.n2 .mp-pc.o .cx-stt{grid-area:st;justify-self:start}
+.mp-slots .mp-pc.me .cx-f,.mp-slots.n2 .mp-pc.o .cx-f{grid-area:f;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.mp-slots.n2 .mp-pc.o .cx-av{width:56px;height:56px}
+.mp-slots.n2 .mp-empty{min-height:100px}
+/* غرفة 3 و4: الآخرين مربعين (الصورة، الاسم، الحالة) بلا المادة والموضوع */
+.mp-slots.n3 .mp-pc.o,.mp-slots.n4 .mp-pc.o{padding:10px 6px 8px;gap:6px;aspect-ratio:1/1.05;justify-content:center}
+.mp-slots.n3 .mp-pc.o .cx-f,.mp-slots.n4 .mp-pc.o .cx-f{display:none}
+.mp-slots.n3 .mp-pc.o .cx-av{width:60px;height:60px}
+.mp-slots.n4 .mp-pc.o .cx-av{width:52px;height:52px}
+.mp-slots.n3 .mp-empty,.mp-slots.n4 .mp-empty{min-height:130px;padding:8px 4px;gap:6px}
+.mp-slots.n4 .mp-empty .mp-plus{width:clamp(46px,13vw,60px)}
+.mp-slots.n4 .mp-pc .cx-nm{font-size:13px;height:32px}
+.mp-slots.n4 .mp-pc .cx-stt{font-size:10.5px;padding:3px 6px}
+.mp-slots.n4 .mp-empty .cx-nm{font-size:12px}
 .mp-empty{min-width:0;min-height:150px;border:3px dashed #9fd7de;border-radius:22px;background:rgba(255,255,255,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;padding:10px}
 .mp-empty .mp-plus{position:relative;width:clamp(62px,19vw,78px);aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:50%;
   background:radial-gradient(circle at 35% 28%,#5fd3df,#1FA3B3 55%,#13808d);box-shadow:inset 0 -4px 0 rgba(0,0,0,.12),inset 0 3px 0 rgba(255,255,255,.35),0 5px 0 #0e6973,0 8px 14px rgba(19,128,141,.3);animation:mp-breath 2.4s ease-in-out infinite}
@@ -1244,7 +1261,7 @@ img.cx-vs{position:absolute;left:50%;top:30px;transform:translateX(-50%);width:5
 .rs-one:has(.rs-rank) .rs-card{width:min(100%,260px,max(140px,calc(100svh - 700px)))}
 .rs-one:has(.rs-rank) .rs-emo{margin:10px 0 12px}
 .rs-rank .rr{padding:3px 10px}
-@media (max-width:340px){.mp-slots.n2 .cx-dd img{width:22px;height:22px}.mp-slots.n2 .cx-dd{gap:4px;padding:3px 6px}}   /* تيليفون صغير: الكتابة تبقى مقروءة */
+
 
 /* ===== حساب الأستاذ ===== */
 /* الرئيسية */
@@ -2411,6 +2428,8 @@ window.App = (function () {
     cxWaitPlayers: { ar: 'ننتظر اللاعبين…', fr: 'On attend les joueurs…', en: 'Waiting for players…' },
     cxWaitHost: { ar: 'ننتظر صاحب الغرفة ليبدأ', fr: 'On attend que l’hôte lance', en: 'Waiting for the host to start' },
     cxInvRoom: { ar: '% يدعوك إلى غرفة من # لاعبين', fr: '% t’invite dans une salle de # joueurs', en: '% invites you to a #-player room' },
+    cxTakenMoved: { ar: 'هذه الجولة اختارها لاعب آخر، اخترنا لك جولة أخرى', fr: 'Un autre joueur a pris cette manche, on t’en a choisi une autre', en: 'Another player took that round, we picked another for you' },
+    cxBusy: { ar: '% يلعب الآن مع لاعبين آخرين', fr: '% joue déjà avec d’autres joueurs', en: '% is already playing with others' },
     cxRoomFull: { ar: 'الغرفة امتلأت أو بدأت المباراة', fr: 'La salle est pleine ou le match a commencé', en: 'The room is full or the match started' },
     cxQCount: { ar: 'عدد الأسئلة: %', fr: 'Questions : %', en: 'Questions: %' },
     cxAim: { ar: 'اختر اللاعب 👇', fr: 'Choisis le joueur 👇', en: 'Pick the player 👇' },
@@ -2528,7 +2547,7 @@ window.App = (function () {
     wlOk: { ar: 'رائع! 👍', fr: 'Super ! 👍', en: 'Great! 👍' },
   };
   App.lang = 'ar';
-  App.VERSION = '2.1.1';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
+  App.VERSION = '2.1.2';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
   App.t = function (key) { const e = T[key]; return e ? (e[App.lang] || e.ar) : key; };
   /* لغة الواجهة التي اختارها اللاعب. App.lang قد تختلف عنها مؤقتا داخل شاشات مادة لغتها ثابتة (العربية، الفرنسية) */
   App.uiLang = 'ar';
@@ -4108,16 +4127,23 @@ window.App = (function () {
     },
     /* كل أسئلة الموضوعين مختلطة بنفس الترتيب عند الاثنين (بذرة)، بلا جواب مكرر */
     /* أسئلة الماتش: questions([k1, k2, ...], seed) ولا questions(a, b, seed).
-       سقف 60 زوج مقسوم بالتساوي على المواضيع (2 → 30 من كل واحد، 3 → 20، 4 → 15)، والأسئلة كتتبدل من ماتش لماتش.
+       السقف: 30 سؤال للاعبين جوج، و40 لثلاثة ولا أربعة. إلى كانت أسئلة المواضيع كاملة أقل كيتلعبو كاملين.
+       القسمة عادلة: سؤال من كل موضوع بالدور (3 لاعبين: 14 · 13 · 13)، والموضوع اللي سالاو أسئلتو كيتاخد كامل والباقي من الآخرين. الأسئلة كتتبدل من ماتش لماتش.
        t = رقم الموضوع: اللوحة كتبقى متساوية بين المواضيع */
+    maxQ: n => n >= 3 ? 40 : 30,
     questions(a, b, seed) {
       const keys = Array.isArray(a) ? a : [a, b], r = rng(Array.isArray(a) ? b : seed), all = [], seen = new Set();
-      const per = Math.min(30, Math.floor(60 / Math.max(2, keys.length)));
-      keys.forEach((k, t) => {
+      const lists = keys.map((k, t) => {
         const x = parse(k), L = [];
         (App.rounds.pairs(x.sub, x.sk, x.n) || []).forEach(o => { if (!seen.has(o.a)) { seen.add(o.a); L.push(Object.assign({}, o, { t })); } });
-        shuf(L, r).slice(0, per).forEach(o => all.push(o));
+        return shuf(L, r);
       });
+      const q = lists.map(() => 0), MAX = App.duel.maxQ(keys.length);
+      for (let n = 0, more = true; n < MAX && more;) {
+        more = false;
+        lists.forEach((L, i) => { if (n < MAX && q[i] < L.length) { q[i]++; n++; more = true; } });
+      }
+      lists.forEach((L, i) => L.slice(0, q[i]).forEach(o => all.push(o)));
       return shuf(all, r).map((o, i) => Object.assign(o, { id: i }));
     },
     /* ألوان جهتي إطار المباراة: زوج من مجموعة ثابتة يتغير من مباراة لأخرى (r مشترك بين اللاعبين) — [المضيف، الضيف] */
@@ -4310,8 +4336,15 @@ window.App = (function () {
     return write({ start: { id: Date.now(), seed: Math.random() * 2147483647 | 0, r: Math.random(), keys: order.map(u => room.p[u].pick), order, live: true } });
   }
 
+  /* حالتي للآخرين: free (برا الغرفة) · room (بوحدي فغرفتي، نقدر نقبل دعوة) · busy (معايا لاعبين ولا فماتش) */
+  function myState() {
+    if (!S.code) return 'free';
+    const r = S.room; if (!r || (r.start && r.start.live) || present(r).length > 1) return 'busy';
+    return 'room';
+  }
   function onRoomData(room) {
     const prev = S.room; S.room = room;
+    if (S.beatNow && S.lastSt !== myState()) S.beatNow();   // تبدلات الحالة كتوصل للآخرين ديريكت، ماشي حتى البيت الجاي
     if (!room || !room.p || !room.p[S.uid]) { if (App.net.onRoom) App.net.onRoom(null); if (App.net.onOpp) App.net.onOpp({ left: true, all: true }); return; }
     const live = room.start && room.start.live;
     // الغرفة عمرات والكل مستعد: كتبدا بوحدها
@@ -4335,7 +4368,7 @@ window.App = (function () {
 
   App.net = {
     onRoom: null, onOpp: null, onInvite: null,
-    get code() { return S.code; }, get uid() { return S.uid; }, get room() { return S.room; },
+    get code() { return S.code; }, get uid() { return S.uid; }, get room() { return S.room; }, get state() { return myState(); },
     /* أنا، والآخرين الحاضرين بالترتيب ديال الغرفة (كل واحد فيه uid) */
     me() { return S.room && S.room.p && S.room.p[S.uid]; },
     others() { return S.room ? present(S.room).filter(u => u !== S.uid).map(u => Object.assign({ uid: u }, S.room.p[u])) : []; },
@@ -4350,8 +4383,8 @@ window.App = (function () {
       if (S.unInv) { S.unInv(); S.unInv = null; }
       const { db, uid } = await fb(), ref = db.collection(PRES).doc(uid); S.uid = uid;
       if (!on) { ref.delete().catch(() => {}); return; }
-      const beat = () => ref.set(Object.assign(meData(uid), { st: S.code ? 'busy' : 'free', at: Date.now() })).catch(() => {});
-      beat(); S.beat = setInterval(beat, BEAT);
+      const beat = () => { S.lastSt = myState(); ref.set(Object.assign(meData(uid), { st: S.lastSt, at: Date.now() })).catch(() => {}); };
+      S.beatNow = beat; beat(); S.beat = setInterval(beat, BEAT);
       S.unInv = db.collection(INV).where('to', '==', uid).onSnapshot(q => q.docChanges().forEach(c => {
         const d = c.doc.data();
         if (c.type !== 'removed' && d.st === 'pending' && Date.now() - d.at < INV_TTL && !S.seen[c.doc.id]) {
@@ -4366,7 +4399,7 @@ window.App = (function () {
         if (!alive) return;
         const me = meData(uid);
         un = db.collection(PRES).where('tcode', '==', me.tcode || '-').onSnapshot(q => {
-          cb(q.docs.map(d => d.data()).filter(o => mate(me, o) && o.st === 'free' && Date.now() - o.at < ALIVE));
+          cb(q.docs.map(d => d.data()).filter(o => mate(me, o) && o.st !== 'busy' && Date.now() - o.at < ALIVE));   // اللي بوحدو فغرفتو حتى هو متاح
         }, () => cb([]));
       }).catch(() => cb(null));
       return () => { alive = false; if (un) un(); };
@@ -4379,6 +4412,7 @@ window.App = (function () {
       const o = q.empty ? null : q.docs[0].data();
       if (!o || Date.now() - o.at > ALIVE || o.uid === uid) return { err: 'none' };
       if (!mate(me, o)) return { err: 'class' };
+      if (o.st === 'busy') return { err: 'busy', user: o };
       return { user: o };
     },
     /* صاحب الغرفة كيصاوبها (2 حتى 4 لاعبين) ومن بعد كيعرض للخانات الخاوية */
@@ -4404,7 +4438,7 @@ window.App = (function () {
         const done = st => { clearTimeout(S.inv[k] && S.inv[k].t); if (un) un(); delete S.inv[k]; res({ st }); };
         S.inv[k] = { cancel: () => { ref.update({ st: 'gone' }).catch(() => {}); done('cancel'); } };
         S.inv[k].t = setTimeout(() => { ref.update({ st: 'gone' }).catch(() => {}); done('timeout'); }, INV_TTL);
-        un = ref.onSnapshot(d => { const v = d.data(); if (!v) return; if (v.st === 'no') done('no'); if (v.st === 'ok') done('ok'); });
+        un = ref.onSnapshot(d => { const v = d.data(); if (!v) return; if (v.st === 'no') done('no'); if (v.st === 'busy') done('busy'); if (v.st === 'ok') done('ok'); });
       });
     },
     cancelInvite(uid) { Object.keys(S.inv).forEach(k => { if (!uid || k === uid) S.inv[k].cancel(); }); },
@@ -4413,7 +4447,9 @@ window.App = (function () {
       const { db, uid } = await fb(), ref = db.collection(INV).doc(inv.id); S.uid = uid;
       const cur = (await ref.get()).data();
       if (!cur || cur.st !== 'pending') return false;
+      if (yes === 'busy') { await ref.update({ st: 'busy' }); return false; }   // مشغول فماتش: الداعي كيعرف ديريكت
       if (!yes) { await ref.update({ st: 'no' }); return false; }
+      if (S.code) App.net.leave();   // كنت بوحدي فغرفتي: كنخرج منها وكندخل لغرفة اللي دعاني
       await ref.update({ st: 'ok' });
       const rr = db.collection(ROOMS).doc(cur.room);
       const ok = await db.runTransaction(async tx => {
@@ -6939,14 +6975,15 @@ window.App = (function () {
       out.innerHTML = '<div class="cx-spin sm"></div>';
       App.net.find('ARQ-' + inp.value).then(r => {
         if (r.user && !busy.has(r.user.uid)) { out.innerHTML = '<button class="cx-mate row">' + mateCard(r.user, '<span class="ui-btn cx-ch">' + t('cxInviteSlot') + '</span>') + '</button>'; out.querySelector('.cx-mate').onclick = () => pick(r.user); }
-        else out.innerHTML = '<p class="bad">' + t(r.err === 'class' ? 'cxOtherClass' : 'cxNone') + '</p>';
+        else out.innerHTML = '<p class="bad">' + (r.err === 'busy' ? t('cxBusy').replace('%', C().esc(r.user.n)) : t(r.err === 'class' ? 'cxOtherClass' : 'cxNone')) + '</p>';
       }).catch(() => { out.innerHTML = '<p class="bad">' + t('cxNetErr') + '</p>'; });
     };
     d.querySelector('.cx-x').onclick = () => { un(); d.remove(); };
   }
   /* دعوة واردة: قبول / رفض، تنتهي بعد 30 ث */
   function incoming(inv) {
-    if (document.querySelector('.cx-inv') || App.net.code) return;
+    // مشغول (معايا لاعبين ولا فماتش): كنردو «مشغول» باش الداعي ما يبقاش يتسنى 30 ث. بوحدي فغرفتي: الدعوة كتبان عادي
+    if (App.net.state === 'busy' || document.querySelector('.cx-inv')) { App.net.answer(inv, 'busy').catch(() => {}); return; }
     App.sound.invite();
     let n = Math.max(1, 30 - Math.round((Date.now() - (inv.at || Date.now())) / 1000));
     const title = (inv.size || 2) > 2 ? t('cxInvRoom').replace('%', C().esc(inv.from.n)).replace('#', inv.size) : t('cxChallenges').replace('%', C().esc(inv.from.n));
@@ -6993,6 +7030,7 @@ window.App = (function () {
   App.register('ch-room', {
     tab: 'challenges',
     mount(el, prm) {
+      let moved = null;   // آخر جولة تبدلت بسباب التكرار (باش ما نعاودوش التبديل فكل رسم)
       const list = App.duel.catalog(), tok = ++roomTok, pend = {};   // pend[uid] = {n, av}: دعوة كتسنى الرد
       if (!App.net.code) { App.go('champions'); return; }
       el.classList.add('form', 'cx');
@@ -7008,7 +7046,7 @@ window.App = (function () {
         pend[u.uid] = u; paint(App.net.room);
         App.net.invite(u).then(r => {
           delete pend[u.uid]; if (tok !== roomTok) return; paint(App.net.room);
-          if (r.st === 'no' || r.st === 'timeout') toast2(r.st === 'no' ? t('cxRefused').replace('%', u.n) : t('cxNoAnswer').replace('%', u.n));
+          if (r.st === 'no' || r.st === 'timeout' || r.st === 'busy') toast2(t(r.st === 'no' ? 'cxRefused' : r.st === 'busy' ? 'cxBusy' : 'cxNoAnswer').replace('%', u.n));
         }).catch(() => { delete pend[u.uid]; paint(App.net.room); toast2(t('cxNetErr')); });
       });
       function toast2(msg) { const b = document.createElement('div'); b.className = 'dl-toast mp-toast'; b.textContent = msg; el.appendChild(b); setTimeout(() => b.remove(), 2200); }
@@ -7024,6 +7062,11 @@ window.App = (function () {
           App.net.leave(); return;
         }
         const O = App.net.others(), size = room.size || 2, P = [Object.assign({ uid: App.net.uid, me: true }, m)].concat(O);
+        // جولة وحدة ما يختارهاش جوج: إلى اختارو جوج نفس الجولة فنفس اللحظة، اللي دخل للغرفة من بعد كتبدل ليه بجولة خاوية
+        if (m.pick && list.length) {
+          const U = room.uids || [], mine = U.indexOf(App.net.uid), clash = O.find(o => o.pick === m.pick && U.indexOf(o.uid) < mine);
+          if (clash && moved !== m.pick) { moved = m.pick; const tk = O.map(o => o.pick), k = list.find(x => tk.indexOf(x) === -1 && x !== m.pick); if (k) { App.store.set('cxOnPick', k); App.net.pick(k); toast2(t('cxTakenMoved')); } }
+        }
         /* الأصوات: دخل ولا خرج لاعب، ولا ولا مستعد. حلقة الانتظار حتى تعمر الغرفة */
         const ids = O.map(o => o.uid), rdy = P.filter(o => o.rdy).map(o => o.uid);
         if (seen) { if (ids.some(u => seen.ids.indexOf(u) === -1)) App.sound.join(); else if (seen.ids.some(u => ids.indexOf(u) === -1)) App.sound.leave(); else if (rdy.some(u => seen.rdy.indexOf(u) === -1)) App.sound.ready(); }
