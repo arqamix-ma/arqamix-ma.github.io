@@ -545,7 +545,7 @@ html[dir=rtl] .hm-go::after{left:9px;transform:rotate(-135deg)}
 .pl-c.good{background:#2fbf6b!important;color:#fff!important;border-color:#fff!important;box-shadow:0 0 0 4px #b6f0cd!important;transform:scale(1.05)}
 .pl-c.bad{background:#ff5a5f!important;color:#fff!important;border-color:#fff!important;animation:ui-shake .35s}
 .pl-c.empty{background:rgba(255,255,255,.35);border-radius:18px;box-shadow:none}
-.pl-c.pop{animation:pl-pop .38s cubic-bezier(.3,1.6,.5,1)}
+.pl-c.pop{animation:pl-pop .22s cubic-bezier(.3,1.6,.5,1)}
 @keyframes pl-pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
 
 /* العد التنازلي 5 ← 1 */
@@ -1292,6 +1292,13 @@ img.cx-vs{position:absolute;left:50%;top:30px;transform:translateX(-50%);width:5
 .rs-rank .rr{padding:3px 10px}
 
 @media (max-width:340px){.dl-mid .dl-chip.dl-cnt{padding:8px 5px 3px}.dl-mid .cx-time.dl-chip{font-size:13px;gap:1px;padding:0 2px}.dl-mid .cx-time.dl-chip img{width:14px;height:14px}}
+/* الحظر والأبطال الوطنيين */
+.cx-blk-l{display:block;margin:6px auto 0;background:none;border:0;font:700 13px var(--font);color:#9aa7ad;text-decoration:underline;cursor:pointer}
+.cx-nat{font:800 13px var(--font);color:#c98a00;margin:2px 0 4px}
+.cx-blk{display:flex;flex-direction:column;gap:8px;max-height:50dvh;overflow:auto;margin:8px 0}
+.cx-blk .cx-mate.row{display:flex;align-items:center;gap:8px;width:100%}
+.cx-blk .cx-mi{flex:1;min-width:0;text-align:start}
+.cx-blk .cx-ub{width:auto;flex:none;min-height:0;height:38px;padding:0 14px;font-size:14px}
 
 /* ===== حساب الأستاذ ===== */
 /* الرئيسية */
@@ -2413,12 +2420,13 @@ window.App = (function () {
     cxCode6: { ar: 'اكتب 6 حروف أو أرقام بعد ARQ-', fr: 'Écris 6 lettres ou chiffres après ARQ-', en: 'Type 6 letters or digits after ARQ-' },
     cxChallenge: { ar: 'تحدّه', fr: 'Défier', en: 'Challenge' },
     cxNone: { ar: 'لا نتيجة. تأكد من الرمز أو أن صديقك متصل', fr: 'Aucun résultat. Vérifie le code ou que ton ami est connecté', en: 'No result. Check the code or that your friend is online' },
-    cxOtherClass: { ar: 'هذا اللاعب ليس من قسمك', fr: 'Ce joueur n’est pas de ta classe', en: 'This player is not in your class' },
+    cxOtherClass: { ar: 'هذا اللاعب ليس مع أستاذك', fr: 'Ce joueur n’est pas avec ton professeur', en: 'This player is not with your teacher' },
     cxWaitRoom: { ar: 'غرفة الانتظار', fr: 'Salle d’attente', en: 'Waiting room' },
     cxTapFriend: { ar: 'اضغط على صديق لتتحدّاه', fr: 'Touche un ami pour le défier', en: 'Tap a friend to challenge them' },
-    cxMates: { ar: 'زملائي في القسم المتصلون', fr: 'Mes camarades connectés', en: 'My classmates online' },
+    cxMates: { ar: 'زملائي المتصلون', fr: 'Mes camarades connectés', en: 'My mates online' },
+    cxNatMates: { ar: 'أبطال المغرب المتصلون', fr: 'Champions du Maroc connectés', en: 'Moroccan champions online' },
     cxMyStudents: { ar: 'تلاميذي المتصلون', fr: 'Mes élèves connectés', en: 'My students online' },
-    cxNobody: { ar: 'لا أحد من قسمك متصل الآن. جرّب 🔎 البحث بالرمز.', fr: 'Personne de ta classe n’est connecté. Essaie 🔎 la recherche par code.', en: 'Nobody from your class is online. Try 🔎 search by code.' },
+    cxNobody: { ar: 'لا أحد من زملائك متصل الآن. جرّب 🔎 البحث بالرمز.', fr: 'Aucun camarade n’est connecté. Essaie 🔎 la recherche par code.', en: 'No mates online now. Try 🔎 search by code.' },
     cxHint: { ar: 'كل لاعب يختار موضوعه داخل الغرفة', fr: 'Chaque joueur choisit son thème dans la salle', en: 'Each player picks a topic in the room' },
     cxInviting: { ar: 'ننتظر رد %…', fr: 'On attend la réponse de %…', en: 'Waiting for %…' },
     cxInvitingSub: { ar: 'أرسلنا الدعوة، تنتهي بعد 30 ثانية', fr: 'Invitation envoyée, elle expire dans 30 s', en: 'Invite sent, it expires in 30 s' },
@@ -2430,6 +2438,14 @@ window.App = (function () {
     cxEndsIn: { ar: 'تنتهي الدعوة بعد % ث', fr: 'L’invitation expire dans % s', en: 'Invite expires in % s' },
     cxAccept: { ar: 'قبول', fr: 'Accepter', en: 'Accept' },
     cxRefuse: { ar: 'رفض', fr: 'Refuser', en: 'Decline' },
+    cxBlock: { ar: 'حظر هذا اللاعب', fr: 'Bloquer ce joueur', en: 'Block this player' },
+    cxBlockQ: { ar: 'حظر %؟', fr: 'Bloquer % ?', en: 'Block %?' },
+    cxBlockT: { ar: 'لن يظهر لك ولن تصلك دعواته. يمكنك إلغاء الحظر متى شئت.', fr: 'Il ne s’affichera plus et ses invitations seront refusées. Tu peux le débloquer à tout moment.', en: 'They won’t appear and their invites will be declined. You can unblock anytime.' },
+    cxBlocked: { ar: 'اللاعبون المحظورون', fr: 'Joueurs bloqués', en: 'Blocked players' },
+    cxUnblock: { ar: 'إلغاء الحظر', fr: 'Débloquer', en: 'Unblock' },
+    cxNatTitle: { ar: 'أصبحت بطلا وطنيا! 🏆', fr: 'Tu es champion national ! 🏆', en: 'You are a national champion! 🏆' },
+    cxNatText: { ar: 'أتقنت جميع الجولات. يمكنك الآن تحدي الأبطال من جميع أنحاء المغرب.', fr: 'Tu as maîtrisé toutes les manches. Tu peux maintenant défier les champions de tout le Maroc.', en: 'You mastered every round. You can now challenge champions from all over Morocco.' },
+    cxNatHint: { ar: '🏆 بطل من قسم آخر', fr: '🏆 champion d’une autre classe', en: '🏆 champion from another class' },
     cxInvGone: { ar: 'انتهت هذه الدعوة', fr: 'Cette invitation a expiré', en: 'This invite has expired' },
     cxRoom: { ar: 'غرفة التحدي', fr: 'Salle de défi', en: 'Challenge room' },
     cxReady: { ar: 'مستعد', fr: 'Prêt', en: 'Ready' },
@@ -2578,7 +2594,7 @@ window.App = (function () {
     wlOk: { ar: 'رائع! 👍', fr: 'Super ! 👍', en: 'Great! 👍' },
   };
   App.lang = 'ar';
-  App.VERSION = '2.2.3';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
+  App.VERSION = '2.2.5';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
   App.t = function (key) { const e = T[key]; return e ? (e[App.lang] || e.ar) : key; };
   /* لغة الواجهة التي اختارها اللاعب. App.lang قد تختلف عنها مؤقتا داخل شاشات مادة لغتها ثابتة (العربية، الفرنسية) */
   App.uiLang = 'ar';
@@ -2706,6 +2722,7 @@ window.App = (function () {
       d.querySelector('.d-stay').textContent = o.stay; d.querySelector('.d-go').textContent = o.go;
       d.querySelector('.d-stay').onclick = () => { d.remove(); if (o.onStay) o.onStay(); };
       d.querySelector('.d-go').onclick = () => { d.remove(); o.onGo(); };
+      if (o.go === '') d.querySelector('.d-go').remove();   // نافذة إخبار: زر واحد
       document.body.appendChild(d);
     },
     /* سطر مؤسسة الأستاذ: المستقل يقدر يكتب مؤسسة (ولا بزاف) ولا يخليها خاوية */
@@ -2776,16 +2793,16 @@ window.App = (function () {
   App.ui.syncBack = sync;   // شاشة تغير زر رجوعها بعد التركيب (مثل أنماط ساحة التحدي)
 })();
 
-/* ===== قطع الشعار في الخانات الفارغة (نظام v12 «البوزل») =====
-   paint(grid): كل بطاقة فارغة (.pl-c.empty) تعرض قطعة من شعار اللعبة. الشعار موضوع على لوحة افتراضية
+/* ===== قطع الشعار الذهبي في الخانات الفارغة («البوزل») =====
+   paint(grid): كل بطاقة فارغة (.pl-c.empty) تعرض قطعة من الشعار الذهبي Arqam-X (نفس الصورة اللي كتبان فالآخر). الشعار موضوع على لوحة افتراضية
      بحجم الشبكة (3 أعمدة)، ثم القطع مخلوطة عشوائيا ومائلة قليلا، فتبدو الخانات الفارغة كبوزل مبعثر.
      الخلط يُحفظ على الشبكة حتى لا تتغير القطع عند كل رسم، ويتجدد مع بداية جولة جديدة.
-   assemble(grid, done): آخر الجولة (كل الخانات فارغة): احتفال داخل اللوحة (القطع كتختفي، الشعار الذهبي Arqam-X كيدخل ويلمع، أشعة، قصاصات)، ثم done(). */
+   assemble(grid, done): آخر الجولة (كل الخانات فارغة): القطع كتطير لبلاصتها الصحيحة وكتجمع الشعار، ومن بعد الشعار كامل كينط ويلمع مع أشعة وقصاصات، ثم done(). */
 (function () {
   const COLS = 3;
-  let LA = 2.2;   // عرض الشعار ÷ ارتفاعه (يُقرأ من الصورة)
+  let LA = 1.07;   // عرض الشعار الذهبي ÷ ارتفاعه (يُقرأ من الصورة)
   const img = new Image(); img.onload = () => { if (img.naturalHeight) LA = img.naturalWidth / img.naturalHeight; };
-  setTimeout(() => { if (window.ASSETS && window.ASSETS.logo) img.src = window.ASSETS.logo; }, 0);
+  setTimeout(() => { if (window.ASSETS && window.ASSETS.emblem) img.src = window.ASSETS.emblem; }, 0);
   const RM = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const cells = g => [...g.querySelectorAll(':scope > .pl-c')];
   /* رقم كل خانة حسب مكانها الظاهر (صف × 3 + عمود من اليسار)، لا حسب ترتيبها في الصفحة: في العربية الخانة الأولى على اليمين */
@@ -2797,7 +2814,7 @@ window.App = (function () {
   function geo(g, C) {
     const cw = C[0].offsetWidth, ch = C[0].offsetHeight; if (!cw || !ch) return null;
     const rows = Math.ceil(C.length / COLS), W = COLS * cw, H = rows * ch;
-    let lw = W * .9, lh = lw / LA; if (lh > H * .9) { lh = H * .9; lw = lh * LA; }
+    let lw = W * .96, lh = lw / LA; if (lh > H * .96) { lh = H * .96; lw = lh * LA; }
     return { cw, ch, W, H, lw, lh, lx: (W - lw) / 2, ly: (H - lh) / 2 };
   }
   function paint(g) {
@@ -2819,37 +2836,48 @@ window.App = (function () {
       if (!c.classList.contains('empty')) return;
       const si = SI[i], q = Z.solved ? si : Z.perm[si], ox = (q % COLS) * z.cw, oy = Math.floor(q / COLS) * z.ch;
       c.classList.add('mz');
-      c.style.backgroundImage = 'url("' + window.ASSETS.logo + '"),radial-gradient(circle at 50% 45%,#fffdf7 0%,#fff4df 60%,#f6e3bd 100%)';
+      c.style.backgroundImage = 'url("' + window.ASSETS.emblem + '"),radial-gradient(circle at 50% 45%,#fffdf7 0%,#fff4df 60%,#f6e3bd 100%)';
       c.style.backgroundSize = z.lw + 'px ' + z.lh + 'px,' + z.W + 'px ' + z.H + 'px';
       c.style.backgroundPosition = (z.lx - ox) + 'px ' + (z.ly - oy) + 'px,' + (-ox) + 'px ' + (-oy) + 'px';
       c.style.rotate = Z.solved ? '0deg' : Z.rot[si] + 'deg';
     });
   }
   /* آخر الجولة (كل الخانات فارغة): احتفال داخل اللوحة.
-     1) القطع كتطير وتختفي واحدة واحدة بدوران خفيف  2) الشعار الذهبي كينط فالوسط وكيدوز عليه خط ضو، وراه أشعة كدور
-     3) قصاصات ملونة كتطرطق من الوسط وكطيح داخل اللوحة  4) done() */
+     1) كل قطعة كتطير من بلاصتها لبلاصتها الصحيحة وكتعدل الميلة، فكيتجمع الشعار  2) الشعار كامل كيبان فوق القطع، كينط وكيدوز عليه خط ضو، وراه أشعة
+     3) قصاصات ملونة  4) done() */
   const CONF = ['#1FA3B3', '#FD7E0B', '#ffd23f', '#e9558a', '#36b34a', '#7b5cd6', '#ffffff'];
   function assemble(g, done) {
     const C = g ? cells(g) : [];
     if (!C.length || C.some(c => !c.classList.contains('empty')) || RM()) { done(); return; }
     paint(g);
-    const W = g.clientWidth, H = g.clientHeight, cx = W / 2, cy = H / 2;
-    // 1) القطع كتختفي من الأطراف للوسط
-    const ord = C.map((c, k) => ({ c, d: Math.hypot(c.offsetLeft + c.offsetWidth / 2 - cx, c.offsetTop + c.offsetHeight / 2 - cy) })).sort((a, b) => b.d - a.d);
-    ord.forEach((o, k) => o.c.animate([{ scale: '.94', opacity: 1, rotate: o.c.style.rotate || '0deg' }, { scale: '1.08', opacity: 1, offset: .35 }, { scale: '0', opacity: 0, rotate: '25deg' }],
-      { duration: 360, delay: k * 45, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' }));
-    const t1 = ord.length * 45 + 260;
+    const W = g.clientWidth, H = g.clientHeight, cx = W / 2, cy = H / 2, Z = g._pz, SI = slots(C), z = geo(g, C);
+    // 1) التجميع: الخانة si كتولّي تعرض القطعة ديالها، وكتجي من الخانة اللي كانت فيها هاد القطعة
+    const at = {}, holder = {};
+    C.forEach((c, i) => { at[SI[i]] = { x: c.offsetLeft, y: c.offsetTop, r: parseFloat(c.style.rotate) || 0 }; });
+    Z.perm.forEach((q, j) => { holder[q] = j; });
+    Z.solved = true; paint(g);
+    const order = C.map((c, i) => ({ c, si: SI[i] })).sort(() => Math.random() - .5);
+    order.forEach((o, k) => {
+      const from = at[holder[o.si]] || at[o.si], to = at[o.si];
+      o.c.style.zIndex = 5;
+      o.c.animate([{ translate: (from.x - to.x) + 'px ' + (from.y - to.y) + 'px', rotate: from.r + 'deg', scale: '1' },
+        { translate: '0 0', rotate: '0deg', scale: '1.06', offset: .85 }, { translate: '0 0', rotate: '0deg', scale: '1' }],
+        { duration: 520, delay: k * 45, easing: 'cubic-bezier(.45,.05,.3,1)', fill: 'backwards' });
+    });
+    const t1 = order.length * 45 + 560;
+    setTimeout(() => { if (g.isConnected) App.sound.sel(); }, t1 - 80);
     // 2) النجمة والأشعة
     const fx = document.createElement('div'); fx.className = 'mz-win';
     const E = window.ASSETS.emblem;
     fx.innerHTML = '<i class="mz-rays"></i><span class="mz-star"><img alt="" src="' + E + '"><i class="mz-shine" style="-webkit-mask-image:url(' + E + ');mask-image:url(' + E + ')"></i></span>';
     g.appendChild(fx);
-    const sz = Math.min(W, H) * .62; fx.style.setProperty('--sz', sz + 'px');
+    const sz = z ? z.lh * W / z.W : Math.min(W, H) * .62; fx.style.setProperty('--sz', sz + 'px');
+    setTimeout(() => { if (g.isConnected) C.forEach(c => c.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' })); }, t1 + 150);
     const star = fx.querySelector('.mz-star'), rays = fx.querySelector('.mz-rays');
     rays.animate([{ opacity: 0, transform: 'translate(-50%,-50%) scale(.4) rotate(0deg)' }, { opacity: .95, transform: 'translate(-50%,-50%) scale(1) rotate(90deg)', offset: .3 }, { opacity: .8, transform: 'translate(-50%,-50%) scale(1.05) rotate(300deg)' }],
       { duration: 2200, delay: t1, easing: 'linear', fill: 'both' });
-    star.animate([{ transform: 'translate(-50%,-50%) scale(0) rotate(-40deg)' }, { transform: 'translate(-50%,-50%) scale(1.22) rotate(8deg)', offset: .55 }, { transform: 'translate(-50%,-50%) scale(.94) rotate(-3deg)', offset: .78 }, { transform: 'translate(-50%,-50%) scale(1) rotate(0deg)' }],
-      { duration: 700, delay: t1, easing: 'cubic-bezier(.3,1.4,.5,1)', fill: 'both' });
+    star.animate([{ transform: 'translate(-50%,-50%) scale(1)', opacity: 0 }, { transform: 'translate(-50%,-50%) scale(1)', opacity: 1, offset: .25 }, { transform: 'translate(-50%,-50%) scale(1.14)', opacity: 1, offset: .6 }, { transform: 'translate(-50%,-50%) scale(1)', opacity: 1 }],
+      { duration: 700, delay: t1, easing: 'ease-out', fill: 'both' });   // كيبان فبلاصة القطع المجمّعة ومن بعد كينط
     star.animate([{ filter: 'drop-shadow(0 0 0 rgba(255,200,40,0))' }, { filter: 'drop-shadow(0 0 22px rgba(255,200,40,.95))' }, { filter: 'drop-shadow(0 0 8px rgba(255,200,40,.6))' }],
       { duration: 1400, delay: t1 + 500, iterations: 1, fill: 'both' });
     fx.querySelector('.mz-shine').animate([{ backgroundPosition: '-160% 0' }, { backgroundPosition: '260% 0' }], { duration: 900, delay: t1 + 650, easing: 'ease-in-out', fill: 'both' });   // خط الضو كيدوز على الشعار
@@ -2873,7 +2901,7 @@ window.App = (function () {
       if (g.isConnected) { fx.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' }).onfinish = () => fx.remove(); }
       if (g._pz) { g._pz.solved = false; g._pz.n = -1; }
       done();
-    }, t1 + 2000);
+    }, t1 + 1900);
   }
   /* البطاقات الممتلئة تتحول واحدة واحدة إلى خانات فارغة (قطع الشعار)، ثم التجميع (للمضاعفات: البطاقات لا تنفد) */
   function stamp(g, done) {
@@ -4144,6 +4172,20 @@ window.App = (function () {
     CARDS, parse, rng,
     prof() { return App.store.get('profile') || {}; },
     isTeacher(p) { return (p || App.duel.prof()).role === 'teacher'; },
+    /* بطل وطني: أتقن جميع جولات جميع المواد (≥ MASTERY). كيقدر يلعب مع الأبطال بحالو من المغرب كامل */
+    champ(p) {
+      p = p || App.duel.prof(); if (App.duel.isTeacher(p)) return false;
+      const R = p.rounds || {}, M = App.data.MASTERY, D = App.data.subjects;
+      return ['math', 'fr', 'ar', 'sci'].every(sub => D[sub] && D[sub].skills.every(s => { for (let i = 1; i <= s.n; i++) { const r = R[sub + '.' + s.id + '.' + i]; if (!r || r.acc < M) return false; } return true; }));
+    },
+    /* التلاميذ اللي حظرتهم [{u, n, av}]: ما كيبانوش ليا، والدعوات ديالهم كترفض بوحدها */
+    blockList() { return (App.duel.prof().blk || []).filter(x => x && x.u); },
+    blocked() { return App.duel.blockList().map(x => x.u); },
+    block(u, on) {   // u: {uid, n, av}
+      const p = App.duel.prof(), b = App.duel.blockList().filter(x => x.u !== u.uid);
+      if (on !== false) b.push({ u: u.uid, n: String(u.n || '').slice(0, 20), av: u.av || '' });
+      App.store.set('profile', Object.assign({}, p, { blk: b.slice(-200) }));
+    },
     gender(av) { return App.data.avatars.f.indexOf(av) !== -1 ? 'f' : 'm'; },
     /* رمز اللاعب ARQ-XXXXXX: يُنشأ مرة واحدة ويُحفظ في الملف */
     myCode() {
@@ -4267,26 +4309,25 @@ window.App = (function () {
             s.Q[q] = null; s.A[a] = null;
             const n = take(t); if (n) { s.Q[q] = n; s.A[a] = n; }
             s.mark = null;
-            // البطاقتان الجديدتان لا تبقيان في مكان الزوج القديم: كل البطاقات تتبدل أماكنها مع حركة،
-            // فلا يعرف اللاعب أي بطاقتين دخلتا (نفس اللعب العادي)
+            // البطاقتان الجديدتان لا تبقيان في مكان الزوج القديم: البطاقات تتبدل أماكنها بحركة سريعة،
+            // والخانات الخاوية (قطع الشعار) كتبقى فبلاصتها (نفس اللعب العادي)
             if (s.done < s.total) { mix(s.Q); mix(s.A); }
             render(); flip(old);
             if (s.done >= s.total) return end();
-            setTimeout(() => { if (s.fin) return; s.lock = false; s.lt = Date.now(); }, 500);
-          }, 380);
+            s.lock = false; s.lt = Date.now();   // اللعب كيكمل ديريكت، الحركة سريعة وبصرية فقط
+          }, 150);
         } else {
           s.bad++; s.run = 0; s.pts = Math.max(0, s.pts - 2); App.sound.bad();
           if (s.errs.length < 40) s.errs.push({ id: s.Q[q].id, w: String(s.A[a].a).slice(0, 120) });   // للتفاصيل: السؤال + الجواب اللي اختار
           s.mark = { q, a, ok: false }; render(); if (opt.onPair) opt.onPair(s);
           App.fx.bad(box.querySelectorAll('.pl-c.bad'), box, true);
-          setTimeout(() => { if (s.fin) return; s.mark = null; s.lock = false; render(); }, 480);
+          setTimeout(() => { if (s.fin) return; s.mark = null; s.lock = false; render(); }, 280);
         }
       }
-      // تبديل الأماكن: الأسئلة بين خانات الأسئلة، والأجوبة بين خانات الأجوبة
+      // تبديل الأماكن: الأسئلة بين خانات الأسئلة، والأجوبة بين خانات الأجوبة (غير اللي فيهم بطاقات)
       function mix(arr) {
-        const cards = arr.filter(Boolean); if (cards.length < 2) return;
-        const slots = App.rounds.shuffle([...arr.keys()]).slice(0, cards.length);
-        arr.fill(null); cards.forEach((o, k) => { arr[slots[k]] = o; });
+        const idx = [], cards = []; arr.forEach((o, i) => { if (o) { idx.push(i); cards.push(o); } }); if (cards.length < 2) return;
+        const sh = App.rounds.shuffle(cards); idx.forEach((ix, k) => { arr[ix] = sh[k]; });   // الخانات الخاوية ثابتة
       }
       function snap() { const m = {}; box.querySelectorAll('.pl-c[data-id]').forEach(c => { m[c.dataset.id] = c.getBoundingClientRect(); }); return m; }
       function flip(old) {
@@ -4294,7 +4335,7 @@ window.App = (function () {
           const o = old[c.dataset.id];
           if (!o) { c.classList.add('pop'); return; }
           const r = c.getBoundingClientRect(), dx = o.left - r.left, dy = o.top - r.top;
-          if ((dx || dy) && c.animate) c.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' }], { duration: 480, easing: 'cubic-bezier(.3,.8,.3,1)' });
+          if ((dx || dy) && c.animate) c.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' }], { duration: 170, easing: 'cubic-bezier(.2,.8,.3,1)' });
         });
       }
       function end() {
@@ -4369,15 +4410,20 @@ window.App = (function () {
 
   /* بياناتي كما يراها الآخرون */
   function meData(uid) {
-    const p = App.duel.prof(), t = App.duel.isTeacher(p);
+    const p = App.duel.prof(), t = App.duel.isTeacher(p), ch = !t && App.duel.champ(p);
+    if (ch && !p.champ) App.store.set('profile', Object.assign({}, p, { champ: true }));   // كيتسجل فالحساب (القواعد كتعتمد عليه)
     return { uid, n: String(p.name || '').trim().split(/\s+/)[0], av: App.data.av(p.avatar, p.gender), g: App.duel.gender(App.data.av(p.avatar, p.gender)), code: App.duel.myCode(),
-      tcode: t ? App.duel.myCode() : (p.tcode || ''), lvl: t ? 0 : (p.level || 0), role: t ? 'teacher' : 'student', pw: App.rules.power(p.wins, p.losses), pts: p.points || 0, st: t ? 99 : (p.stars || 0) };
+      tcode: t ? App.duel.myCode() : (p.tcode || ''), lvl: t ? 0 : (p.level || 0), role: t ? 'teacher' : 'student', pw: App.rules.power(p.wins, p.losses), pts: p.points || 0, st: t ? 99 : (p.stars || 0), ch: ch ? 1 : 0 };
   }
-  /* هل هذا اللاعب من قسمي؟ */
+  /* هل هذا اللاعب معايا؟ كل التلاميذ ديال نفس الأستاذ (نفس رمز الأستاذ) كيلعبو مع بعضياتهم، كيفما كان المستوى
+     (الأستاذ هو اللي كيتحكم وكيتبع التلاميذ ديالو). والبطل الوطني (أتقن اللعبة كاملة) كيلعب حتى مع الأبطال من المغرب كامل.
+     اللي محظور ما كيبانش */
   function mate(me, o) {
-    if (!o || o.uid === me.uid || o.tcode !== me.tcode || !me.tcode) return false;
+    if (!o || o.uid === me.uid || App.duel.blocked().indexOf(o.uid) !== -1) return false;
+    if (me.ch && o.ch && o.role === 'student') return true;   // الأبطال: مع الأبطال من المغرب كامل
+    if (o.tcode !== me.tcode || !me.tcode) return false;
     if (me.role === 'teacher') return o.role === 'student';
-    return o.role === 'teacher' || o.lvl === me.lvl;
+    return true;
   }
 
   const S = { on: false, beat: 0, unInv: null, code: null, uid: null, room: null, lastStart: null, inv: {}, seen: {} };
@@ -4452,23 +4498,31 @@ window.App = (function () {
         }
       }), () => {});
     },
-    /* زملاء القسم المتصلون الآن والمتاحون (يتحدث لحظيا) */
+    /* زملاء الأستاذ المتصلون الآن والمتاحون (+ الأبطال إلا كنت بطل)، يتحدث لحظيا */
     mates(cb) {
       let un = null, alive = true;
       fb().then(({ db, uid }) => {
         if (!alive) return;
         const me = meData(uid);
-        un = db.collection(PRES).where('tcode', '==', me.tcode || '-').onSnapshot(q => {
-          cb(q.docs.map(d => d.data()).filter(o => mate(me, o) && o.st !== 'busy' && Date.now() - o.at < ALIVE));   // اللي بوحدو فغرفتو حتى هو متاح
-        }, () => cb([]));
+        let A = [], B = [];
+        const out = () => {
+          const ok = o => mate(me, o) && o.st !== 'busy' && Date.now() - o.at < ALIVE;   // اللي بوحدو فغرفتو حتى هو متاح
+          const mine = A.filter(ok), seen = new Set(mine.map(o => o.uid));
+          // الأبطال من أقسام أخرى: 20 اللي ظهرو مؤخرا، بعلامة 🏆
+          const nat = B.filter(o => ok(o) && !seen.has(o.uid) && o.tcode !== me.tcode).sort((x, y) => y.at - x.at).slice(0, 20).map(o => Object.assign({ nat: 1 }, o));
+          cb(mine.concat(nat));
+        };
+        un = [db.collection(PRES).where('tcode', '==', me.tcode || '-').onSnapshot(q => { A = q.docs.map(d => d.data()); out(); }, () => cb([]))];
+        if (me.ch) un.push(db.collection(PRES).where('ch', '==', 1).limit(80).onSnapshot(q => { B = q.docs.map(d => d.data()); out(); }, () => {}));
       }).catch(() => cb(null));
-      return () => { alive = false; if (un) un(); };
+      return () => { alive = false; if (un) un.forEach(f => f()); };
     },
     /* البحث بالرمز: {user} أو {err: 'none' | 'class'} */
     async find(code) {
       const { db, uid } = await fb(), me = meData(uid);
-      // البحث داخل قسمي فقط (القواعد لا تسمح برؤية غيره)
-      const q = await db.collection(PRES).where('tcode', '==', me.tcode || '-').where('code', '==', code).limit(1).get();
+      // البحث عند أستاذي (والأبطال إلا كنت بطل)، القواعد لا تسمح برؤية غيرهم
+      let q = await db.collection(PRES).where('tcode', '==', me.tcode || '-').where('code', '==', code).limit(1).get();
+      if (q.empty && me.ch) q = await db.collection(PRES).where('ch', '==', 1).where('code', '==', code).limit(1).get();   // البطل كيلقى الأبطال
       const o = q.empty ? null : q.docs[0].data();
       if (!o || Date.now() - o.at > ALIVE || o.uid === uid) return { err: 'none' };
       if (!mate(me, o)) return { err: 'class' };
@@ -5901,25 +5955,26 @@ window.App = (function () {
         const last = st.done >= st.total;
         if (!last) reshuffle();
         render(); flip(old);
-        setTimeout(() => { if (!st) return; st.lock = false; st.lt = Date.now(); if (last) finish(); }, last ? 250 : 520);
-      }, 420);
+        // اللعب كيكمل ديريكت: الحركة غير بصرية وسريعة، ما كتسناهاش
+        if (last) setTimeout(() => { if (st) finish(); }, 200); else { st.lock = false; st.lt = Date.now(); }
+      }, 150);
     } else {                                    // خطأ: تبقى البطاقتان في مكانهما
       st.bad++; st.run = 0; st.pts = Math.max(0, st.pts - 2);
       msg(App.t('wrong'), 'bad'); App.sound.bad();
       st.mark = { q, a, ok: false }; render();
       App.fx.bad(st.el.querySelectorAll('.pl-grid .pl-c.bad'), st.el.querySelector('.pl-grid'));
-      setTimeout(() => { if (!st) return; st.mark = null; st.lock = false; render(); }, 520);
+      setTimeout(() => { if (!st) return; st.mark = null; st.lock = false; render(); }, 280);
     }
   }
 
   // تبديل أماكن البطاقات الباقية: الأسئلة بين الأسئلة والأجوبة بين الأجوبة
   function reshuffle() {
+    // البطاقات كتتبدل غير بين الخانات اللي فيها بطاقات؛ الخانات الخاوية (قطع الشعار) كتبقى فبلاصتها
     const mix = arr => {
       const idx = [], cards = [];
       arr.forEach((o, i) => { if (o) { idx.push(i); cards.push(o); } });
       if (cards.length < 2) return;
-      const slots = App.rounds.shuffle([...arr.keys()]).slice(0, cards.length);
-      arr.fill(null); cards.forEach((o, k) => { arr[slots[k]] = o; });
+      const sh = App.rounds.shuffle(cards); idx.forEach((ix, k) => { arr[ix] = sh[k]; });
     };
     mix(st.Q); mix(st.Aa);
   }
@@ -5930,7 +5985,7 @@ window.App = (function () {
       if (!o) { c.classList.add('pop'); return; }
       const r = c.getBoundingClientRect(), dx = o.left - r.left, dy = o.top - r.top;
       if (!dx && !dy) return;
-      if (c.animate) c.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' }], { duration: 480, easing: 'cubic-bezier(.3,.8,.3,1)' });
+      if (c.animate) c.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' }], { duration: 170, easing: 'cubic-bezier(.2,.8,.3,1)' });
     });
   }
 
@@ -7064,14 +7119,15 @@ window.App = (function () {
     document.body.appendChild(d); return d;
   }
   function mateCard(u, btn) {
-    return '<span class="cx-av o"><img alt="" src="' + C().avOf(u.av) + '"></span><span class="cx-mi"><b>' + C().esc(u.n) + (u.role === 'teacher' ? ' 👨‍🏫' : '') + '</b>' +
+    return '<span class="cx-av o"><img alt="" src="' + C().avOf(u.av) + '"></span><span class="cx-mi"><b>' + C().esc(u.n) + (u.role === 'teacher' ? ' 👨‍🏫' : '') + (u.nat ? ' 🏆' : '') + '</b>' +
       '<small><img alt="" src="' + window.ASSETS.icTrophy + '">' + (u.pts || 0) + '<img alt="" src="' + window.ASSETS['rank_' + App.rules.rankFace(u.pw || 0)] + '"></small></span>' + (btn || '');
   }
   /* خانة خاوية فالغرفة: لائحة زملاء القسم المتصلين + البحث بالرمز. الضغط = دعوة (الخانة كتبان «ننتظر الرد») */
   function inviteDlg(onPick) {
     const d = dlg('<img class="mp-envl" alt="" src="' + window.ASSETS.mp_invite + '"><h2>' + t('cxInviteSlot') + '</h2>' +
       '<div class="ui-field cx-code" dir="ltr"><img alt="" src="' + window.ASSETS.icCode + '"><b>ARQ-</b><input autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXXXX"><button class="cx-find" aria-label="search">🔎</button></div>' +
-      '<div class="cx-found"></div><h3 class="cx-sec">👥 ' + t(App.duel.isTeacher() ? 'cxMyStudents' : 'cxMates') + '</h3><div class="cx-mates"><div class="cx-spin sm"></div></div>' +
+      '<div class="cx-found"></div><h3 class="cx-sec">👥 ' + t(App.duel.isTeacher() ? 'cxMyStudents' : 'cxMates') + '</h3><div class="cx-mates"><div class="cx-spin sm"></div></div><div class="cx-natw"></div>' +
+      (App.duel.blockList().length ? '<button class="cx-blk-l">🚫 ' + t('cxBlocked') + ' (' + App.duel.blockList().length + ')</button>' : '') +
       '<button class="ui-btn2 cx-x">' + t('cxClose') + '</button>', 'cx-room');
     const list = d.querySelector('.cx-mates'), inp = d.querySelector('input'), out = d.querySelector('.cx-found');
     const busy = new Set([...(App.net.others() || []).map(o => o.uid)]);
@@ -7079,8 +7135,12 @@ window.App = (function () {
     const un = App.net.mates(L => {
       if (L === null) { list.innerHTML = '<p class="cx-empty">' + t('cxNetErr') + '</p>'; return; }
       L = L.filter(u => !busy.has(u.uid));
-      list.innerHTML = L.length ? L.map((u, i) => '<button class="cx-mate" data-i="' + i + '">' + mateCard(u, '<img class="cx-dot" alt="" src="' + window.ASSETS.mp_online + '">') + '</button>').join('') : '<p class="cx-empty">' + t('cxNobody') + '</p>';
-      list.querySelectorAll('.cx-mate').forEach(b => b.onclick = () => pick(L[+b.dataset.i]));
+      // زملائي (نفس الأستاذ) ومن بعد أبطال المغرب (إلا كنت بطل) فسطر بوحدهم
+      const row = f => L.map((u, i) => f(u) ? '<button class="cx-mate" data-i="' + i + '">' + mateCard(u, '<img class="cx-dot" alt="" src="' + window.ASSETS.mp_online + '">') + '</button>' : '').join('');
+      const mine = row(u => !u.nat), nat = row(u => u.nat);
+      list.innerHTML = mine || '<p class="cx-empty">' + t('cxNobody') + '</p>';
+      d.querySelector('.cx-natw').innerHTML = nat ? '<h3 class="cx-sec">🏆 ' + t('cxNatMates') + '</h3><div class="cx-mates">' + nat + '</div>' : '';
+      d.querySelectorAll('.cx-mates .cx-mate').forEach(b => b.onclick = () => pick(L[+b.dataset.i]));
     });
     inp.addEventListener('input', () => { inp.value = App.ui.code6(inp.value); out.innerHTML = ''; });
     d.querySelector('.cx-find').onclick = () => {
@@ -7092,20 +7152,34 @@ window.App = (function () {
       }).catch(() => { out.innerHTML = '<p class="bad">' + t('cxNetErr') + '</p>'; });
     };
     d.querySelector('.cx-x').onclick = () => { un(); d.remove(); };
+    const bl = d.querySelector('.cx-blk-l'); if (bl) bl.onclick = () => blockDlg();
+  }
+  /* لائحة المحظورين: إلغاء الحظر */
+  function blockDlg() {
+    const L = App.duel.blockList();
+    const d = dlg('<h2>🚫 ' + t('cxBlocked') + '</h2><div class="cx-blk">' + L.map((x, i) => '<div class="cx-mate row"><span class="cx-av o"><img alt="" src="' + C().avOf(x.av) + '"></span><span class="cx-mi"><b>' + C().esc(x.n) + '</b></span><button class="ui-btn2 cx-ub" data-i="' + i + '">' + t('cxUnblock') + '</button></div>').join('') + '</div>' +
+      '<button class="ui-btn2 cx-x">' + t('cxClose') + '</button>', 'cx-room');
+    d.querySelectorAll('.cx-ub').forEach(b => b.onclick = () => { const x = L[+b.dataset.i]; App.duel.block({ uid: x.u }, false); b.closest('.cx-mate').remove(); });
+    d.querySelector('.cx-x').onclick = () => d.remove();
   }
   /* دعوة واردة: قبول / رفض، تنتهي بعد 30 ث */
   function incoming(inv) {
     // مشغول (معايا لاعبين ولا فماتش): كنردو «مشغول» باش الداعي ما يبقاش يتسنى 30 ث. بوحدي فغرفتي: الدعوة كتبان عادي
+    if (App.duel.blocked().indexOf(inv.from.uid) !== -1) { App.net.answer(inv, false).catch(() => {}); return; }   // محظور: رفض بلا ما يبان
     if (App.net.state === 'busy' || document.querySelector('.cx-inv')) { App.net.answer(inv, 'busy').catch(() => {}); return; }
     App.sound.invite();
     let n = Math.max(1, 30 - Math.round((Date.now() - (inv.at || Date.now())) / 1000));
     const title = (inv.size || 2) > 2 ? t('cxInvRoom').replace('%', C().esc(inv.from.n)).replace('#', inv.size) : t('cxChallenges').replace('%', C().esc(inv.from.n));
     const d = dlg('<span class="cx-av o big"><img alt="" src="' + C().avOf(inv.from.av) + '"><img class="mp-envb" alt="" src="' + window.ASSETS.mp_invite + '"></span><h2>' + title + ' ⚔️</h2>' +
-      '<p class="cx-left"></p><div class="btns"><button class="ui-btn cx-yes">' + t('cxAccept') + '</button><button class="ui-btn2 cx-no">' + t('cxRefuse') + '</button></div>', 'cx-inv');
+      (inv.from.ch && inv.from.tcode !== (App.duel.prof().tcode || '') ? '<p class="cx-nat">' + t('cxNatHint') + '</p>' : '') +
+      '<p class="cx-left"></p><div class="btns"><button class="ui-btn cx-yes">' + t('cxAccept') + '</button><button class="ui-btn2 cx-no">' + t('cxRefuse') + '</button></div>' +
+      '<button class="cx-blk-l">🚫 ' + t('cxBlock') + '</button>', 'cx-inv');
     App.sound.combo();
     const left = d.querySelector('.cx-left'), tick = () => { left.textContent = t('cxEndsIn').replace('%', n); if (n-- <= 0) { clearInterval(T); d.remove(); } };
     const T = setInterval(tick, 1000); tick();
     d.querySelector('.cx-no').onclick = () => { clearInterval(T); d.remove(); App.net.answer(inv, false).catch(() => {}); };
+    d.querySelector('.cx-blk-l').onclick = () => App.ui.confirm({ title: t('cxBlockQ').replace('%', String(inv.from.n || '')), text: t('cxBlockT'), stay: t('cancel'), go: t('cxBlock'),
+      onGo: () => { clearInterval(T); d.remove(); App.duel.block(inv.from); App.net.answer(inv, false).catch(() => {}); } });
     d.querySelector('.cx-yes').onclick = () => {
       clearInterval(T); d.querySelector('.btns').innerHTML = '<div class="cx-spin sm"></div>';
       App.net.answer(inv, true).then(ok => { d.remove(); if (ok) App.go('ch-room'); else App.ui.confirm({ title: t('cxRoomFull'), text: '', stay: t('ok'), go: t('cancel'), onGo: () => {} }); })
@@ -7128,6 +7202,8 @@ window.App = (function () {
           '<b>' + t('cxRoomW') + '<small>' + t('cxPlayersN').replace('%', n) + '</small></b></button>').join('') + '</div>' +   // سطرين ثابتين: غرفة / N لاعبين
         '<p class="cx-hint">🎯 ' + t('cxRoomHint') + '</p><p class="cx-st bad" hidden></p></div>';
       const st = el.querySelector('.cx-st');
+      const pf = App.duel.prof();   // أول مرة كيولّي بطل وطني: كنخبروه
+      if (App.duel.champ(pf) && !pf.champSeen) { App.store.set('profile', Object.assign({}, pf, { champSeen: 1 })); setTimeout(() => { if (App.sound.star) App.sound.star(); App.ui.confirm({ title: t('cxNatTitle'), text: t('cxNatText'), stay: t('ok'), go: '', onGo: () => {} }); }, 400); }
       App.net.online(true).catch(() => { st.hidden = false; st.textContent = t('cxNetErr'); });
       el.querySelectorAll('.mp-room').forEach(b => b.onclick = () => {
         if (b.disabled) return; b.disabled = true; App.sound.sel();
