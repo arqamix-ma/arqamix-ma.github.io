@@ -522,7 +522,7 @@ html[dir=rtl] .hm-go::after{left:9px;transform:rotate(-135deg)}
 /* الشبكة: 3 أعمدة × 4 صفوف، في وسط المساحة المتبقية بلا تمرير */
 /* البطاقات مستطيلات أفقية: العرض أكبر من الارتفاع (4:3) */
 .pl-grid{width:min(94vw,520px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:auto;
-  gap:clamp(8px,2.4vw,12px);margin:clamp(8px,2vh,18px) 0 auto}   /* البطاقات مباشرة تحت المطلوب، لا في أسفل الشاشة */
+  gap:clamp(12px,3.4vw,16px) clamp(9px,2.6vw,13px);margin:clamp(8px,2vh,18px) 0 auto}   /* فراغ واضح بين البطاقات، خصوصا فوق/تحت بسباب الظل */   /* البطاقات مباشرة تحت المطلوب، لا في أسفل الشاشة */
 .pl-grid .pl-c{aspect-ratio:var(--car,8/5)}
 /* اللوحة في وسط الشاشة تماما (نفس المساحة فوقها وتحتها) متى سمح المكان */
 .pl-grid.mid{position:absolute;left:50%;transform:translateX(-50%);margin:0}
@@ -833,10 +833,10 @@ button.cx-av{cursor:pointer}
 .cx-in{background:#fff;border:2px dashed #b9d9de;outline:0}
 .cx-in:focus{border-style:solid;border-color:var(--teal)}
 .cx-in::placeholder{color:#9bb0b6;font-weight:600}
-.cx-dd{width:100%;min-height:48px;border-radius:14px;background:#fff;border:2px solid #e3ecee;display:flex;align-items:center;gap:6px;padding:3px 8px;font:750 12.5px/1.25 var(--font);color:var(--ink);cursor:pointer;text-align:start}
-.cx-dd img{width:30px;height:30px;object-fit:contain;flex:none}
+.cx-dd{width:100%;min-height:48px;border-radius:14px;background:#fff;border:2px solid #e3ecee;display:flex;align-items:center;gap:6px;padding:3px 8px;font:750 15px/1.25 var(--font);color:var(--ink);cursor:pointer;text-align:start}
+.cx-dd img{width:34px;height:34px;object-fit:contain;flex:none}
 .cx-dd span{flex:1;min-width:0;overflow:hidden;white-space:nowrap}
-.cx-dd small{display:block;font:700 10px var(--font);color:#8aa1a7}
+.cx-dd small{display:block;font:700 11px var(--font);color:#8aa1a7}
 .cx-dd em{font-style:normal;color:#9bb0b6}
 .cx-dd i{flex:none;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid var(--teal)}
 .cx-dd.ro{background:#f5f8f9;border-color:transparent;cursor:default}.cx-dd.ro i{display:none}
@@ -917,8 +917,8 @@ img.cx-vs{position:absolute;left:50%;top:30px;transform:translateX(-50%);width:5
 
 /* ===== اللعب ===== */
 .screen.dl{display:block;padding:0;justify-content:stretch;align-items:stretch;justify-items:stretch;--card-q:var(--q-fr);--card-a:var(--a-fr,#fff);--card-abd:var(--abd-fr);--p1:var(--teal);--p2:var(--orange)}
-.dl-box{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,minmax(0,1fr));gap:6px;min-height:0}
-.dl-box.g4{grid-template-columns:repeat(4,1fr);gap:5px}   /* 4 مواضيع: 16 بطاقة */
+.dl-box{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,minmax(0,1fr));gap:10px 8px;min-height:0}   /* فراغ واضح بين البطاقات (الظل ديالهم كيلصقهم) */
+.dl-box.g4{grid-template-columns:repeat(4,1fr);gap:9px 6px}   /* 4 مواضيع: 16 بطاقة */
 .dl-box .pl-c{width:100%;height:100%;min-height:0;aspect-ratio:auto}
 .cx-pill{display:flex;align-items:center;gap:8px;align-self:flex-start;background:#fff;border-radius:99px;padding:3px 12px 3px 3px;box-shadow:0 2px 6px rgba(15,63,79,.12);max-width:100%}
 .cx-pill img{width:30px;height:30px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--p1)}
@@ -952,7 +952,8 @@ img.cx-vs{position:absolute;left:50%;top:30px;transform:translateX(-50%);width:5
 .dcol{position:absolute;inset:0;display:flex;flex-direction:column;gap:7px;padding:calc(var(--th) + 8px + env(safe-area-inset-top)) 8px 10px;max-width:560px;margin:0 auto}
 @keyframes vs-beat{0%,100%{transform:scale(1) rotate(-5deg)}20%{transform:scale(1.2) rotate(4deg)}40%{transform:scale(1.04) rotate(-2deg)}60%{transform:scale(1.14) rotate(5deg)}80%{transform:scale(1.02) rotate(-3deg)}}
 /* إطار المباراة: صورة واحدة (1100×641) ملونة في canvas، والمعلومات فوق خاناتها بالنسب */
-.dhud{position:relative;flex:none;width:min(100%,440px,calc(24dvh * 1100 / 641));margin:0 auto;aspect-ratio:1100/641;direction:ltr;container-type:inline-size}   /* العلو ما كيفوتش 24% من الشاشة: البلاصة الباقية للبطاقات */
+.dhud{position:relative;flex:none;width:min(100%,460px,calc(24dvh * 1100 / 534));margin:0 auto;aspect-ratio:1100/534;direction:ltr;container-type:inline-size}   /* الإطار أعرض بـ 20% (نفس العلو)، والدوائر كترجع دوائر بـ scale */
+.dhud .h-av,.dhud .h-fc,.dhud .h-ic,.dhud .cx-pause{scale:.83 1}   /* العلو ما كيفوتش 24% من الشاشة: البلاصة الباقية للبطاقات */
 .dhud .h-bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .dhud > :not(.h-bg){position:absolute;z-index:1;box-sizing:border-box}
 .dhud .h-av{border-radius:50%;object-fit:cover;background:#fff}
@@ -1200,7 +1201,7 @@ img.cx-vs{position:absolute;left:50%;top:30px;transform:translateX(-50%);width:5
 .mp-slots .mp-pc.me .cx-av,.mp-slots.n2 .mp-pc.o .cx-av{grid-area:av;width:64px;height:64px;margin:4px}
 .mp-slots .mp-pc.me .cx-nm,.mp-slots.n2 .mp-pc.o .cx-nm{grid-area:nm;justify-items:start;text-align:start;background:none;height:auto;padding:0;font-size:19px;align-self:end}
 .mp-slots .mp-pc.me .cx-stt,.mp-slots.n2 .mp-pc.o .cx-stt{grid-area:st;justify-self:start}
-.mp-slots .mp-pc.me .cx-f,.mp-slots.n2 .mp-pc.o .cx-f{grid-area:f;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.mp-slots .mp-pc.me .cx-f,.mp-slots.n2 .mp-pc.o .cx-f{grid-area:f;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 .mp-slots.n2 .mp-pc.o .cx-av{width:56px;height:56px}
 .mp-slots.n2 .mp-empty{min-height:100px}
 /* غرفة 3 و4: الآخرين مربعين (الصورة، الاسم، الحالة) بلا المادة والموضوع */
@@ -2555,7 +2556,7 @@ window.App = (function () {
     wlOk: { ar: 'رائع! 👍', fr: 'Super ! 👍', en: 'Great! 👍' },
   };
   App.lang = 'ar';
-  App.VERSION = '2.1.4';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
+  App.VERSION = '2.1.5';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
   App.t = function (key) { const e = T[key]; return e ? (e[App.lang] || e.ar) : key; };
   /* لغة الواجهة التي اختارها اللاعب. App.lang قد تختلف عنها مؤقتا داخل شاشات مادة لغتها ثابتة (العربية، الفرنسية) */
   App.uiLang = 'ar';
@@ -6447,15 +6448,15 @@ window.App = (function () {
   /* ---------- عناصر مشتركة (تستعملها شاشات تحدي الأبطال أيضا) ---------- */
   App.cx = {
     esc, avOf, first, fmt,
-    /* حقلا المادة والموضوع */
+    /* حقل واحد طويل للجولة: صورة الموضوع، اسم المادة صغير فوق، والموضوع ورقمو. الضغط كيحل المواد ومواضيعها */
     fields(key, ro) {
       const t = App.t, I = key && App.duel.info(key);
       const f = (img, label, val, k) => '<button class="cx-dd' + (ro ? ' ro' : '') + '" data-f="' + k + '"' + (ro ? ' disabled' : '') + '>' + (img ? '<img alt="" src="' + img + '">' : '') +
         '<span><small>' + label + '</small>' + (val ? esc(val) : '<em>' + t('cxChoose') + '</em>') + '</span><i></i></button>';
-      return f(I && I.subImg, t('cxSubject'), I && I.subName, 'sub') + f(I && I.img, t('cxTopic'), I && (I.name + ' · ' + I.n), 'top');
+      return f(I && (I.img || I.subImg), I ? I.subName : t('round'), I && (I.name + ' · ' + I.n), 'top');
     },
     /* المادة والموضوع: الكتابة كتصغر حتى تبان كاملة فالخانة (بلا «...») */
-    fitFields(root) { root.querySelectorAll('.cx-dd span').forEach(s => App.ui.fit(s, 12.5, 8.5)); },
+    fitFields(root) { root.querySelectorAll('.cx-dd span').forEach(s => App.ui.fit(s, 15, 9)); },
     /* اللوحة السفلية: المواد في الأعلى، ثم مواضيع المادة المختارة. taken = موضوع اللاعب الآخر (باهت) */
     sheet(title, cur, list, taken, done) {
       const t = App.t, subs = Object.keys(App.data.subjects).filter(s => list.some(k => k.indexOf(s + '.') === 0));
