@@ -1262,15 +1262,15 @@ img.cx-vs{position:absolute;left:50%;top:30px;transform:translateX(-50%);width:5
 .th-code i{flex:none;width:40px;height:40px;border-radius:50%;background:var(--teal);display:grid;place-items:center;box-shadow:0 3px 0 #1d6f7a}
 .th-code svg{width:21px;height:21px;fill:none;stroke:#fff;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
 .th-code.done b{color:#1f8796;letter-spacing:0}
-.th-big{display:flex;align-items:center;gap:14px;width:100%;border:0;border-radius:26px;padding:14px 16px;color:#fff;cursor:pointer;text-align:start;box-shadow:0 6px 0 var(--sh),0 10px 20px rgba(15,63,79,.15)}
+.th-big{display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:22px;padding:10px 14px;color:#fff;cursor:pointer;text-align:start;box-shadow:0 6px 0 var(--sh),0 10px 20px rgba(15,63,79,.15)}
 .th-big:active{transform:translateY(3px);box-shadow:0 3px 0 var(--sh)}
 .th-big.game{background:linear-gradient(180deg,#ffa53d,var(--orange));--sh:#c85e00}
 .th-big.stat{background:linear-gradient(180deg,#48b9c7,#2a92a0);--sh:#1d6f7a}
-.th-big .ic{flex:none;width:72px;height:72px;border-radius:20px;background:rgba(255,255,255,.95);display:grid;place-items:center}
-.th-big .ic img{width:54px;height:54px;object-fit:contain}
+.th-big .ic{flex:none;width:58px;height:58px;border-radius:16px;background:rgba(255,255,255,.95);display:grid;place-items:center;padding:3px}
+.th-big .ic img{width:100%;height:100%;object-fit:contain}   /* الأيقونة كتعمر الإطار الأبيض */
 .th-big .tx{flex:1;min-width:0}
-.th-big b{display:block;font:750 24px/1.2 var(--font);text-shadow:0 2px 0 rgba(0,0,0,.15)}
-.th-big small{display:block;font:700 13.5px/1.4 var(--font);opacity:.95}
+.th-big b{display:block;white-space:nowrap;overflow:hidden;font:750 20px/1.25 var(--font);text-shadow:0 2px 0 rgba(0,0,0,.15)}
+.th-big small{display:block;white-space:nowrap;overflow:hidden;font:700 13px/1.4 var(--font);opacity:.95}   /* سطر واحد، كيصغر إلا ما دخلش */
 .th-big .go{flex:none;width:12px;height:12px;border-left:4px solid #fff;border-bottom:4px solid #fff;transform:rotate(45deg);margin-inline-start:4px}
 html[dir=ltr] .th-big .go{transform:rotate(-135deg)}
 
@@ -2528,7 +2528,7 @@ window.App = (function () {
     wlOk: { ar: 'رائع! 👍', fr: 'Super ! 👍', en: 'Great! 👍' },
   };
   App.lang = 'ar';
-  App.VERSION = '2.1.0';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
+  App.VERSION = '2.1.1';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
   App.t = function (key) { const e = T[key]; return e ? (e[App.lang] || e.ar) : key; };
   /* لغة الواجهة التي اختارها اللاعب. App.lang قد تختلف عنها مؤقتا داخل شاشات مادة لغتها ثابتة (العربية، الفرنسية) */
   App.uiLang = 'ar';
@@ -7373,6 +7373,7 @@ window.App = (function () {
     el.querySelector('.th-name').textContent = p.name || acc.name || '';
     el.querySelector('.th-sch span').textContent = App.ui.schoolLine({ indep: acc.indep || p.indep, school: acc.school || p.school }, true);
     const cb = el.querySelector('.th-code');
+    el.querySelectorAll('.th-big b').forEach(b => App.ui.fit(b, 20, 14)); el.querySelectorAll('.th-big small').forEach(s => App.ui.fit(s, 13, 10));
     App.ui.fit(cb.querySelector('b'), 34, 16);   // الرمز ديما داخل الإطار
     cb.addEventListener('click', () => App.ui.copy(code, () => { cb.classList.add('done'); cb.querySelector('b').textContent = t('cxCopied'); setTimeout(() => { cb.classList.remove('done'); cb.querySelector('b').textContent = code; }, 1400); }));
     el.querySelector('.game').addEventListener('click', () => App.go('home', { game: true }));
@@ -7385,7 +7386,7 @@ window.App = (function () {
     App.ui.fit(el.querySelector('.th-code b'), 36, 18);
     students().then(L => {
       const lv = new Set(L.map(s => s.lvl)).size, x = el.querySelector('.th-sum');
-      if (x) x.textContent = t('tSumLine').replace('%c', lv).replace('%s', L.length);
+      if (x) { x.textContent = t('tSumLine').replace('%c', lv).replace('%s', L.length); App.ui.fit(x, 13, 10, true); }
     });
   };
 
