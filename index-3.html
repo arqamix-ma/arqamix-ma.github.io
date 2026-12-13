@@ -209,24 +209,37 @@ html[dir=ltr] .ui-logo b{font-size:4.3cqw}
 
 /* ===== مؤثرات اللعب (v12): الكتابة بالإنجليزية دائما ===== */
 #fx{position:fixed;inset:0;z-index:85;pointer-events:none;overflow:hidden}
-
+#fx .t2,.fx-float{direction:ltr;unicode-bidi:isolate}
 .fx-spark{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;will-change:transform,opacity;box-shadow:0 0 8px currentColor}
 .fx-spark.star{width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:2px;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
 .fx-ring{position:absolute;border-radius:18px;border:4px solid #5fe07a;box-shadow:0 0 18px 4px rgba(95,224,122,.75),inset 0 0 14px rgba(95,224,122,.6);will-change:transform,opacity}
 .fx-ring.bad{border-color:#ff5a5f;box-shadow:0 0 18px 4px rgba(255,90,95,.7),inset 0 0 14px rgba(255,90,95,.55)}
-/* شارة حدا النقاط: صغيرة، بإطار أبيض، وما كتغطيش البطاقات */
-.fx-badge{position:absolute;display:flex;align-items:center;gap:5px;padding:3px 11px 3px 6px;border-radius:999px;border:2.5px solid #fff;white-space:nowrap;direction:ltr;
-  font:900 15px/1.15 var(--font);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.18),0 6px 14px rgba(15,63,79,.22);will-change:transform,opacity}
-.fx-badge i{font-style:normal;font-size:17px;line-height:1}
-.fx-badge span{font-size:13px;padding:1px 7px;border-radius:99px;background:rgba(255,255,255,.28)}
-.fx-badge.gn{padding:2px 10px;background:linear-gradient(#4fd16f,#23a24a);font-size:14px}
-.fx-badge.bd{background:linear-gradient(#ff6b6f,#e0353b)}
-.fx-badge.cb.t-1{background:linear-gradient(#ffa63d,#f06a0c)}
-.fx-badge.cb.t-2{background:linear-gradient(#4fb6ff,#1d74e0)}
-.fx-badge.cb.t-3{background:linear-gradient(#c36bff,#8a2fe0)}
-.fx-badge.cb.t-4{background:linear-gradient(90deg,#ff5e7e,#ffb43c,#37c871,#3b8bff,#a35cff)}
-.fx-badge.mini{gap:3px;padding:2px 7px 2px 5px;border-width:2px;font-size:14px}
-.fx-badge.mini i{font-size:14px}
+.fx-float{position:absolute;transform:translate(-50%,-50%);font:900 34px/1 var(--font);color:#fff;
+  text-shadow:0 2px 0 #1f8a3c,0 4px 0 #136328,0 0 16px rgba(95,224,122,.95);white-space:nowrap;will-change:transform,opacity}
+.fx-combo{position:absolute;left:0;top:0;width:0;height:0;will-change:transform,opacity}
+.fx-combo .rays{position:absolute;left:-170px;top:-170px;width:340px;height:340px;border-radius:50%;
+  background:repeating-conic-gradient(rgba(255,214,64,.55) 0 9deg,rgba(255,214,64,0) 9deg 22deg);
+  -webkit-mask:radial-gradient(closest-side,#000 18%,transparent 100%);mask:radial-gradient(closest-side,#000 18%,transparent 100%)}
+.fx-combo .core{position:absolute;left:-120px;top:-120px;width:240px;height:240px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,244,190,.95),rgba(255,190,40,.55) 45%,rgba(255,150,0,0) 100%)}
+.fx-combo::before{content:'';position:absolute;left:-190px;top:-110px;width:380px;height:220px;border-radius:50%;background:radial-gradient(closest-side,rgba(15,40,60,.35),rgba(15,40,60,0))}
+.fx-combo .txt{position:absolute;left:50%;top:50%;transform:translate(-50%,-62%);text-align:center;white-space:nowrap;direction:ltr}
+.fx-combo .t1{display:block;font:900 clamp(44px,13vw,74px)/1.05 var(--font);color:#fff2a8;letter-spacing:1px;-webkit-text-stroke:2px #c25808;paint-order:stroke fill;
+  text-shadow:0 2px 0 #ffd23f,0 4px 0 #ff9d00,0 7px 0 #c25808,0 10px 14px rgba(120,40,0,.45),0 0 28px rgba(255,190,40,.95)}
+/* «+3» تحت الكلمة: كتابة لامعة بلا إطار */
+.fx-combo .t2{display:block;margin-top:2px;font:900 34px/1.1 var(--font);color:#fff;-webkit-text-stroke:2px #e8380c;paint-order:stroke fill;
+  text-shadow:0 3px 0 #9c2400,0 0 16px rgba(255,140,20,.95)}
+.fx-combo.t-2 .t1{color:#e9f8ff;-webkit-text-stroke-color:#1650b8;text-shadow:0 2px 0 #7fd3ff,0 4px 0 #2f8cff,0 7px 0 #1650b8,0 10px 14px rgba(10,40,120,.45),0 0 30px rgba(80,180,255,.95)}
+.fx-combo.t-2 .rays{background:repeating-conic-gradient(rgba(110,200,255,.55) 0 9deg,rgba(110,200,255,0) 9deg 22deg)}
+.fx-combo.t-2 .core{background:radial-gradient(closest-side,rgba(225,245,255,.95),rgba(90,180,255,.5) 45%,rgba(60,140,255,0))}
+.fx-combo.t-3 .t1{color:#ffe6ff;-webkit-text-stroke-color:#7a1fc2;text-shadow:0 2px 0 #ff9df1,0 4px 0 #c94dff,0 7px 0 #7a1fc2,0 10px 14px rgba(60,0,100,.45),0 0 32px rgba(214,110,255,.95)}
+.fx-combo.t-3 .rays{background:repeating-conic-gradient(rgba(220,130,255,.55) 0 9deg,rgba(220,130,255,0) 9deg 22deg)}
+.fx-combo.t-3 .core{background:radial-gradient(closest-side,rgba(255,235,255,.95),rgba(200,110,255,.5) 45%,rgba(160,60,255,0))}
+.fx-combo.t-4 .t1{background:linear-gradient(90deg,#ff5e7e,#ffc93c,#37c871,#3b8bff,#a35cff,#ff5e7e);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:none;-webkit-text-stroke:0;filter:drop-shadow(0 4px 0 rgba(90,30,120,.55)) drop-shadow(0 0 16px rgba(255,255,255,.9));animation:fxRainbow .8s linear infinite}
+@keyframes fxRainbow{to{background-position:200% 0}}
+.fx-float{font-size:26px;color:#3fdc6b;-webkit-text-stroke:1.5px #fff;paint-order:stroke fill;text-shadow:0 2px 0 #1f8a3c,0 3px 6px rgba(19,99,40,.45),0 0 14px rgba(95,224,122,.9)}
+.fx-float.bad{color:#ff4d55;text-shadow:0 2px 0 #b3262b,0 3px 6px rgba(125,20,23,.45),0 0 14px rgba(255,90,95,.9)}
 
 /* ===== الشاشة 1: البداية ===== */
 .screen-start{--lw:min(82vw,460px);gap:clamp(24px,5vh,48px);padding-bottom:8vh}
@@ -2562,7 +2575,7 @@ window.App = (function () {
     wlOk: { ar: 'رائع! 👍', fr: 'Super ! 👍', en: 'Great! 👍' },
   };
   App.lang = 'ar';
-  App.VERSION = '2.2.1';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
+  App.VERSION = '2.2.2';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
   App.t = function (key) { const e = T[key]; return e ? (e[App.lang] || e.ar) : key; };
   /* لغة الواجهة التي اختارها اللاعب. App.lang قد تختلف عنها مؤقتا داخل شاشات مادة لغتها ثابتة (العربية، الفرنسية) */
   App.uiLang = 'ar';
@@ -2869,8 +2882,8 @@ window.App = (function () {
 
 /* ===== مؤثرات اللعب (نقلت من v12) =====
    الكتابة هنا بالإنجليزية دائما مهما كانت لغة اللعبة (قرار نهائي): COMBO! · SUPER! · AMAZING! · LEGENDARY! و +نقاط.
-   good(cards, grid, gain, run): حلقة خضراء + شرر خفيف على البطاقتين، و«+نقاط» أو الكومبو (كل 3 متتالية) شارة صغيرة حدا النقاط.
-   bad(cards, grid): حلقة حمراء على البطاقتين، وشارة «−2» حدا النقاط. ولا مؤثر وسط اللوحة باش ما يتقلش اللعب. */
+   good(cards, grid, gain, run): حلقة خضراء + شرر خفيف على البطاقتين، و«+نقاط» (كتابة لامعة) أو الكومبو (أشعة وضو وألوان، كل 3 متتالية) صغار حدا النقاط.
+   bad(cards, grid): حلقة حمراء على البطاقتين، و«−2» لامعة بالأحمر حدا النقاط. ولا مؤثر وسط اللوحة باش ما يتقلش اللعب. */
 (function () {
   const RM = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
   let layer = null;
@@ -2903,23 +2916,42 @@ window.App = (function () {
     const h = grid.closest('.dl-half'), sc = grid.closest('.screen') || document, c = h && sc.querySelector('.dl-cnt[data-p="' + h.dataset.p + '"]');
     return c || sc.querySelector('.dl-pts, .pl-pts, .h-sc.me');
   }
-  function badge(grid, cls, html, dur, mini) {   // mini: نسخة قصيرة بعرض العداد (نفس التيليفون)
-    const a = anchor(grid); if (!a) return;
-    const r = a.getBoundingClientRect(); if (!r.width) return;
-    const flip = !!grid.closest('.rot'), on = a.classList.contains('dl-cnt'), d = mk('fx-badge ' + cls + (on ? ' mini' : '')); d.innerHTML = on && mini ? mini : html;
-    const w = innerWidth, R = flip ? ' rotate(180deg)' : '';
-    const y = r.top + r.height / 2, lift = on ? 0 : r.height / 2 + 16;   // نفس التيليفون: الشارة فوق العداد ديال اللاعب نيشان
-    let x = r.left + r.width / 2;
-    x = Math.min(w - 10 - d.offsetWidth / 2, Math.max(10 + d.offsetWidth / 2, x));
-    d.style.left = x + 'px'; d.style.top = y + 'px';
-    const T = (ty, sc) => 'translate(-50%,-50%)' + R + ' translateY(' + (-ty) + 'px) scale(' + sc + ')';
-    kill(d, d.animate([{ transform: T(on ? 0 : 4, .5), opacity: 0 }, { transform: T(lift, 1.12), opacity: 1, offset: .15 },
-      { transform: T(lift + 2, 1), opacity: 1, offset: .8 }, { transform: T(lift + (on ? 6 : 16), .95), opacity: 0 }], { duration: dur, easing: 'ease-out' }));
+  /* مكان الشارة: النقاط (أو عداد اللاعب فنفس التيليفون) */
+  function spot(grid) {
+    const a = anchor(grid); if (!a) return null;
+    const r = a.getBoundingClientRect(); if (!r.width) return null;
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2, h: r.height, flip: !!grid.closest('.rot'), on: a.classList.contains('dl-cnt') };
   }
-  const TE = ['🔥', '⚡', '🚀', '👑'], BAD = ['😬', '🙈', '😅'];
+  /* «+نقاط» و«−2»: كتابة لامعة بلا إطار، كتطلع من النقاط وكتغبر */
+  function float(grid, txt, bad) {
+    const p = spot(grid); if (!p) return;
+    const d = mk('fx-float' + (bad ? ' bad' : '')); d.textContent = txt;
+    const x = Math.min(innerWidth - 34, Math.max(34, p.x));
+    d.style.left = x + 'px'; d.style.top = p.y + 'px';
+    const R = p.flip ? ' rotate(180deg)' : '', up = p.on ? 22 : p.h / 2 + 14;
+    const T = (y, s) => 'translate(-50%,-50%)' + R + ' translateY(' + (-y) + 'px) scale(' + s + ')';
+    // التوقيت خطي والتسارع داخل كل مرحلة: الكتابة كتبقى واضحة أغلب المدة
+    kill(d, d.animate([{ transform: T(0, .4), opacity: 0, easing: 'ease-out' }, { transform: T(up * .6, 1.2), opacity: 1, offset: .18, easing: 'ease-out' },
+      { transform: T(up, 1), opacity: 1, offset: .7, easing: 'ease-in' }, { transform: T(up + 16, .9), opacity: 0 }], { duration: 1100, easing: 'linear' }));
+  }
+  /* الكومبو: نفس الشكل الأول (أشعة، ضو، ألوان، شرر) ولكن صغير وحدا النقاط، ماشي وسط البطاقات */
   function combo(grid, run, bonus) {
+    const p = spot(grid); if (!p) return;
     let t = 0; TIERS.forEach((T, k) => { if (run >= T[0]) t = k; });
-    badge(grid, 'cb t-' + (t + 1), '<i>' + TE[t] + '</i><b>' + TIERS[t][1] + '</b><span>+' + bonus + '</span>', 1400, '<i>' + TE[t] + '</i><b>+' + bonus + '</b>');
+    const S = p.on ? .36 : .42, w = mk('fx-combo t-' + (t + 1));
+    w.innerHTML = '<div class="rays"></div><div class="core"></div><div class="txt"><b class="t1"></b><span class="t2"></span></div>';
+    w.querySelector('.t1').textContent = TIERS[t][1];
+    w.querySelector('.t2').textContent = '+' + bonus;
+    const half = 135 * S, x = Math.min(innerWidth - half, Math.max(half, p.x)), y = p.y;
+    w.style.left = x + 'px'; w.style.top = y + 'px';
+    const R = p.flip ? ' rotate(180deg)' : '';
+    kill(w, w.animate([{ transform: 'scale(' + S * .15 + ')' + R, opacity: 0, easing: 'cubic-bezier(.2,.9,.25,1)' }, { transform: 'scale(' + S * 1.22 + ')' + R, opacity: 1, offset: .1, easing: 'ease-out' },
+      { transform: 'scale(' + S * .96 + ')' + R, opacity: 1, offset: .18, easing: 'ease-in-out' }, { transform: 'scale(' + S + ')' + R, opacity: 1, offset: .78, easing: 'ease-in' },
+      { transform: 'scale(' + S * 1.05 + ')' + R + ' translateY(-30px)', opacity: 0 }], { duration: 1500, easing: 'linear' }));
+    if (!RM()) {
+      w.querySelector('.rays').animate([{ transform: 'rotate(0) scale(.6)' }, { transform: 'rotate(150deg) scale(1.15)' }], { duration: 1500, easing: 'ease-out' });
+      sparks(x, y, 12, ['#ffd23f', '#ff9d00', '#fff', '#ff5e7e', '#4fc3ff'], 70, true);
+    }
     buzz([18, 30, 18]);
   }
 
@@ -2935,9 +2967,9 @@ window.App = (function () {
     },
     bad(cards, grid) {
       [...cards].filter(Boolean).forEach(c => ring(c.getBoundingClientRect(), true));
-      badge(grid, 'bd', '<i>' + BAD[Math.random() * BAD.length | 0] + '</i><b dir="ltr">−2</b>', 1100); buzz(40);
+      float(grid, '−2', true); buzz(40);
     },
-    gain(grid, n) { badge(grid, 'gn', '<b dir="ltr">+' + n + '</b>', 900); },
+    gain(grid, n) { float(grid, '+' + n); },
     sparks, ring, combo
   };
 })();
