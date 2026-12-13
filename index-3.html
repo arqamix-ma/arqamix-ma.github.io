@@ -925,14 +925,17 @@ img.cx-vs{position:absolute;left:50%;top:30px;transform:translateX(-50%);width:5
 .dl-over.wait small{font:700 14px var(--font);color:#5d7a82}
 .dl-over.soon b{font:700 64px/1 var(--font);color:var(--orange);text-shadow:0 4px 0 #c85e00}
 /* نفس الهاتف: نصفان، العلوي مقلوب للاعب الثاني */
-.screen.dl:not(.dlo){display:grid;grid-template-rows:minmax(0,1fr) 62px minmax(0,1fr);grid-template-columns:100%;height:100%}
-.dl-half{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:0;margin:6px 10px}
+.screen.dl:not(.dlo){display:grid;grid-template-rows:minmax(0,1fr) 46px minmax(0,1fr);grid-template-columns:100%;height:100%}
+.dl-half{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:0;margin:3px 10px}
 .dl-half.rot{transform:rotate(180deg)}
 .dl-frame{position:relative;align-self:stretch;flex:1;min-height:0;display:flex;padding:8px;border-radius:22px;background:rgba(253,245,239,.82);box-shadow:inset 0 0 0 3px var(--p1)}
 .dl-half.o .dl-frame{box-shadow:inset 0 0 0 3px var(--p2)}
 .dl-frame .dl-box{flex:1}
 .dl-half .cx-pill{align-self:center;flex:none}
-.dl-mid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto minmax(0,1fr) minmax(0,1fr);align-items:center;gap:6px;width:100%;max-width:540px;margin:0 auto;padding:0 10px;box-sizing:border-box;direction:ltr}
+.dl-mid{position:relative;z-index:2;display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr) auto;grid-template-rows:100%;align-items:center;gap:6px;width:100%;padding:0 10px;box-sizing:border-box;direction:ltr}
+/* الإيقاف لاصق بلسان التحتاني والمؤقت بلسان الفوقاني (نفس المسافة 6px)، باش الزوايا تبقى متوازية */
+.dl-mid .cx-pause{max-width:130px;justify-self:start}.dl-mid .cx-time{max-width:130px;justify-self:end}
+.dl-mid .cx-time.dl-chip,.dl-mid .cx-pause.dl-chip{height:40px}
 .dl-vs{width:62px;animation:vs-sway 1.2s ease-in-out infinite;filter:drop-shadow(0 0 5px rgba(255,190,40,.8))}
 /* عبر الإنترنت: العنوان، الإطاران، شريط الحالة، اللوحة، شريط اللعب */
 .dcol{position:absolute;inset:0;display:flex;flex-direction:column;gap:7px;padding:calc(var(--th) + 8px + env(safe-area-inset-top)) 8px 10px;max-width:560px;margin:0 auto}
@@ -1033,15 +1036,22 @@ img.cx-vs{position:absolute;left:50%;top:30px;transform:translateX(-50%);width:5
 /* الإيقاف والمؤقت */
 .dl-ctl{display:grid;grid-template-columns:repeat(3,minmax(0,120px));justify-content:space-between;align-items:center;gap:8px;height:54px;margin:0 10px;direction:ltr}
 /* شكل واحد: الإيقاف والمؤقت والنجوم والعدادات نفس العرض ونفس العلو ونفس الإطار ونفس الظل */
-.cx-time.dl-chip,.dl-chip{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;height:46px;min-width:0;box-sizing:border-box;padding:0 6px;border-radius:14px;background:#fff;border:3px solid #2a92a0;
+.cx-time.dl-chip,.dl-chip{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;height:46px;min-width:0;box-sizing:border-box;padding:0 6px;border-radius:12px;background:#fff;border:3px solid #2a92a0;
   box-shadow:none;font:800 18px/1 var(--font);color:var(--ink);white-space:nowrap;overflow:hidden}
 .dl-chip img{width:24px;height:24px;flex:none;object-fit:contain}
 .cx-pause.dl-chip{background:linear-gradient(180deg,#48b9c7,#2a92a0);padding:0}
 .cx-time.dl-chip{background:linear-gradient(180deg,#ff9a3c,#fd7e0b);border-color:#e86d00;color:#fff}   /* المؤقت برتقالي معبّى بحال الإيقاف: باش ما يتشابهش مع العدادات */
 .cx-time.dl-chip img{filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1px #fff)}
-.dl-cnt{border-color:var(--p1)}
-.dl-cnt.o{transform:rotate(180deg);border-color:var(--p2)}
-@media (max-width:360px){.dl-mid{padding:0 8px;gap:4px}.dl-mid .dl-chip{height:40px;font-size:15px;gap:3px;padding:0 4px}.dl-mid .dl-chip img{width:19px;height:19px}.dl-mid .dl-vs{width:50px}}
+/* العداد = لسان من إطار صاحبو: الإطار والخط مرسومين بـ SVG (.dl-outline)، والعداد بلا إطار ديالو */
+/* اللسان على قد العدد فقط: العداد لاصق بإطار صاحبو (التحتاني لتحت، الفوقاني المقلوب للفوق) */
+.dl-mid .dl-chip.dl-cnt{width:auto;height:auto;padding:8px 9px 3px;border:0;background:none;justify-self:start;align-self:end;color:#fff;font-weight:900}
+.dl-mid .dl-chip.dl-cnt.o{transform:rotate(180deg);justify-self:end;align-self:start;color:#fff}
+.screen.dl:not(.dlb) .dl-frame{background:none;box-shadow:none}
+.dl-outline{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:visible}
+.dl-outline path{stroke-width:3.5;stroke-linejoin:round;filter:drop-shadow(0 2px 3px rgba(15,63,79,.25))}
+.dl-outline path[data-p="0"]{stroke:url(#dlGold);fill:var(--p1)}
+.dl-outline path[data-p="1"]{stroke:url(#dlGold);fill:var(--p2)}
+@media (max-width:420px){.dl-mid .dl-chip{font-size:15px;gap:2px;padding:0 3px}.dl-mid .dl-chip img{width:16px;height:16px}.dl-mid .dl-vs{width:48px}}
 /* لوحة اللاعب: إطار فاتح، والاسم في شريط المواجهة */
 .dlb .dl-half{margin:0 10px}
 .dlb .dl-frame{flex:none;background:linear-gradient(180deg,#f3f9ff,#e3f0fc);box-shadow:inset 0 0 0 3px #7fb6ea,0 6px 16px rgba(15,63,79,.12)}
@@ -1265,6 +1275,7 @@ img.cx-vs{position:absolute;left:50%;top:30px;transform:translateX(-50%);width:5
 .rs-one:has(.rs-rank) .rs-emo{margin:10px 0 12px}
 .rs-rank .rr{padding:3px 10px}
 
+@media (max-width:340px){.dl-mid .dl-chip.dl-cnt{padding:8px 5px 3px}.dl-mid .cx-time.dl-chip{font-size:13px;gap:1px;padding:0 2px}.dl-mid .cx-time.dl-chip img{width:14px;height:14px}}
 
 /* ===== حساب الأستاذ ===== */
 /* الرئيسية */
@@ -2551,7 +2562,7 @@ window.App = (function () {
     wlOk: { ar: 'رائع! 👍', fr: 'Super ! 👍', en: 'Great! 👍' },
   };
   App.lang = 'ar';
-  App.VERSION = '2.1.9';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
+  App.VERSION = '2.2.1';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
   App.t = function (key) { const e = T[key]; return e ? (e[App.lang] || e.ar) : key; };
   /* لغة الواجهة التي اختارها اللاعب. App.lang قد تختلف عنها مؤقتا داخل شاشات مادة لغتها ثابتة (العربية، الفرنسية) */
   App.uiLang = 'ar';
@@ -6619,6 +6630,32 @@ window.App = (function () {
 
   /* ---------- اللعب على نفس الهاتف ---------- */
   let D = null;
+  /* إطار كل لاعب فنفس التيليفون: مستطيل البطاقات + لسان العداد ديالو، خط واحد بزوايا دائرية (حتى الزاوية الداخلية فين كيتلاقاو).
+     الفوقاني (مقلوب): اللسان تحت على اليمين · التحتاني: اللسان فوق على اليسار */
+  function rounded(P, R) {
+    const n = P.length; let d = '';
+    for (let i = 0; i < n; i++) {
+      const [x, y] = P[i], a = P[(i + n - 1) % n], b = P[(i + 1) % n];
+      const la = Math.hypot(a[0] - x, a[1] - y), lb = Math.hypot(b[0] - x, b[1] - y), r = Math.min(R[i], la / 2, lb / 2);
+      const p1 = [x + (a[0] - x) / la * r, y + (a[1] - y) / la * r], p2 = [x + (b[0] - x) / lb * r, y + (b[1] - y) / lb * r];
+      const sw = (x - a[0]) * (b[1] - y) - (y - a[1]) * (b[0] - x) > 0 ? 1 : 0;   // قوس دائري حقيقي (كل الزوايا قائمة)
+      d += (i ? 'L' : 'M') + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1) + 'A' + r.toFixed(1) + ' ' + r.toFixed(1) + ' 0 0 ' + sw + ' ' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1);
+    }
+    return d + 'Z';
+  }
+  function outline(el) {
+    const svg = el.querySelector('.dl-outline'); if (!svg) return;
+    const o = el.getBoundingClientRect(), h = 1.5;   // نص عرض الخط: الخط داخل الحدود
+    [0, 1].forEach(k => {
+      const f = el.querySelector('.dl-half[data-p="' + k + '"] .dl-frame').getBoundingClientRect(), t = el.querySelector('.dl-cnt[data-p="' + k + '"]').getBoundingClientRect();
+      const ri = 8;   // الزاوية الداخلية فين اللسان كيتلاقى مع الإطار (اختيار صاحب اللعبة)
+      const L = f.left - o.left + h, R = f.right - o.left - h, Ft = f.top - o.top + h, Fb = f.bottom - o.top - h;
+      const P = k === 0
+        ? [[L, t.top - o.top + h], [t.right - o.left - h, t.top - o.top + h], [t.right - o.left - h, Ft], [R, Ft], [R, Fb], [L, Fb]]
+        : [[R, t.bottom - o.top - h], [t.left - o.left + h, t.bottom - o.top - h], [t.left - o.left + h, Fb], [L, Fb], [L, Ft], [R, Ft]];
+      svg.querySelector('path[data-p="' + k + '"]').setAttribute('d', rounded(P, [14, 14, ri, 22, 22, 22]));
+    });
+  }
   App.register('duel-local', {
     mount(el, prm) {
       const t = App.t, qs = App.duel.questions(prm.a, prm.b, prm.seed);
@@ -6628,9 +6665,9 @@ window.App = (function () {
       // الإطار يضم البطاقات وحدها، واسم اللاعب تحته في الوسط خارج الإطار
       const half = k => '<div class="dl-half' + (k ? ' rot o' : '') + '" data-p="' + k + '"><div class="dl-frame"><div class="dl-box"></div><div class="dl-over" hidden></div></div>' +
         '<span class="cx-pill' + (k ? ' o' : '') + '"><img alt="" src="' + avOf(prm.avs[k]) + '"><b>' + esc(prm.names[k]) + '</b></span></div>';
-      // الوسط (من اليسار): عداد الفوقاني (على يمينه هو) · الإيقاف · VS · المؤقت · عداد التحتاني (على يمينه). كلهم نفس القد، والكومبو كيطلع على عداد صاحبه
+      // الوسط (من اليسار): عداد التحتاني (لسان من الإطار ديالو) · الإيقاف · VS · المؤقت · عداد الفوقاني (لسان من الإطار ديالو). كلهم نفس القد، والكومبو كيطلع على عداد صاحبه
       const tm = '<span class="cx-time dl-chip" dir="ltr"><img alt="" src="' + window.ASSETS.icWait + '"><b>0:00</b></span>', cnt = k => '<span class="dl-chip dl-cnt' + (k ? ' o' : '') + '" data-p="' + k + '" dir="ltr"><b>0/' + qs.length + '</b></span>';
-      const mid = '<div class="dl-mid">' + cnt(1) + '<button class="cx-pause dl-chip" aria-label="pause"></button><img class="dl-vs" alt="VS" src="' + window.ASSETS.vs + '">' + tm + cnt(0) + '</div>';
+      const mid = '<div class="dl-mid">' + cnt(0) + '<button class="cx-pause dl-chip" aria-label="pause"></button><img class="dl-vs" alt="VS" src="' + window.ASSETS.vs + '">' + tm + cnt(1) + '</div>';
       // ضد Arqamox (تصميم الصورة المرجعية): الروبو بأشعة خلفه ولوحة اسمه وعدد أجوبته،
       // ثم شريط المواجهة (اللاعب ↔ الروبو حول شعار VS)، ثم الإيقاف والمؤقت، ثم لوحة اللاعب
       const botBar = () => { const L = App.cx.BOT[prm.bot], n0 = '0/' + qs.length;
@@ -6654,9 +6691,16 @@ window.App = (function () {
       el.querySelector('.cx-pause').addEventListener('click', pause);
       el.querySelector('.ui-back').addEventListener('click', () => pause());
       App.guard = go => pause(go);
+      if (!prm.bot) {   // العداد = لسان من إطار صاحبو: عرض ثابت على قد «20/20»، والإطار مرسوم SVG بزوايا دائرية
+        el.querySelectorAll('.dl-cnt').forEach(c => { const b = c.querySelector('b'); b.textContent = qs.length + '/' + qs.length; c.style.width = Math.ceil(c.getBoundingClientRect().width) + 'px'; b.textContent = '0/' + qs.length; });
+        el.insertAdjacentHTML('afterbegin', '<svg class="dl-outline" aria-hidden="true"><defs><linearGradient id="dlGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".35" stop-color="#f7c948"/><stop offset=".65" stop-color="#e0a21c"/><stop offset="1" stop-color="#ffe27a"/></linearGradient></defs><path data-p="1"/><path data-p="0"/></svg>');
+        const draw = () => { if (D && D.el === el) outline(el); };
+        D.onRs = () => requestAnimationFrame(draw); addEventListener('resize', D.onRs);
+        requestAnimationFrame(draw); setTimeout(draw, 300); if (document.fonts) document.fonts.ready.then(draw);
+      }
       countdown(() => { D.t0 = Date.now(); D.boards.forEach(b => b.start()); clock(); if (prm.bot) botMove(); });
     },
-    unmount() { if (D && D.el.classList.contains('leaving')) { clearTimeout(D.timer); clearTimeout(D.bt); D.boards.forEach(b => b.stop()); D = null; } }
+    unmount() { if (D && D.el.classList.contains('leaving')) { clearTimeout(D.timer); clearTimeout(D.bt); D.boards.forEach(b => b.stop()); if (D.onRs) removeEventListener('resize', D.onRs); D = null; } }
   });
   /* Arqamox (بلا لوحة): كل ms تقريبا (±30%) يجيب عن سؤال، ويخطئ باحتمال err.
      نفس النقط: السرعة ≤2ث +4 … ، خطأ −2، كل 3 صحيحة متتالية +3. لا يتحرك أثناء الإيقاف المؤقت */
