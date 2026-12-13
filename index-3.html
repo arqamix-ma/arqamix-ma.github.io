@@ -2238,11 +2238,8 @@ window.App = (function () {
     cxLevel: { ar: 'اختر المستوى', fr: 'Choisis le niveau', en: 'Choose the level' },
     cxBotWaits: { ar: 'Arqamox ينتظرك', fr: 'Arqamox t’attend', en: 'Arqamox is waiting' },
     lvEasy: { ar: 'سهل', fr: 'Facile', en: 'Easy' },
-    lvEasyD: { ar: 'الروبو بطيء ويخطئ كثيرا', fr: 'Robot lent, il se trompe souvent', en: 'Slow robot, makes many mistakes' },
     lvMid: { ar: 'متوسط', fr: 'Moyen', en: 'Medium' },
-    lvMidD: { ar: 'الروبو أسرع ويخطئ قليلا', fr: 'Robot plus rapide, peu d’erreurs', en: 'Faster robot, few mistakes' },
     lvHard: { ar: 'صعب', fr: 'Difficile', en: 'Hard' },
-    lvHardD: { ar: 'الروبو سريع جدا ونادرا ما يخطئ', fr: 'Robot très rapide, presque sans erreur', en: 'Very fast robot, rarely wrong' },
     cxYourRound: { ar: 'اختر جولتك', fr: 'Choisis ta manche', en: 'Choose your round' },
     cxTickets: { ar: 'مباريات متبقية', fr: 'matchs restants', en: 'matches left' },
     cxNoTickets: { ar: 'أتقن جولة جديدة لتربح مباراتين', fr: 'Maîtrise une nouvelle manche pour gagner 2 matchs', en: 'Master a new round to earn 2 matches' },
@@ -2438,6 +2435,8 @@ window.App = (function () {
     cxWaitHost: { ar: 'ننتظر صاحب الغرفة ليبدأ', fr: 'On attend que l’hôte lance', en: 'Waiting for the host to start' },
     cxInvRoom: { ar: '% يدعوك إلى غرفة من # لاعبين', fr: '% t’invite dans une salle de # joueurs', en: '% invites you to a #-player room' },
     cxTakenMoved: { ar: 'هذه الجولة اختارها لاعب آخر، اخترنا لك جولة أخرى', fr: 'Un autre joueur a pris cette manche, on t’en a choisi une autre', en: 'Another player took that round, we picked another for you' },
+    cxStarCap: { ar: 'وصلت لنجوم اليوم من Arqamox، عد غدا لتربح المزيد', fr: 'Tu as eu toutes tes étoiles Arqamox du jour, reviens demain', en: 'You got all today\u2019s Arqamox stars, come back tomorrow' },
+    cxStarDone: { ar: 'ربحت نجوم هذه الجولة من قبل، جرّب جولة أخرى أو مستوى أصعب', fr: 'Étoiles déjà gagnées sur cette manche : essaie une autre manche ou un niveau plus dur', en: 'Stars already won on this round: try another round or a harder level' },
     cxBusy: { ar: '% يلعب الآن مع لاعبين آخرين', fr: '% joue déjà avec d’autres joueurs', en: '% is already playing with others' },
     cxRoomFull: { ar: 'الغرفة امتلأت أو بدأت المباراة', fr: 'La salle est pleine ou le match a commencé', en: 'The room is full or the match started' },
     cxQCount: { ar: 'عدد الأسئلة: %', fr: 'Questions : %', en: 'Questions: %' },
@@ -2556,7 +2555,7 @@ window.App = (function () {
     wlOk: { ar: 'رائع! 👍', fr: 'Super ! 👍', en: 'Great! 👍' },
   };
   App.lang = 'ar';
-  App.VERSION = '2.1.6';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
+  App.VERSION = '2.1.8';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
   App.t = function (key) { const e = T[key]; return e ? (e[App.lang] || e.ar) : key; };
   /* لغة الواجهة التي اختارها اللاعب. App.lang قد تختلف عنها مؤقتا داخل شاشات مادة لغتها ثابتة (العربية، الفرنسية) */
   App.uiLang = 'ar';
@@ -2591,6 +2590,8 @@ window.App = (function () {
       onGo: () => { App.guard = null; App.go('start', { skip: true }, true); } });
   }
   App.ui = {
+    /* الرمز بعد ARQ-: يقبل لصق الرمز كاملا (ARQ-XXXXXX أو مع مسافات) ويُبقي 6 حروف أو أرقام */
+    code6(v) { v = String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); if (v.length > 6 && v.indexOf('ARQ') === 0) v = v.slice(3); return v.slice(0, 6); },
     /* يصغّر خط عنصر حتى يدخل نصه في سطر واحد (من max إلى min بكسل) */
     fit(node, max, min, again, done, tries) {
       if (!node) return;
@@ -4295,11 +4296,25 @@ window.App = (function () {
     },
     /* الترتيب: أعلى نقط، وعند التعادل الأسرع. اللي خرجو كيجيو فالآخر */
     rank(list) { return list.slice().sort((x, y) => (!!x.left - !!y.left) || (y.res ? y.res.pts : -1) - (x.res ? x.res.pts : -1) || (x.res ? x.res.time : 1e9) - (y.res ? y.res.time : 1e9)); },
+    /* نجوم الروبو ونفس التيليفون (باش ما تتجمعش النجوم بلا تعلم):
+       - مرة وحدة لكل جولة (وللروبو: لكل مستوى) — p.bsw[نوع|جولة] = 1
+       - سقف STAR_CAP نجمة فالنهار من هاد الجوج — p.bsd (النهار) و p.bsn (شحال تربح)
+       كترجع { stars, note }: note = 'done' (ديجا تربحات هاد الجولة) ولا 'cap' (وصل السقف ديال اليوم) */
+    STAR_CAP: 10,
+    award(kind, key, n) {
+      const p = App.duel.prof(); if (App.duel.isTeacher(p)) return { stars: 0 };
+      const d = new Date(), day = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+      if (p.bsd !== day) { p.bsd = day; p.bsn = 0; }
+      const id = kind + '|' + key; p.bsw = p.bsw || {};
+      if (p.bsw[id]) return { stars: 0, note: 'done' };
+      const left = App.duel.STAR_CAP - (p.bsn || 0); if (left <= 0) return { stars: 0, note: 'cap' };
+      const s = Math.min(n, left); p.bsw[id] = 1; p.bsn = (p.bsn || 0) + s; p.stars = (p.stars || 0) + s;
+      App.store.set('profile', p); return { stars: s, note: s < n ? 'cap' : null };
+    },
+    /* ضد Arqamox: الفوز = نجمة (سهل) · 2 (Plus) · 3 (Max) */
+    applyBot(won, lv, key) { return won ? App.duel.award('b' + lv, key, { easy: 1, mid: 2, hard: 3 }[lv] || 1) : { stars: 0 }; },
     /* نفس الهاتف: اللاعب الأول يحصل على نجمة إذا فاز (لا تتغير القوة) */
-    applyLocal(won) {
-      const p = App.duel.prof(); if (!won || App.duel.isTeacher(p)) return 0;
-      p.stars = (p.stars || 0) + 1; App.store.set('profile', p); return 1;
-    }
+    applyLocal(won, key) { return won ? App.duel.award('l', key, 1).stars : 0; }
   };
 })();
 
@@ -5102,7 +5117,7 @@ window.App = (function () {
 
           '<label class="ui-label" for="si-code">' + t('tcode') + '</label>' +
           '<div class="ui-field" id="f-code"><img alt="" src="' + A.icCode + '">' +
-            '<input id="si-code" type="text" dir="ltr" maxlength="12" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="' + t('tcodePh') + '"></div>' +
+            '<input id="si-code" type="text" dir="ltr" maxlength="16" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="' + t('tcodePh') + '"></div>' +
           '<div class="ui-err" id="e-code"></div>' +
 
           '<div class="ui-note"><img alt="" src="' + A.icInfo + '"><span>' + t('reqNote') + '</span></div>' +
@@ -6505,11 +6520,11 @@ window.App = (function () {
     bindRules(el) { const b = el.querySelector('.cx-info'); if (b) b.addEventListener('click', () => { const r = el.querySelector('.cx-rules'); r.hidden = !r.hidden; b.classList.toggle('open', !r.hidden); }); }
   };
 
-  /* مستويات Arqamox: زوج كل ms تقريبا، واحتمال الخطأ err */
+  /* مستويات Arqamox: زوج كل ms تقريبا، واحتمال الخطأ err. فالنافذة كيبان غير الاسم والمستوى (سهل، متوسط، صعب) */
   const BOT = {
-    easy: { ms: 4000, err: 1 / 3, img: 'bot_bot-easy', key: 'lvEasy' },
-    mid: { ms: 2500, err: 1 / 6, img: 'bot_bot-mid', key: 'lvMid' },
-    hard: { ms: 1500, err: 1 / 15, img: 'bot_bot-hard', key: 'lvHard' }
+    easy: { ms: 4000, err: 1 / 3, img: 'bot_bot-easy', key: 'lvEasy', name: 'Arqamox' },
+    mid: { ms: 2500, err: 1 / 6, img: 'bot_bot-mid', key: 'lvMid', name: 'Arqamox Plus' },
+    hard: { ms: 1500, err: 1 / 15, img: 'bot_bot-hard', key: 'lvHard', name: 'Arqamox Max' }
   };
   App.cx.BOT = BOT;
 
@@ -6560,7 +6575,7 @@ window.App = (function () {
         if (!list.length) return App.ui.confirm({ title: t('cxBot'), text: t('cxTrainFirst'), stay: t('cxTrainBtn'), go: '✕', onStay: () => App.go('home'), onGo: () => {} });
         const d = document.createElement('div'); d.className = 'cx-dim';
         d.innerHTML = '<div class="cx-sheet cx-lv"><div class="grab"></div><h2>' + t('cxLevel') + '</h2><p>' + t('cxBotWaits') + '</p>' +
-          Object.keys(BOT).map(k => '<button class="cx-lvb ' + k + '" data-l="' + k + '"><img alt="" src="' + window.ASSETS[BOT[k].img] + '"><span><b>' + t(BOT[k].key) + '</b><small>' + t(BOT[k].key + 'D') + '</small></span></button>').join('') + '</div>';
+          Object.keys(BOT).map(k => '<button class="cx-lvb ' + k + '" data-l="' + k + '"><img alt="" src="' + window.ASSETS[BOT[k].img] + '"><span><b dir="ltr">' + BOT[k].name + '</b><small>' + t(BOT[k].key) + ' · <bdi>⭐ ' + ({ easy: 1, mid: 2, hard: 3 })[k] + '</bdi></small></span></button>').join('') + '</div>';
         const close = () => { d.classList.add('out'); setTimeout(() => d.remove(), 220); };
         d.addEventListener('click', e => {
           if (e.target === d) return close();
@@ -6715,7 +6730,8 @@ window.App = (function () {
   function results() {
     D.over = true; clearTimeout(D.timer); clearTimeout(D.bt); App.guard = null;
     const R = D.res.slice(), prm = D.prm, w = App.duel.winner(R[0], R[1]);
-    const stars = prm.bot ? 0 : App.duel.applyLocal(w === 0);   // الروبو: بلا نجوم
+    const bs = prm.bot ? App.duel.applyBot(w === 0, prm.bot, prm.a) : null;   // الروبو: 1 · 2 · 3 نجمات (مرة لكل جولة ومستوى، وسقف فالنهار)
+    const stars = prm.bot ? bs.stars : App.duel.applyLocal(w === 0, prm.a), starNote = bs && bs.note;
     let n = 3;   // عداد واحد على الشاشة كاملة: 3 2 1 ثم النتيجة
     D.el.querySelectorAll('.dl-over').forEach(o => { o.hidden = true; });
     document.querySelectorAll('.fx-combo').forEach(e => e.remove());   // ما يبقاش كومبو فوق العداد
@@ -6723,7 +6739,7 @@ window.App = (function () {
     const tick = () => {
       if (!D) return;
       end.innerHTML = n ? '<b>' + n + '</b>' : '';
-      if (n === 0) return App.go('ch-result', { mode: prm.bot ? 'bot' : 'local', res: R, names: prm.names, avs: prm.avs, stars, again: prm.bot ? prm : null });
+      if (n === 0) return App.go('ch-result', { mode: prm.bot ? 'bot' : 'local', res: R, names: prm.names, avs: prm.avs, stars, starNote, again: prm.bot ? prm : null });
       App.sound.tick(n); n--; D.timer = setTimeout(tick, 1000);
     };
     tick();
@@ -6876,6 +6892,7 @@ window.App = (function () {
         el.innerHTML = '<div class="form-body">' + App.ui.head(t('cxResult'), false) +
           '<div class="rs-cw">' + card(prm, 0, won, F[0]) + line(0) + '</div>' +
           (!ranks && R[0].pts === R[1].pts ? '<p class="cx-tie">' + t('cxTieWon') + '</p>' : '') + ranks +
+          (bot && won && prm.starNote ? '<p class="cx-tie">' + t(prm.starNote === 'cap' ? 'cxStarCap' : 'cxStarDone') + '</p>' : '') +
           (gain ? '<div class="cx-gain">' + (gain.stars ? '<span><img alt="" src="' + window.ASSETS.icStar + '">' + (gain.stars > 0 ? '+' : '') + gain.stars + '</span>' : '') +
             (gain.power != null ? '<span><img alt="" src="' + window.ASSETS['rank_' + App.rules.rankFace(gain.power)] + '">' + t('cxPower') + ' ' + gain.power + '</span>' : '') + '</div>' : '') +
           emoBar() + '<div class="cx-2 rs-acts"><button class="ui-btn rs-again">' + t('cxAgain') + '</button><button class="ui-btn2 cx-other">' + t(bot ? 'cxArena' : 'cxOther') + '</button>' +
@@ -6994,7 +7011,7 @@ window.App = (function () {
       list.innerHTML = L.length ? L.map((u, i) => '<button class="cx-mate" data-i="' + i + '">' + mateCard(u, '<img class="cx-dot" alt="" src="' + window.ASSETS.mp_online + '">') + '</button>').join('') : '<p class="cx-empty">' + t('cxNobody') + '</p>';
       list.querySelectorAll('.cx-mate').forEach(b => b.onclick = () => pick(L[+b.dataset.i]));
     });
-    inp.addEventListener('input', () => { inp.value = inp.value.toUpperCase().replace(/^ARQ-?/, '').replace(/[^A-Z0-9]/g, '').slice(0, 6); out.innerHTML = ''; });
+    inp.addEventListener('input', () => { inp.value = App.ui.code6(inp.value); out.innerHTML = ''; });
     d.querySelector('.cx-find').onclick = () => {
       if (inp.value.length !== 6) { out.innerHTML = '<p class="bad">' + t('cxCode6') + '</p>'; return; }
       out.innerHTML = '<div class="cx-spin sm"></div>';
@@ -7871,7 +7888,7 @@ window.App = (function () {
         '<p class="lg-sub">' + t('lgSub') + '</p>' +
         '<label class="ui-label" for="lg-code">' + t('myCode') + '</label>' +
         '<div class="ui-field lg-code" id="f-code"><img alt="" src="' + A.icCode + '"><span class="pre" dir="ltr">ARQ-</span>' +
-          '<input id="lg-code" type="text" dir="ltr" maxlength="6" autocomplete="username" autocapitalize="characters" spellcheck="false" placeholder="XXXXXX"></div>' +
+          '<input id="lg-code" type="text" dir="ltr" maxlength="14" autocomplete="username" autocapitalize="characters" spellcheck="false" placeholder="XXXXXX"></div>' +
         '<label class="ui-label" for="lg-pin">' + t('lgPin') + '</label>' +
         '<div class="ui-field" id="f-pin"><img alt="" src="' + A.icLock + '">' +
           '<input id="lg-pin" type="password" dir="ltr" inputmode="numeric" maxlength="6" autocomplete="current-password" placeholder="••••••">' +
@@ -7881,7 +7898,7 @@ window.App = (function () {
         '<p class="lg-help">' + t('lgHelp') + '</p></div>';
       const $ = s => el.querySelector(s), code = $('#lg-code'), pin = $('#lg-pin'), go = $('.lg-go'), err = $('#e-lg');
       const refresh = () => { go.disabled = !(code.value.length === 6 && pin.value.length === 6); };
-      code.addEventListener('input', () => { code.value = code.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6); err.textContent = ''; refresh(); });
+      code.addEventListener('input', () => { code.value = App.ui.code6(code.value); err.textContent = ''; refresh(); });
       pin.addEventListener('input', () => { pin.value = pin.value.replace(/\D/g, '').slice(0, 6); err.textContent = ''; refresh(); });
       $('.lg-eye').addEventListener('click', () => { pin.type = pin.type === 'password' ? 'text' : 'password'; });
       go.addEventListener('click', () => {
