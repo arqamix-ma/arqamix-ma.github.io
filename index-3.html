@@ -551,12 +551,12 @@ html[dir=rtl] .hm-subs .hm-sub:not(.brain) .hm-go::after{left:7px}
 .pl-c.q.pic{background:color-mix(in srgb,var(--card-q) 12%,#fff);border:3px solid var(--card-q)}
 .pl-c span svg{width:auto;height:88%;max-width:100%}
 /* السؤال: بلون المادة ونص أبيض · الجواب: أبيض بإطار ونص غامق */
-.pl.sj-math{--card-q:var(--q-math);--card-a:var(--a-math,#fff);--card-abd:var(--abd-math)}.pl.sj-fr{--card-q:var(--q-fr);--card-a:var(--a-fr,#fff);--card-abd:var(--abd-fr)}
-.pl.sj-ar{--card-q:var(--q-ar);--card-a:var(--a-ar,#fff);--card-abd:var(--abd-ar)}.pl.sj-sci{--card-q:var(--q-sci);--card-a:var(--a-sci,#fff);--card-abd:var(--abd-sci)}
-.pl.sj-soc{--card-q:var(--q-soc);--card-a:var(--a-soc,#fff);--card-abd:var(--abd-soc)}.pl.sj-isl{--card-q:var(--q-isl);--card-a:var(--a-isl,#fff);--card-abd:var(--abd-isl)}
+.pl.sj-math{--card-q:var(--q-math);--card-a:var(--a-math,#fff);--card-abd:var(--abd-math);--card-qt:var(--qt-math,#fff);--card-at:var(--at-math,#fff)}.pl.sj-fr{--card-q:var(--q-fr);--card-a:var(--a-fr,#fff);--card-abd:var(--abd-fr);--card-qt:var(--qt-fr,#fff);--card-at:var(--at-fr,#fff)}
+.pl.sj-ar{--card-q:var(--q-ar);--card-a:var(--a-ar,#fff);--card-abd:var(--abd-ar);--card-qt:var(--qt-ar,#fff);--card-at:var(--at-ar,#fff)}.pl.sj-sci{--card-q:var(--q-sci);--card-a:var(--a-sci,#fff);--card-abd:var(--abd-sci);--card-qt:var(--qt-sci,#fff);--card-at:var(--at-sci,#fff)}
+.pl.sj-soc{--card-q:var(--q-soc);--card-a:var(--a-soc,#fff);--card-abd:var(--abd-soc);--card-qt:var(--qt-soc,#fff);--card-at:var(--at-soc,#fff)}.pl.sj-isl{--card-q:var(--q-isl);--card-a:var(--a-isl,#fff);--card-abd:var(--abd-isl);--card-qt:var(--qt-isl,#fff);--card-at:var(--at-isl,#fff)}
 /* البطاقات: لون صافي كامل، إطار أبيض واضح، وظل من نفس اللون أغمق. الأسئلة لون والأجوبة لون آخر */
-.pl-c.q{background:var(--card-q);color:#fff;border:3px solid rgba(255,255,255,.92);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--card-q) 75%,#000),0 4px 0 1.5px color-mix(in srgb,var(--card-q) 70%,#000),0 7px 12px rgba(15,63,79,.18)}
-.pl-c.a{background:var(--card-a);color:#fff;border:3px solid rgba(255,255,255,.92);box-shadow:0 0 0 1.5px var(--card-abd),0 4px 0 1.5px var(--card-abd),0 7px 12px rgba(15,63,79,.18)}
+.pl-c.q{background:var(--card-q);color:var(--card-qt,#fff);border:3px solid rgba(255,255,255,.92);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--card-q) 75%,#000),0 4px 0 1.5px color-mix(in srgb,var(--card-q) 70%,#000),0 7px 12px rgba(15,63,79,.18)}
+.pl-c.a{background:var(--card-a);color:var(--card-at,#fff);border:3px solid rgba(255,255,255,.92);box-shadow:0 0 0 1.5px var(--card-abd),0 4px 0 1.5px var(--card-abd),0 7px 12px rgba(15,63,79,.18)}
 .pl-c.a:has(img.mf){background:#fff;color:var(--ink);border-color:var(--card-a)}   /* صيغ القياس صور داكنة: خلفية بيضاء */
 .pl-c.sel{transform:translateY(-3px) scale(1.04);background:#ff8a1f!important;color:#fff!important;border-color:#fff!important;box-shadow:0 0 0 3px #e06a00,0 0 0 7px #ffc48a,0 8px 16px rgba(15,63,79,.2)!important}
 .pl-c.good{background:#2fbf6b!important;color:#fff!important;border-color:#fff!important;box-shadow:0 0 0 4px #b6f0cd!important;transform:scale(1.05)}
@@ -750,17 +750,18 @@ html[dir=rtl] .hm-subs .hm-sub:not(.brain) .hm-go::after{left:7px}
    البطاقات بألوان متنوعة، والسلات سطر ثابت لتحت كل وحدة بلونها مع إطار ذهبي، كلهم بنفس العلو (--clh) */
 .pl-cls{gap:10px}
 .cl-deck{gap:10px 8px;grid-auto-rows:var(--clh,64px)}
-.cl-v{--cc:#3b8fe0;height:var(--clh,64px);aspect-ratio:auto!important;min-height:0;background:var(--cc);color:#fff;border:3px solid rgba(255,255,255,.92);
+.cl-v{--cc:var(--card-q);height:var(--clh,64px);aspect-ratio:auto!important;min-height:0;background:var(--cc);color:var(--card-qt,#fff);border:3px solid rgba(255,255,255,.92);
   box-shadow:0 0 0 1.5px color-mix(in srgb,var(--cc) 75%,#000),0 4px 0 1.5px color-mix(in srgb,var(--cc) 70%,#000),0 7px 12px rgba(15,63,79,.18)}
-/* ألوان متنوعة للبطاقات، بلا ألوان السلات (برتقالي/تركواز/وردي) باش ما يتلفش الطفل */
-.cl-v.c0{--cc:#3b8fe0}.cl-v.c1{--cc:#8a5cf0}.cl-v.c2{--cc:#2aa05a}.cl-v.c3{--cc:#4a5bd4}.cl-v.c4{--cc:#a8459c}.cl-v.c5{--cc:#2b7bc4}
+/* البطاقات بالتناوب: لون الأسئلة ولون الأجوبة ديال المادة (كيتبدلو من الإعدادات) */
+.cl-v.ca{--cc:var(--card-a);color:var(--card-at,#fff)}
 .cl-v em{color:#ffe27a}
 .cl-v i{color:#fff}
 .cl-v.pic{background:#fff;border-color:var(--cc)}
 .cl-bks{gap:8px}
-.cl-bk,.cl-bk.g1,.cl-bk.g2,.cl-bk.g3{--bc:#FD7E0B;height:var(--clh,64px);min-height:0;padding:2px 6px;gap:0;border-radius:16px;background:var(--bc);border:4px solid #f5b81c;outline:2.5px dashed #ffe58a;outline-offset:-9px;
-  box-shadow:0 0 0 1.5px color-mix(in srgb,var(--bc) 70%,#000),0 4px 0 1.5px color-mix(in srgb,var(--bc) 65%,#000),0 7px 12px rgba(15,63,79,.18)}
-/* السلات بألوان اللعبة (برتقالي/تركواز/وردي)، وإطار ذهبي (ماشي أبيض) + خط ذهبي متقطع لداخل: كيبانو ثابتين ماشي بطاقات */
+.cl-bk,.cl-bk.g1,.cl-bk.g2,.cl-bk.g3{--bc:#FD7E0B;height:var(--clh,64px);min-height:0;padding:2px 6px;gap:0;border-radius:16px;background:color-mix(in srgb,var(--bc) 5%,#fff);border:3px solid var(--bc);
+  box-shadow:0 4px 0 0 color-mix(in srgb,var(--bc) 70%,#000),0 7px 12px rgba(15,63,79,.14)}
+.cl-bk b,.cl-bk span{color:color-mix(in srgb,var(--bc) 80%,#000)!important}
+/* السلات: بيض تقريبا، بإطار وكتابة بألوان اللعبة (ما كيتبعوش الإعدادات)، إطار ملون، كتابة غامقة — كيبانو مختلفين على البطاقات العامرين */
 .cl-bk.g1{--bc:#FD7E0B}.cl-bk.g2{--bc:#1FA3B3}.cl-bk.g3{--bc:#e8508f}
 .cl-bk b{font-size:clamp(15px,4.4vw,20px)}
 .cl-bk small{display:none}
@@ -772,8 +773,8 @@ html[dir=rtl] .hm-subs .hm-sub:not(.brain) .hm-go::after{left:7px}
 .st-prev{background:#fff;border-radius:20px;padding:12px;margin-bottom:14px;box-shadow:0 3px 10px rgba(15,63,79,.08);--c:var(--sub-math)}
 .st-board{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
 .st-board .pl-c,.st-center .pl-c{aspect-ratio:8/5;cursor:default;font:750 18px/1 var(--font)}
-.st-board .pl-c.q{background:var(--q-math);color:#fff;border:3px solid rgba(255,255,255,.92);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--q-math) 75%,#000),0 3px 0 1.5px color-mix(in srgb,var(--q-math) 70%,#000)}
-.st-board .pl-c.a{background:var(--a-math);color:#fff;border:3px solid rgba(255,255,255,.92);box-shadow:0 0 0 1.5px var(--abd-math),0 3px 0 1.5px var(--abd-math)}
+.st-board .pl-c.q{background:var(--q-math);color:var(--qt-math,#fff);border:3px solid rgba(255,255,255,.92);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--q-math) 75%,#000),0 3px 0 1.5px color-mix(in srgb,var(--q-math) 70%,#000)}
+.st-board .pl-c.a{background:var(--a-math);color:var(--at-math,#fff);border:3px solid rgba(255,255,255,.92);box-shadow:0 0 0 1.5px var(--abd-math),0 3px 0 1.5px var(--abd-math)}
 .st-subs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .st-subs .hm-sub{min-height:0;aspect-ratio:1;border-radius:14px;padding:0;cursor:default;border-width:3px}
 .st-rows{display:flex;flex-direction:column;gap:10px}
@@ -836,6 +837,12 @@ html[dir=rtl] .hm-subs .hm-sub:not(.brain) .hm-go::after{left:7px}
 .st-tg.on .st-sw2{background:#2fbf6b}
 .st-tg.on .st-sw2::after{left:27px}
 .st-done{margin-top:16px}
+
+/* شريط الدرجة: من غامق حتى أبيض تقريبا */
+.st-lum{display:flex;align-items:center;gap:8px;margin:2px 4px 10px;font:800 13px var(--font);color:var(--ink)}
+.st-lum input{flex:1;height:26px;-webkit-appearance:none;appearance:none;border-radius:13px;border:2px solid #fff;box-shadow:0 0 0 1.5px #c9dde0;background:var(--lg,#ccc);outline:0}
+.st-lum input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--teal);box-shadow:0 2px 5px rgba(15,63,79,.3)}
+.st-lum input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--teal)}
 
 /* ===== التحديات: أتحدى أصدقائي · تحدي الأبطال ===== */
 .cx{--p1:var(--teal);--p2:var(--orange)}
@@ -967,7 +974,7 @@ img.cx-vs{position:absolute;left:50%;top:30px;transform:translateX(-50%);width:5
 .cx-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cx-2 .ui-btn,.cx-2 .ui-btn2{margin:0;height:56px;font-size:17px}
 
 /* ===== اللعب ===== */
-.screen.dl{display:block;padding:0;justify-content:stretch;align-items:stretch;justify-items:stretch;--card-q:var(--q-fr);--card-a:var(--a-fr,#fff);--card-abd:var(--abd-fr);--p1:var(--teal);--p2:var(--orange)}
+.screen.dl{display:block;padding:0;justify-content:stretch;align-items:stretch;justify-items:stretch;--card-q:var(--q-fr);--card-a:var(--a-fr,#fff);--card-abd:var(--abd-fr);--card-qt:var(--qt-fr,#fff);--card-at:var(--at-fr,#fff);--p1:var(--teal);--p2:var(--orange)}
 .dl-box{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,minmax(0,1fr));gap:10px 8px;min-height:0}   /* فراغ واضح بين البطاقات (الظل ديالهم كيلصقهم) */
 .dl-box.g4{grid-template-columns:repeat(4,1fr);gap:9px 6px}   /* 4 مواضيع: 16 بطاقة */
 /* سطر السلات لتحت (2 ولا 3 بطاقات كبار، نفس العلو ديال البطاقات) */
@@ -977,8 +984,8 @@ img.cx-vs{position:absolute;left:50%;top:30px;transform:translateX(-50%);width:5
 .dl-bkrow .pl-c{width:100%;height:100%;min-height:0;aspect-ratio:auto}
 .dl-bkrow .pl-c.bkc span{font-weight:800}
 /* السلات الثابتة: نفس إطار السلات ديال اللعب بوحدك */
-.dl-bkrow .pl-c.bkc{--bc:#FD7E0B;background:var(--bc);border:4px solid #f5b81c;outline:2.5px dashed #ffe58a;outline-offset:-9px;
-  box-shadow:0 0 0 1.5px color-mix(in srgb,var(--bc) 70%,#000),0 4px 0 1.5px color-mix(in srgb,var(--bc) 65%,#000),0 7px 12px rgba(15,63,79,.18)}
+.dl-bkrow .pl-c.bkc{--bc:#FD7E0B;background:color-mix(in srgb,var(--bc) 5%,#fff);color:color-mix(in srgb,var(--bc) 80%,#000);border:3px solid var(--bc);
+  box-shadow:0 4px 0 0 color-mix(in srgb,var(--bc) 70%,#000),0 7px 12px rgba(15,63,79,.14)}
 .dl-bkrow .pl-c.bkc.g2{--bc:#1FA3B3}.dl-bkrow .pl-c.bkc.g3{--bc:#e8508f}
 .dl-box .pl-c{width:100%;height:100%;min-height:0;aspect-ratio:auto}
 .cx-pill{display:flex;align-items:center;gap:8px;align-self:flex-start;background:#fff;border-radius:99px;padding:3px 12px 3px 3px;box-shadow:0 2px 6px rgba(15,63,79,.12);max-width:100%}
@@ -2200,6 +2207,8 @@ window.App = (function () {
     setDefMulti: { ar: 'ملوّن: لون لكل مادة (الأصلي)', fr: 'Multicolore (par défaut)', en: 'Colourful (default)' },
     setCustom: { ar: 'لون من اختيارك', fr: 'Ta couleur', en: 'Your colour' },
     setTooCloseQ: { ar: 'هذا اللون قريب من لون الأسئلة، اختر لونا مختلفا', fr: 'Trop proche de la couleur des questions', en: 'Too close to the question colour' },
+    setDark: { ar: 'أغمق', fr: 'Foncé', en: 'Darker' },
+    setLight: { ar: 'أفتح', fr: 'Clair', en: 'Lighter' },
     setOrange: { ar: 'البرتقالي لون اختيار البطاقة، اختر لونا آخر', fr: 'L’orange sert à la sélection, choisis une autre couleur', en: 'Orange marks the selected card, pick another colour' },
     setTooCloseA: { ar: 'هذا اللون قريب من لون الأجوبة، اختر لونا مختلفا', fr: 'Trop proche de la couleur des réponses', en: 'Too close to the answer colour' },
     cancel: { ar: 'إلغاء', fr: 'Annuler', en: 'Cancel' },
@@ -2314,7 +2323,7 @@ window.App = (function () {
     roundsMastered: { ar: 'جولات متقنة', fr: 'manches maîtrisées', en: 'rounds mastered' },
     bestAcc: { ar: 'أفضل إتقان', fr: 'Meilleure précision', en: 'Best accuracy' },
     bestTime: { ar: 'أقل وقت', fr: 'Meilleur temps', en: 'Best time' },
-    tagline: { ar: 'العب .. تعلم .. تحد', fr: 'Joue .. Apprends .. Défie', en: 'Play .. Learn .. Challenge' },
+    tagline: { ar: 'لعب .. تعلم .. تحدي', fr: 'Joue .. Apprends .. Défie', en: 'Play .. Learn .. Challenge' },
     and: { ar: 'و', fr: 'et', en: 'and' },
     back: { ar: 'رجوع', fr: 'Retour', en: 'Back' },
     cxFriends: { ar: 'أتحدى أصدقائي', fr: 'Défie tes amis', en: 'Challenge friends' },
@@ -2666,7 +2675,7 @@ window.App = (function () {
     wlOk: { ar: 'رائع! 👍', fr: 'Super ! 👍', en: 'Great! 👍' },
   };
   App.lang = 'ar';
-  App.VERSION = '2.2.9';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
+  App.VERSION = '2.3.1';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
   App.t = function (key, lang) { const e = T[key]; return e ? (e[lang || App.lang] || e.ar) : key; };   // lang: لغة ثابتة (مادة بلغتها)
   /* لغة الواجهة التي اختارها اللاعب. App.lang قد تختلف عنها مؤقتا داخل شاشات مادة لغتها ثابتة (العربية، الفرنسية) */
   App.uiLang = 'ar';
@@ -3504,16 +3513,19 @@ window.App = (function () {
   const TEAL = '#1aa3b5';               // لون الأسئلة الافتراضي حين يكون لون المادة برتقاليا
   const DEF = { math: ['#fd7e0b', 28], fr: ['#2f9be8', 205], ar: ['#e9558a', 340], sci: ['#36b34a', 127], soc: ['#4a5bd4', 233], isl: ['#11997e', 168] };
   const DEFA = { math: 265, fr: 328, ar: 215, sci: 265, soc: 320, isl: 265 };   // لون الأجوبة الافتراضي: بعيد على لون الأسئلة وعلى البرتقالي (لون الاختيار)
-  const qCol = h => 'hsl(' + h + ',78%,50%)';
+  /* l = الدرجة (من غامق 25 حتى فاتح بزاف 92)، null = الدرجة الافتراضية. الكتابة كتولي غامقة ملي البطاقة تكون فاتحة */
+  const LIGHT = 66;
+  const qCol = (h, l) => 'hsl(' + h + ',78%,' + (l == null ? 50 : l) + '%)';
+  const txt = (h, l) => l != null && l > LIGHT ? 'hsl(' + h + ',70%,24%)' : '#fff';
   // بطاقة الجواب ملونة كاملة (لون صافي والكتابة بيضاء بحال بطاقة السؤال)، والظل ديالها من نفس اللون أغمق
-  const aBg = h => 'hsl(' + h + ',68%,54%)';
-  const aBd = h => 'hsl(' + h + ',60%,38%)';
+  const aBg = (h, l) => 'hsl(' + h + ',68%,' + (l == null ? 54 : l) + '%)';
+  const aBd = (h, l) => { const v = l == null ? 54 : l; return 'hsl(' + h + ',60%,' + Math.max(18, v - (v > LIGHT ? 30 : 16)) + '%)'; };
   const fCol = h => 'hsl(' + h + ',72%,48%)';
   const gap = (x, y) => { const d = Math.abs(x - y) % 360; return Math.min(d, 360 - d); };
 
   App.theme = {
-    MIN_GAP, ORANGE, ORANGE_GAP, qCol, aBg, aBd, fCol, gap,
-    get() { return Object.assign({ q: null, a: null, f: 'multi' }, App.store.get('theme') || {}); },
+    MIN_GAP, ORANGE, ORANGE_GAP, LIGHT, qCol, aBg, aBd, fCol, txt, gap,
+    get() { return Object.assign({ q: null, a: null, f: 'multi', ql: null, al: null }, App.store.get('theme') || {}); },
     set(k, v) { const t = App.theme.get(); t[k] = v; App.store.set('theme', t); App.theme.apply(); },
     /* هل يُقبل هذا اللون للأجوبة/الأسئلة؟ */
     orange(h) { return h != null && gap(h, ORANGE) < ORANGE_GAP; },
@@ -3529,14 +3541,16 @@ window.App = (function () {
       Object.keys(DEF).forEach(s => {
         if (t.f !== 'multi') r.setProperty('--sub-' + s, fCol(t.f)); else r.removeProperty('--sub-' + s);
         let qh, qc;
-        if (t.q != null && !App.theme.orange(t.q)) { qh = t.q; qc = qCol(t.q); }
+        let ql = null;
+        if (t.q != null && !App.theme.orange(t.q)) { qh = t.q; ql = t.ql; qc = qCol(t.q, ql); }
         else { qh = t.f !== 'multi' ? t.f : DEF[s][1]; qc = t.f !== 'multi' ? fCol(t.f) : DEF[s][0]; }
         if (App.theme.orange(qh)) { qh = 188; qc = TEAL; }
-        r.setProperty('--q-' + s, qc);
-        let ah = t.a != null && !App.theme.orange(t.a) && gap(t.a, qh) >= MIN_GAP ? t.a : DEFA[s];
+        r.setProperty('--q-' + s, qc); r.setProperty('--qt-' + s, txt(qh, ql));
+        const mine = t.a != null && !App.theme.orange(t.a) && gap(t.a, qh) >= MIN_GAP;
+        let ah = mine ? t.a : DEFA[s]; const al = mine ? t.al : null;
         if (gap(ah, qh) < MIN_GAP) ah = (qh + 140) % 360;   // لون الأسئلة اللي اختار المستعمل قريب من الافتراضي: كنبعدو
         if (App.theme.orange(ah)) ah = (ah + 60) % 360;
-        r.setProperty('--a-' + s, aBg(ah)); r.setProperty('--abd-' + s, aBd(ah));
+        r.setProperty('--a-' + s, aBg(ah, al)); r.setProperty('--abd-' + s, aBd(ah, al)); r.setProperty('--at-' + s, txt(ah, al));
       });
       ['--user-q', '--user-a', '--user-a-bd'].forEach(v => r.removeProperty(v));
     }
@@ -6253,7 +6267,8 @@ window.App = (function () {
   function fillCls() {
     while (st.shown.length < st.per && st.deck.length) st.shown.push(st.deck.shift());   // le/la و un/des: 12 كلمة تملأ الشاشة
     const d = st.el.querySelector('.cl-deck');
-    d.innerHTML = st.shown.map(v => '<button class="cl-v' + (v.sp ? ' sp' : '') + (v.img ? ' pic' : '') + (st.sel === v.id ? ' sel' : '') + ' c' + (v.id % 6) + '" data-id="' + v.id + '" dir="' + ((App.data.subjects[st.prm.sub].fixed || App.lang) === 'ar' ? 'rtl' : 'ltr') + '">' + (v.img ? '<img alt="" src="' + v.img + '">' : '<span>' + v.stem + '</span><em>' + v.end + '</em>') + (v.sp ? '<i>★</i>' : '') + '</button>').join('');
+    const cols = st.long ? 2 : 3;   // تناوب الأسئلة/الأجوبة بحال البطاقات العادية (رقعة شطرنج)، وكيتبعو الألوان ديال الإعدادات
+    d.innerHTML = st.shown.map((v, i) => '<button class="cl-v' + (v.sp ? ' sp' : '') + (v.img ? ' pic' : '') + (st.sel === v.id ? ' sel' : '') + ((Math.floor(i / cols) + i % cols) % 2 ? ' ca' : '') + '" data-id="' + v.id + '" dir="' + ((App.data.subjects[st.prm.sub].fixed || App.lang) === 'ar' ? 'rtl' : 'ltr') + '">' + (v.img ? '<img alt="" src="' + v.img + '">' : '<span>' + v.stem + '</span><em>' + v.end + '</em>') + (v.sp ? '<i>★</i>' : '') + '</button>').join('');
     clsSize();
     d.querySelectorAll('.cl-v span').forEach(x => App.ui.fit2(x, st.long ? 17 : 20, 11));
     d.querySelectorAll('.cl-v').forEach(b => b.addEventListener('click', () => { if (st.lock || st.fin || st.dragged) return; st.sel = +b.dataset.id; fillCls(); }));
@@ -6717,7 +6732,7 @@ window.App = (function () {
       const row = ROWS.find(r => r.k === k);
       if (k === 'f' && v === 'multi') { sw.className = 'st-sw multi'; sw.style.background = ''; sm.textContent = t(row.def); }
       else if (v == null) { sw.className = 'st-sw multi'; sw.style.background = ''; sm.textContent = t(row.def); }
-      else { sw.className = 'st-sw'; sw.style.background = k === 'q' ? T.qCol(v) : k === 'a' ? T.aBg(v) : T.fCol(v); if (k === 'a') sw.style.borderColor = T.aBd(v); sm.textContent = t('setCustom'); }
+      else { sw.className = 'st-sw'; sw.style.background = k === 'q' ? T.qCol(v, th.ql) : k === 'a' ? T.aBg(v, th.al) : T.fCol(v); if (k === 'a') sw.style.borderColor = T.aBd(v, th.al); sm.textContent = t('setCustom'); }
     });
   }
 
@@ -6738,24 +6753,29 @@ window.App = (function () {
   function picker(k, done) {
     const t = App.t, T = App.theme, th = T.get();
     let h = th[k] != null && th[k] !== 'multi' ? th[k] : (k === 'a' ? 200 : k === 'q' ? 270 : 25);
+    const LK = k + 'l', L0 = k === 'q' ? 50 : 54;   // الدرجة: من غامق لفاتح بزاف
+    let l = th[k] != null && th[LK] != null ? th[LK] : L0;
     const d = document.createElement('div'); d.className = 'ui-dlg';
     d.innerHTML = '<div class="box st-pick"><h2>' + t(ROWS.find(r => r.k === k).key) + '</h2>' +
       '<div class="st-wrap"><div class="st-wheel"></div><i class="st-mark"></i><div class="st-center"><span class="pl-c"><span>Aa</span></span></div></div>' +
+      (k !== 'f' ? '<div class="st-lum" dir="ltr"><span>' + t('setDark') + '</span><input type="range" min="25" max="92" step="1"><span>' + t('setLight') + '</span></div>' : '') +
       '<p class="st-warn"></p>' +
       '<div class="btns"><button class="ui-btn st-ok">' + t('save') + '</button>' +
       '<button class="ui-btn2 st-def">' + t(ROWS.find(r => r.k === k).def) + '</button>' +
       '<button class="ui-btn2 st-cancel">' + t('cancel') + '</button></div></div>';
     document.body.appendChild(d);
     const wheel = d.querySelector('.st-wrap'), ring = d.querySelector('.st-wheel'), mark = d.querySelector('.st-mark'), card = d.querySelector('.st-center .pl-c'),
-      warn = d.querySelector('.st-warn'), ok = d.querySelector('.st-ok');
+      warn = d.querySelector('.st-warn'), ok = d.querySelector('.st-ok'), lum = d.querySelector('.st-lum input');
+    if (lum) lum.addEventListener('input', () => { l = +lum.value; show(); });
     // الحلقة ممنوعة في نطاق لون الأسئلة (للأجوبة) والعكس: نرسم المنطقة الممنوعة رمادية
     const other = k === 'q' ? th.a : k === 'a' ? th.q : null;
     if (other != null) ring.style.setProperty('--ban', other); else ring.classList.add('noban');
     if (k !== 'f') ring.classList.add('nor');
     function show() {
       mark.style.transform = 'rotate(' + h + 'deg) translateY(calc(var(--r) * -1))';
-      if (k === 'q') { card.style.background = T.qCol(h); card.style.color = '#fff'; card.style.border = '0'; }
-      else if (k === 'a') { card.style.background = T.aBg(h); card.style.border = '3px solid #fff'; card.style.boxShadow = '0 0 0 1.5px ' + T.aBd(h); card.style.color = '#fff'; }
+      if (lum) { lum.value = l; lum.style.setProperty('--lg', 'linear-gradient(90deg,hsl(' + h + ',75%,25%),hsl(' + h + ',75%,52%),hsl(' + h + ',75%,92%))'); }
+      if (k === 'q') { card.style.background = T.qCol(h, l); card.style.color = T.txt(h, l); card.style.border = '0'; }
+      else if (k === 'a') { card.style.background = T.aBg(h, l); card.style.border = '3px solid #fff'; card.style.boxShadow = '0 0 0 1.5px ' + T.aBd(h, l); card.style.color = T.txt(h, l); }
       else { card.style.background = '#fff'; card.style.border = '4px solid ' + T.fCol(h); card.style.color = T.fCol(h); }
       const good = k === 'f' || T.ok(k, h);
       warn.textContent = good ? '' : t(T.why(k, h));
@@ -6770,8 +6790,8 @@ window.App = (function () {
     wheel.addEventListener('pointerdown', e => { down = true; wheel.setPointerCapture(e.pointerId); pick(e); });
     wheel.addEventListener('pointermove', e => { if (down) pick(e); });
     wheel.addEventListener('pointerup', () => { down = false; });
-    ok.onclick = () => { T.set(k, h); d.remove(); done(); };
-    d.querySelector('.st-def').onclick = () => { T.set(k, k === 'f' ? 'multi' : null); d.remove(); done(); };
+    ok.onclick = () => { if (k !== 'f') { const th2 = T.get(); th2[LK] = l === L0 ? null : l; App.store.set('theme', th2); } T.set(k, h); d.remove(); done(); };
+    d.querySelector('.st-def').onclick = () => { if (k !== 'f') { const th2 = T.get(); th2[LK] = null; App.store.set('theme', th2); } T.set(k, k === 'f' ? 'multi' : null); d.remove(); done(); };
     d.querySelector('.st-cancel').onclick = () => d.remove();
     show();
   }
