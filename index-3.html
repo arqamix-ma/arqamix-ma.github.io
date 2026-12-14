@@ -368,17 +368,19 @@ html[dir=ltr] .sa-tag{font-size:calc(var(--lw)*.043)}
 .hm-ic:active{transform:scale(.92)}
 
 .hm-panel{width:min(92vw,460px);margin-top:10px;padding:12px 12px 14px;background:#fdf5ef;border-radius:28px;flex:1 0 auto;max-height:820px;
-  box-shadow:0 10px 28px rgba(15,63,79,.14),inset 0 0 0 2px rgba(255,255,255,.95);display:flex;flex-direction:column;gap:12px}
+  box-shadow:0 10px 28px rgba(15,63,79,.14),inset 0 0 0 2px rgba(255,255,255,.95);display:flex;flex-direction:column;gap:10px}
 
 /* الصورة + الاسم + المستوى */
 .hm-me{display:flex;align-items:center;gap:12px}
 .hm-txt{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center}
-.hm-hi{font:700 17px/1.2 var(--font);color:#4c6a73}
 .hm-name{display:block;max-width:100%;font:750 24px/1.3 var(--font);color:var(--ink);white-space:nowrap;overflow:hidden}
 .hm-name.wrap{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.hm-lv{margin-top:6px;padding:6px 14px;border-radius:99px;background:#e2f3f0;color:#2b6f6a;font:700 14px/1.2 var(--font);
-  max-width:100%;white-space:nowrap;overflow:hidden}
-.hm-av{flex:none;width:clamp(88px,26vw,112px);aspect-ratio:1;border-radius:50%;border:4px solid #fff;padding:0;cursor:pointer;overflow:hidden;
+/* الرمز والمؤسسة فسطر واحد: الرمز ثابت، والمؤسسة كتصغر إلا ما كفاتش البلاصة */
+.hm-ids{display:flex;align-items:center;justify-content:center;gap:6px;max-width:100%;margin-top:6px}
+.hm-lv{flex:0 1 auto;min-width:0;padding:5px 10px;border-radius:99px;background:#e2f3f0;color:#2b6f6a;font:700 13px/1.2 var(--font);
+  white-space:nowrap;overflow:hidden}
+.hm-lv.wrap{white-space:normal;line-height:1.1;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;padding:3px 9px}
+.hm-av{flex:none;width:clamp(76px,22vw,100px);aspect-ratio:1;border-radius:50%;border:4px solid #fff;padding:0;cursor:pointer;overflow:hidden;
   background:radial-gradient(circle at 50% 40%,#ffb259,#fd7e0b);box-shadow:0 6px 14px rgba(253,126,11,.3)}
 .hm-av img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 
@@ -425,9 +427,9 @@ html[dir=rtl] .hm-go::after{left:9px;transform:rotate(-135deg)}
 
 
 /* رمز اللاعب تحت الاسم + زر النسخ */
-.hm-code{display:inline-flex;align-items:center;gap:6px;margin:2px 0 3px;padding:3px 6px 3px 10px;border:0;border-radius:99px;background:#fff;box-shadow:0 2px 6px rgba(15,63,79,.12);cursor:pointer}
-.hm-code b{font:700 14px/1.2 var(--font);color:var(--ink);letter-spacing:.5px;white-space:nowrap}
-.hm-code svg{width:20px;height:20px;padding:3px;border-radius:50%;background:var(--teal);fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;box-sizing:content-box}
+.hm-code{flex:none;display:inline-flex;align-items:center;gap:5px;margin:0;padding:3px 5px 3px 9px;border:0;border-radius:99px;background:#fff;box-shadow:0 2px 6px rgba(15,63,79,.12);cursor:pointer}
+.hm-code b{font:700 13px/1.2 var(--font);color:var(--ink);letter-spacing:.2px;white-space:nowrap}
+.hm-code svg{width:17px;height:17px;padding:3px;border-radius:50%;background:var(--teal);fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;box-sizing:content-box}
 .hm-code.done b{color:#1f8796}
 
 .hm-st.pts{cursor:pointer}.hm-st.pts:active{transform:scale(.95)}
@@ -447,6 +449,17 @@ html[dir=rtl] .hm-go::after{left:9px;transform:rotate(-135deg)}
 .hm-subs .hm-sub:not(.brain) .hm-go::after{top:6px;left:5px}
 html[dir=rtl] .hm-subs .hm-sub:not(.brain) .hm-go::after{left:7px}
 .hm-subs .hm-sub:not(.brain) .hm-wave{top:auto;height:135%}   /* الموجة أعلى: الاسم على سطرين كيبقى فوسطها */
+
+/* شاشة قصيرة: نصغرو شوية باش ألعاب الذكاء تبان كاملة بلا ما تهبط */
+@media (max-height:660px){
+  .hm-panel{padding-top:10px;gap:8px}
+  .hm-av{width:clamp(64px,19vw,84px)}
+  .hm-stats{padding:6px 4px}
+  .hm-subs{gap:8px}
+  .hm-subs .hm-sub:not(.brain){min-height:74px}
+  .hm-subs .hm-sub:not(.brain) .hm-in{height:50%}
+  .hm-subs .hm-sub:not(.brain) img{height:clamp(26px,5vh,70px)}
+}
 
 /* ===== شاشتا المادة والمهارة ===== */
 .sj-math{--c:var(--sub-math)}.sj-fr{--c:var(--sub-fr)}.sj-ar{--c:var(--sub-ar)}.sj-sci{--c:var(--sub-sci)}.sj-soc{--c:var(--sub-soc)}.sj-isl{--c:var(--sub-isl)}
@@ -843,6 +856,21 @@ html[dir=rtl] .hm-subs .hm-sub:not(.brain) .hm-go::after{left:7px}
 .st-lum input{flex:1;height:26px;-webkit-appearance:none;appearance:none;border-radius:13px;border:2px solid #fff;box-shadow:0 0 0 1.5px #c9dde0;background:var(--lg,#ccc);outline:0}
 .st-lum input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--teal);box-shadow:0 2px 5px rgba(15,63,79,.3)}
 .st-lum input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--teal)}
+
+/* مجموعات ألوان الإطارات */
+.st-palt{margin:2px 0 6px;font:800 13px/1.3 var(--font);color:#4c6a73;text-align:start}
+.st-pals{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+.st-pal{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px 5px;border:2px solid #e3eaec;border-radius:12px;background:#fff;cursor:pointer;min-width:0}
+.st-pal i{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;width:34px}
+.st-pal s{display:block;aspect-ratio:1;border-radius:50%}
+.st-pal b{font:700 11px/1.1 var(--font);color:var(--ink);white-space:nowrap;max-width:100%;overflow:hidden}
+.st-pal.on{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal);background:#effafa}
+/* نافذة اللون ما تخرجش من الشاشة: الإطارات فيها المجموعات، فالعجلة كتصغر */
+.st-pick{max-height:calc(100svh - 20px);overflow-y:auto}
+.st-pick.f .st-wrap{--r:calc(min(44vw,170px) * .4);width:min(44vw,170px)}
+.st-pick.f .st-center{width:min(22vw,80px)}
+.st-pick.f h2{margin-bottom:6px}
+@media (max-height:700px){.st-pick .st-wrap{--r:calc(min(50vw,190px) * .4);width:min(50vw,190px)}.st-pick.f .st-wrap{--r:calc(min(36vw,140px) * .4);width:min(36vw,140px)}.st-pick .btns .ui-btn,.st-pick .btns .ui-btn2{padding-top:9px;padding-bottom:9px}}
 
 /* ===== التحديات: أتحدى أصدقائي · تحدي الأبطال ===== */
 .cx{--p1:var(--teal);--p2:var(--orange)}
@@ -2207,6 +2235,12 @@ window.App = (function () {
     setDefMulti: { ar: 'ملوّن: لون لكل مادة (الأصلي)', fr: 'Multicolore (par défaut)', en: 'Colourful (default)' },
     setCustom: { ar: 'لون من اختيارك', fr: 'Ta couleur', en: 'Your colour' },
     setTooCloseQ: { ar: 'هذا اللون قريب من لون الأسئلة، اختر لونا مختلفا', fr: 'Trop proche de la couleur des questions', en: 'Too close to the question colour' },
+    palPick: { ar: 'مجموعة ألوان (كل مادة بلون):', fr: 'Une palette (une couleur par matière) :', en: 'A palette (one colour per subject):' },
+    palOne: { ar: 'أو لون واحد للجميع:', fr: 'Ou une seule couleur :', en: 'Or one colour for all:' },
+    pal_p1: { ar: 'هادئة', fr: 'Douce', en: 'Soft' },
+    pal_p2: { ar: 'زاهية', fr: 'Vive', en: 'Bright' },
+    pal_p3: { ar: 'غامقة', fr: 'Foncée', en: 'Deep' },
+    pal_p4: { ar: 'قوس قزح', fr: 'Arc-en-ciel', en: 'Rainbow' },
     setDark: { ar: 'أغمق', fr: 'Foncé', en: 'Darker' },
     setLight: { ar: 'أفتح', fr: 'Clair', en: 'Lighter' },
     setOrange: { ar: 'البرتقالي لون اختيار البطاقة، اختر لونا آخر', fr: 'L’orange sert à la sélection, choisis une autre couleur', en: 'Orange marks the selected card, pick another colour' },
@@ -2323,7 +2357,7 @@ window.App = (function () {
     roundsMastered: { ar: 'جولات متقنة', fr: 'manches maîtrisées', en: 'rounds mastered' },
     bestAcc: { ar: 'أفضل إتقان', fr: 'Meilleure précision', en: 'Best accuracy' },
     bestTime: { ar: 'أقل وقت', fr: 'Meilleur temps', en: 'Best time' },
-    tagline: { ar: 'لعب .. تعلم .. تحدي', fr: 'Joue .. Apprends .. Défie', en: 'Play .. Learn .. Challenge' },
+    tagline: { ar: 'لعب .. تعلّم .. تحدٍّ', fr: 'Joue .. Apprends .. Défie', en: 'Play .. Learn .. Challenge' },
     and: { ar: 'و', fr: 'et', en: 'and' },
     back: { ar: 'رجوع', fr: 'Retour', en: 'Back' },
     cxFriends: { ar: 'أتحدى أصدقائي', fr: 'Défie tes amis', en: 'Challenge friends' },
@@ -2675,7 +2709,7 @@ window.App = (function () {
     wlOk: { ar: 'رائع! 👍', fr: 'Super ! 👍', en: 'Great! 👍' },
   };
   App.lang = 'ar';
-  App.VERSION = '2.3.1';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
+  App.VERSION = '2.3.2';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
   App.t = function (key, lang) { const e = T[key]; return e ? (e[lang || App.lang] || e.ar) : key; };   // lang: لغة ثابتة (مادة بلغتها)
   /* لغة الواجهة التي اختارها اللاعب. App.lang قد تختلف عنها مؤقتا داخل شاشات مادة لغتها ثابتة (العربية، الفرنسية) */
   App.uiLang = 'ar';
@@ -3520,12 +3554,20 @@ window.App = (function () {
   // بطاقة الجواب ملونة كاملة (لون صافي والكتابة بيضاء بحال بطاقة السؤال)، والظل ديالها من نفس اللون أغمق
   const aBg = (h, l) => 'hsl(' + h + ',68%,' + (l == null ? 54 : l) + '%)';
   const aBd = (h, l) => { const v = l == null ? 54 : l; return 'hsl(' + h + ',60%,' + Math.max(18, v - (v > LIGHT ? 30 : 16)) + '%)'; };
-  const fCol = h => 'hsl(' + h + ',72%,48%)';
+  const fCol = (h, l) => 'hsl(' + h + ',72%,' + (l == null ? 48 : l) + '%)';
+  /* مجموعات ألوان الإطارات: كل مادة بلون (f = 'p1'…'p4') */
+  const PAL = {
+    p1: { math: '#f2a65a', fr: '#6fa8dc', ar: '#e58fb0', sci: '#72c08f', soc: '#8e9ce0', isl: '#5fb8a6' },   // هادئة
+    p2: { math: '#ff7a00', fr: '#0a84ff', ar: '#ff2d78', sci: '#1fc24a', soc: '#5b4bff', isl: '#00b39b' },   // زاهية
+    p3: { math: '#c25a00', fr: '#1d5fa8', ar: '#b02a5e', sci: '#23803a', soc: '#36409e', isl: '#0b6f5c' },   // غامقة
+    p4: { math: '#e63946', fr: '#f4a100', ar: '#2a9d8f', sci: '#4361ee', soc: '#9b5de5', isl: '#f15bb5' }    // قوس قزح
+  };
+  const isPal = f => typeof f === 'string' && !!PAL[f];
   const gap = (x, y) => { const d = Math.abs(x - y) % 360; return Math.min(d, 360 - d); };
 
   App.theme = {
-    MIN_GAP, ORANGE, ORANGE_GAP, LIGHT, qCol, aBg, aBd, fCol, txt, gap,
-    get() { return Object.assign({ q: null, a: null, f: 'multi', ql: null, al: null }, App.store.get('theme') || {}); },
+    MIN_GAP, ORANGE, ORANGE_GAP, LIGHT, PAL, isPal, qCol, aBg, aBd, fCol, txt, gap,
+    get() { return Object.assign({ q: null, a: null, f: 'multi', ql: null, al: null, fl: null }, App.store.get('theme') || {}); },
     set(k, v) { const t = App.theme.get(); t[k] = v; App.store.set('theme', t); App.theme.apply(); },
     /* هل يُقبل هذا اللون للأجوبة/الأسئلة؟ */
     orange(h) { return h != null && gap(h, ORANGE) < ORANGE_GAP; },
@@ -3539,11 +3581,12 @@ window.App = (function () {
     apply() {
       const t = App.theme.get(), r = document.documentElement.style;
       Object.keys(DEF).forEach(s => {
-        if (t.f !== 'multi') r.setProperty('--sub-' + s, fCol(t.f)); else r.removeProperty('--sub-' + s);
+        const one = t.f !== 'multi' && !isPal(t.f);   // لون واحد لكل الإطارات
+        if (isPal(t.f)) r.setProperty('--sub-' + s, PAL[t.f][s]); else if (one) r.setProperty('--sub-' + s, fCol(t.f, t.fl)); else r.removeProperty('--sub-' + s);
         let qh, qc;
         let ql = null;
         if (t.q != null && !App.theme.orange(t.q)) { qh = t.q; ql = t.ql; qc = qCol(t.q, ql); }
-        else { qh = t.f !== 'multi' ? t.f : DEF[s][1]; qc = t.f !== 'multi' ? fCol(t.f) : DEF[s][0]; }
+        else { qh = one ? t.f : DEF[s][1]; qc = one ? fCol(t.f) : DEF[s][0]; }
         if (App.theme.orange(qh)) { qh = 188; qc = TEAL; }
         r.setProperty('--q-' + s, qc); r.setProperty('--qt-' + s, txt(qh, ql));
         const mine = t.a != null && !App.theme.orange(t.a) && gap(t.a, qh) >= MIN_GAP;
@@ -5758,9 +5801,9 @@ window.App = (function () {
         '</div>' +
         '<div class="hm-panel">' +
           '<div class="hm-me">' +
-            '<div class="hm-txt"><span class="hm-hi">' + t('welcome') + '</span><b class="hm-name"></b>' +
-              '<button class="hm-code" dir="ltr" aria-label="' + t('myCode') + '"><b></b><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="3"/><path d="M5 16V6a3 3 0 0 1 3-3h8"/></svg></button>' +
-              '<span class="hm-lv"></span></div>' +
+            '<div class="hm-txt"><b class="hm-name"></b>' +   // الاسم فالأول (بلا «مرحبا بك»)، والرمز والمؤسسة فسطر واحد تحتو
+              '<div class="hm-ids"><button class="hm-code" dir="ltr" aria-label="' + t('myCode') + '"><b></b><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="3"/><path d="M5 16V6a3 3 0 0 1 3-3h8"/></svg></button>' +
+              '<span class="hm-lv"></span></div></div>' +
             '<button class="hm-av" aria-label="avatar"><img alt="" src="' + A['av_' + App.data.av(p.avatar, p.gender)] + '"></button>' +
           '</div>' +
           '<div class="hm-stats">' +
@@ -5778,7 +5821,7 @@ window.App = (function () {
 
       el.querySelector('.hm-name').textContent = p.name || '';
       el.querySelector('.hm-lv').textContent = lv;
-      // رمز اللاعب ARQ-XXXXXX تحت الاسم: يبحث به الأصدقاء في تحدي الأبطال، وزر النسخ بجانبه
+      // رمز اللاعب ARQ-XXXXXX تحت الاسم (حدا المؤسسة): يبحث به الأصدقاء في تحدي الأبطال، وزر النسخ بجانبه
       const code = App.duel.myCode(), cb = el.querySelector('.hm-code');
       cb.querySelector('b').textContent = code;
       cb.addEventListener('click', () => {
@@ -5787,7 +5830,8 @@ window.App = (function () {
       // كل نص يبقى في سطر واحد ويصغر وحده؛ الاسم الطويل جدا فقط يُسمح له بسطرين
       const nm = el.querySelector('.hm-name');
       App.ui.fit(nm, 24, 15, false, () => { if (nm.scrollWidth > nm.clientWidth + 1) nm.classList.add('wrap'); });
-      App.ui.fit(el.querySelector('.hm-lv'), 14, 10);
+      const lvE = el.querySelector('.hm-lv');
+      App.ui.fit(lvE, 13, 11, false, () => { if (lvE.scrollWidth > lvE.clientWidth + 1) lvE.classList.add('wrap'); });   // اسم المؤسسة الطويل: سطرين بلاصة ما يصغر بزاف
       el.querySelectorAll('.hm-stx span').forEach(x => App.ui.fit(x, 11, 8));
       el.querySelectorAll('.hm-stx b').forEach(x => App.ui.fit(x, 14, 10));
       // حجم اسم المادة يتناسب مع ارتفاع البطاقة حتى يبقى داخل الموجة
@@ -6731,8 +6775,9 @@ window.App = (function () {
       const k = b.dataset.k, v = th[k], sw = b.querySelector('.st-sw'), sm = b.querySelector('small');
       const row = ROWS.find(r => r.k === k);
       if (k === 'f' && v === 'multi') { sw.className = 'st-sw multi'; sw.style.background = ''; sm.textContent = t(row.def); }
+      else if (k === 'f' && T.isPal(v)) { const c = Object.values(T.PAL[v]); sw.className = 'st-sw'; sw.style.background = 'conic-gradient(' + c.concat(c[0]).join(',') + ')'; sm.textContent = t('pal_' + v); }
       else if (v == null) { sw.className = 'st-sw multi'; sw.style.background = ''; sm.textContent = t(row.def); }
-      else { sw.className = 'st-sw'; sw.style.background = k === 'q' ? T.qCol(v, th.ql) : k === 'a' ? T.aBg(v, th.al) : T.fCol(v); if (k === 'a') sw.style.borderColor = T.aBd(v, th.al); sm.textContent = t('setCustom'); }
+      else { sw.className = 'st-sw'; sw.style.background = k === 'q' ? T.qCol(v, th.ql) : k === 'a' ? T.aBg(v, th.al) : T.fCol(v, th.fl); if (k === 'a') sw.style.borderColor = T.aBd(v, th.al); sm.textContent = t('setCustom'); }
     });
   }
 
@@ -6752,13 +6797,15 @@ window.App = (function () {
   /* دائرة الألوان: حلقة درجات اللون، والوسط معاينة. ضغطة على الحلقة تختار اللون. */
   function picker(k, done) {
     const t = App.t, T = App.theme, th = T.get();
-    let h = th[k] != null && th[k] !== 'multi' ? th[k] : (k === 'a' ? 200 : k === 'q' ? 270 : 25);
-    const LK = k + 'l', L0 = k === 'q' ? 50 : 54;   // الدرجة: من غامق لفاتح بزاف
-    let l = th[k] != null && th[LK] != null ? th[LK] : L0;
+    let h = th[k] != null && th[k] !== 'multi' && !T.isPal(th[k]) ? th[k] : (k === 'a' ? 200 : k === 'q' ? 270 : 25);
+    let pal = k === 'f' && T.isPal(th.f) ? th.f : null;   // الإطارات: مجموعة ألوان ولا لون واحد
+    const LK = k + 'l', L0 = k === 'q' ? 50 : k === 'a' ? 54 : 48;   // الدرجة: من غامق لفاتح بزاف
+    let l = th[k] != null && !T.isPal(th[k]) && th[LK] != null ? th[LK] : L0;
     const d = document.createElement('div'); d.className = 'ui-dlg';
-    d.innerHTML = '<div class="box st-pick"><h2>' + t(ROWS.find(r => r.k === k).key) + '</h2>' +
+    d.innerHTML = '<div class="box st-pick' + (k === 'f' ? ' f' : '') + '"><h2>' + t(ROWS.find(r => r.k === k).key) + '</h2>' +
       '<div class="st-wrap"><div class="st-wheel"></div><i class="st-mark"></i><div class="st-center"><span class="pl-c"><span>Aa</span></span></div></div>' +
-      (k !== 'f' ? '<div class="st-lum" dir="ltr"><span>' + t('setDark') + '</span><input type="range" min="25" max="92" step="1"><span>' + t('setLight') + '</span></div>' : '') +
+      (k === 'f' ? '<p class="st-palt">' + t('palPick') + '</p><div class="st-pals">' + Object.keys(T.PAL).map(p => '<button class="st-pal" data-p="' + p + '"><i>' + Object.values(T.PAL[p]).map(c => '<s style="background:' + c + '"></s>').join('') + '</i><b>' + t('pal_' + p) + '</b></button>').join('') + '</div><p class="st-palt">' + t('palOne') + '</p>' : '') +
+      '<div class="st-lum" dir="ltr"><span>' + t('setDark') + '</span><input type="range" min="' + (k === 'f' ? 28 : 25) + '" max="' + (k === 'f' ? 75 : 92) + '" step="1"><span>' + t('setLight') + '</span></div>' +
       '<p class="st-warn"></p>' +
       '<div class="btns"><button class="ui-btn st-ok">' + t('save') + '</button>' +
       '<button class="ui-btn2 st-def">' + t(ROWS.find(r => r.k === k).def) + '</button>' +
@@ -6766,7 +6813,8 @@ window.App = (function () {
     document.body.appendChild(d);
     const wheel = d.querySelector('.st-wrap'), ring = d.querySelector('.st-wheel'), mark = d.querySelector('.st-mark'), card = d.querySelector('.st-center .pl-c'),
       warn = d.querySelector('.st-warn'), ok = d.querySelector('.st-ok'), lum = d.querySelector('.st-lum input');
-    if (lum) lum.addEventListener('input', () => { l = +lum.value; show(); });
+    if (lum) lum.addEventListener('input', () => { l = +lum.value; pal = null; show(); });
+    d.querySelectorAll('.st-pal').forEach(b => b.onclick = () => { pal = b.dataset.p; show(); });
     // الحلقة ممنوعة في نطاق لون الأسئلة (للأجوبة) والعكس: نرسم المنطقة الممنوعة رمادية
     const other = k === 'q' ? th.a : k === 'a' ? th.q : null;
     if (other != null) ring.style.setProperty('--ban', other); else ring.classList.add('noban');
@@ -6776,7 +6824,10 @@ window.App = (function () {
       if (lum) { lum.value = l; lum.style.setProperty('--lg', 'linear-gradient(90deg,hsl(' + h + ',75%,25%),hsl(' + h + ',75%,52%),hsl(' + h + ',75%,92%))'); }
       if (k === 'q') { card.style.background = T.qCol(h, l); card.style.color = T.txt(h, l); card.style.border = '0'; }
       else if (k === 'a') { card.style.background = T.aBg(h, l); card.style.border = '3px solid #fff'; card.style.boxShadow = '0 0 0 1.5px ' + T.aBd(h, l); card.style.color = T.txt(h, l); }
-      else { card.style.background = '#fff'; card.style.border = '4px solid ' + T.fCol(h); card.style.color = T.fCol(h); }
+      else { const c = pal ? T.PAL[pal].math : T.fCol(h, l); card.style.background = '#fff'; card.style.border = '4px solid ' + c; card.style.color = c; }
+      d.querySelectorAll('.st-pal').forEach(b => b.classList.toggle('on', b.dataset.p === pal));
+      mark.style.opacity = pal ? '.35' : '1';
+      if (lum) lum.parentElement.style.opacity = pal ? '.45' : '1';   // الدرجة كتخص اللون الواحد
       const good = k === 'f' || T.ok(k, h);
       warn.textContent = good ? '' : t(T.why(k, h));
       ok.disabled = !good;
@@ -6784,14 +6835,14 @@ window.App = (function () {
     function pick(e) {
       const r = wheel.getBoundingClientRect(), x = e.clientX - (r.left + r.width / 2), y = e.clientY - (r.top + r.height / 2);
       if (Math.hypot(x, y) < r.width * 0.28) return;
-      h = Math.round((Math.atan2(x, -y) * 180 / Math.PI + 360) % 360); show();
+      h = Math.round((Math.atan2(x, -y) * 180 / Math.PI + 360) % 360); pal = null; show();
     }
     let down = false;
     wheel.addEventListener('pointerdown', e => { down = true; wheel.setPointerCapture(e.pointerId); pick(e); });
     wheel.addEventListener('pointermove', e => { if (down) pick(e); });
     wheel.addEventListener('pointerup', () => { down = false; });
-    ok.onclick = () => { if (k !== 'f') { const th2 = T.get(); th2[LK] = l === L0 ? null : l; App.store.set('theme', th2); } T.set(k, h); d.remove(); done(); };
-    d.querySelector('.st-def').onclick = () => { if (k !== 'f') { const th2 = T.get(); th2[LK] = null; App.store.set('theme', th2); } T.set(k, k === 'f' ? 'multi' : null); d.remove(); done(); };
+    ok.onclick = () => { const th2 = T.get(); th2[LK] = pal || l === L0 ? null : l; App.store.set('theme', th2); T.set(k, pal || h); d.remove(); done(); };
+    d.querySelector('.st-def').onclick = () => { const th2 = T.get(); th2[LK] = null; App.store.set('theme', th2); T.set(k, k === 'f' ? 'multi' : null); d.remove(); done(); };
     d.querySelector('.st-cancel').onclick = () => d.remove();
     show();
   }
