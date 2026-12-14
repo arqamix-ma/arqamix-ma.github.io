@@ -635,7 +635,6 @@ html[dir=rtl] .hm-subs .hm-sub:not(.brain) .hm-go::after{left:7px}
 .pl-rd{flex:none;padding:2px 10px;border-radius:99px;background:linear-gradient(180deg,var(--orange-light),var(--orange));color:#fff;font-weight:750;font-size:12.5px}
 .pl-full{text-align:center;font:800 clamp(15px,4.6vw,19px)/1.35 var(--font);color:var(--ink,#173f47)}
 /* المضاعفات: بطاقات أعداد ملونة (4 ألوان بالتناوب) + القاعدة تحت شريط المعلومات */
-.pl-c.ml-c{background:var(--mc);box-shadow:0 4px 0 color-mix(in srgb,var(--mc) 68%,#000),0 6px 12px rgba(15,63,79,.15)}
 .pl-c.ml-c span{font-weight:750;letter-spacing:.5px}
 /* اختيار جميع الصحاح: الصحيح المختار كيبقى مخضر بعلامة ✔ */
 .pl-c.ml-c.pk{background:#2fbf6b;box-shadow:0 0 0 3px #fff,0 0 0 6px #7fdca4,0 4px 0 #1d8a4a;pointer-events:none}
@@ -2568,6 +2567,7 @@ window.App = (function () {
     cxWaitFor: { ar: 'ننتظر %', fr: 'On attend %', en: 'Waiting for %' },
     cxImReady: { ar: 'أنا مستعد', fr: 'Je suis prêt', en: 'I’m ready' },
     cxLeaveRoom: { ar: 'تخرج من الغرفة؟', fr: 'Quitter la salle ?', en: 'Leave the room?' },
+    cxQuitWin: { ar: 'انسحاب «%»: أنت الفائز!', fr: '% a quitté le match, tu gagnes !', en: '% left the match, you win!' },
     cxOppLeft: { ar: 'صديقك غادر الغرفة', fr: 'Ton ami a quitté la salle', en: 'Your friend left the room' },
     cxNewRoom: { ar: 'أنشئ غرفة جديدة؟', fr: 'Créer une nouvelle salle ?', en: 'Create a new room?' },
     cxNewRoomBtn: { ar: 'غرفة جديدة', fr: 'Nouvelle salle', en: 'New room' },
@@ -2709,7 +2709,7 @@ window.App = (function () {
     wlOk: { ar: 'رائع! 👍', fr: 'Super ! 👍', en: 'Great! 👍' },
   };
   App.lang = 'ar';
-  App.VERSION = '2.3.2';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
+  App.VERSION = '2.3.4';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
   App.t = function (key, lang) { const e = T[key]; return e ? (e[lang || App.lang] || e.ar) : key; };   // lang: لغة ثابتة (مادة بلغتها)
   /* لغة الواجهة التي اختارها اللاعب. App.lang قد تختلف عنها مؤقتا داخل شاشات مادة لغتها ثابتة (العربية، الفرنسية) */
   App.uiLang = 'ar';
@@ -4464,22 +4464,23 @@ window.App = (function () {
       const s = { errs: [], pool: pairs.slice().reverse(), C: Array(NC).fill(null), sel: null, lock: true, done: 0, ok: 0, bad: 0, pts: 0, run: 0, t0: 0, lt: 0, fin: false, total: pairs.length };
       /* اللوحة ديما فيها من كل موضوع: take(t) كياخد من نفس الموضوع، وإلى سالا كياخد من الآخر.
          need: شحال من خانة كيحتاج (سؤال السلة 1، الزوج 2) */
-      const need = o => isB(o) ? 1 : 2;
-      const take = (t, room) => {
-        const ok = o => need(o) <= room;
+      // الداما: الخانة (صف + عمود) زوجية = سؤال، فردية = جواب (بحال اللعب العادي)
+      const par = i => ((i / COLS | 0) + i % COLS) % 2;
+      const take = (t, fq, fa) => {
+        const ok = o => isB(o) ? fq + fa > 0 : fq > 0 && fa > 0;
         for (let i = s.pool.length - 1; i >= 0; i--) if (s.pool[i].t === t && ok(s.pool[i])) return s.pool.splice(i, 1)[0];
         for (let i = s.pool.length - 1; i >= 0; i--) if (ok(s.pool[i])) return s.pool.splice(i, 1)[0];
         return null;
       };
-      // كنعمرو الخانات الخاوية: السؤال والجواب ديالو فخانتين بالصدفة، وسؤال السلة فخانة وحدة
+      // كنعمرو الخانات الخاوية بالداما: السؤال فخانة ديال الأسئلة والجواب فخانة ديال الأجوبة، وسؤال السلة فخانة وحدة
       function fill(pref) {
         let t = pref == null ? 0 : pref;
         for (;;) {
           const free = s.C.map((c, i) => c ? -1 : i).filter(i => i >= 0); if (!free.length) break;
-          const o = take(t, free.length); if (!o) break;
-          const f = App.rounds.shuffle(free);
-          s.C[f[0]] = { k: 'q', o };
-          if (!isB(o)) s.C[f[1]] = { k: 'a', o };
+          const fq = App.rounds.shuffle(free.filter(i => !par(i))), fa = App.rounds.shuffle(free.filter(i => par(i)));
+          const o = take(t, fq.length, fa.length); if (!o) break;
+          if (isB(o)) s.C[fq.length ? fq[0] : fa[0]] = { k: 'q', o };   // سؤال السلة: خانة ديال الأسئلة، وإلا ما بقاتش ففين ما كانت
+          else { s.C[fq[0]] = { k: 'q', o }; s.C[fa[0]] = { k: 'a', o }; }
           if (pref == null) t = (t + 1) % K;
         }
       }
@@ -4488,7 +4489,7 @@ window.App = (function () {
       function card(i, c) {
         if (!c) return '<div class="pl-c empty"></div>';
         const k = c.k, o = c.o;
-        let cl = 'pl-c ' + k;
+        let cl = 'pl-c ' + (par(i) ? 'a' : 'q');   // اللون ديما بالداما حسب الخانة (هوية اللعبة)، حتى أسئلة السلات
         if (s.sel && s.sel.i === i) cl += ' sel';
         if (s.mark && (s.mark.q === i || s.mark.a === i)) cl += s.mark.ok ? ' good' : ' bad';
         if (k === 'q' && o.img) cl += ' pic';
@@ -4558,9 +4559,12 @@ window.App = (function () {
         }
       }
       // تبديل الأماكن: البطاقات اللي فوق كيتبدلو بيناتهم (الخانات الخاوية ثابتة، والسلات الكبار ثابتين)
+      // الخلط كيحافظ على الداما: الأسئلة بيناتهم فخانات الأسئلة، والأجوبة بيناتهم فخانات الأجوبة
       function mix() {
-        const idx = [], cards = []; s.C.forEach((c, i) => { if (c) { idx.push(i); cards.push(c); } }); if (cards.length < 2) return;
-        const sh = App.rounds.shuffle(cards); idx.forEach((ix, k) => { s.C[ix] = sh[k]; });
+        [0, 1].forEach(p => {
+          const idx = [], cards = []; s.C.forEach((c, i) => { if (c && par(i) === p) { idx.push(i); cards.push(c); } }); if (cards.length < 2) return;
+          const sh = App.rounds.shuffle(cards); idx.forEach((ix, k) => { s.C[ix] = sh[k]; });
+        });
       }
       function snap() { const m = {}; box.querySelectorAll('.pl-c[data-id]').forEach(c => { m[c.dataset.id] = c.getBoundingClientRect(); }); return m; }
       function flip(old) {
@@ -4586,6 +4590,8 @@ window.App = (function () {
         freeze(v) { s.frozen = !!v; },
         shift(d) { s.t0 += d; s.lt += d; },
         stop() { s.fin = true; },
+        /* النتيجة ديال دابا (ملي الخصم كيخرج وسط الماتش) */
+        result() { return { pts: s.pts, ok: s.ok, bad: s.bad, total: s.total, time: Math.max(1, Math.round((Date.now() - (s.t0 || Date.now())) / 1000)), at: Date.now(), errs: s.errs }; },
         /* العاصفة: كل البطاقات تتبدل أماكنها مع حركة (لا يغير الأزواج ولا النقط) */
         shuffle() { if (s.fin || s.mark) return; const old = snap(); s.sel = null; mix(); render(); flip(old); }
       };
@@ -4818,6 +4824,8 @@ window.App = (function () {
     progress(s) { if (!S.code) return; const o = {}; o[mineKey('done')] = s.done; o[mineKey('ok')] = s.ok; o[mineKey('bad')] = s.bad; write(o).catch(() => {}); },
     /* حدث: ملصق {k:'s'}، قوة {k:'p', p, to} (to = اللاعب المستهدف)، إيموجي {k:'e'} — كيوصل للكل */
     send(ev) { if (!S.code) return; const o = {}; o[mineKey('ev')] = Object.assign({ id: Date.now() + '' + (Math.random() * 1e4 | 0) }, ev); write(o).catch(() => {}); },
+    /* نبض وسط الماتش: باش الآخرين يعرفو بلي باقي حاضر (إلى سد التطبيق بلا ما يخرج) */
+    ping() { if (!S.code) return; const o = {}; o[mineKey('at')] = Date.now(); write(o).catch(() => {}); },
     result(r) { if (!S.code) return; const o = {}; o[mineKey('res')] = r; write(o).catch(() => {}); },
     /* فزت في هذه المباراة: عداد الانتصارات في الغرفة */
     won() { if (!S.code) return; const o = {}; o[mineKey('w')] = ((App.net.me() || {}).w || 0) + 1; write(o).catch(() => {}); },
@@ -6388,7 +6396,7 @@ window.App = (function () {
        خطأ: كتحمر وتهتز ويبان السبب، −2، وجميع اللي اختار كيرجعو (كيعاود من اللول فنفس اللوحة).
      ملي يلقى جميع الصحاح: اللوحة كاملة كتمشي وكتجي لوحة جديدة (+5 إلا كملها بلا غلط). الجولة = 4 لوحات.
      المضاعفات: القاعدة ثابتة (App.data.MLT) · القواسم: كل لوحة عندها عدد جديد (App.data.dvs) */
-  const MLT_COL = ['#8b5cf0', '#19b3a0', '#f58a1f', '#f0569a'], SET_BOARDS = 4;
+  const SET_BOARDS = 4;
   function mltNum(R, want, used) {
     for (let k = 0; k < 5000; k++) {
       const u = Math.random(), d = u < .42 ? 2 : u < .84 ? 3 : 4, n = Math.floor(Math.pow(10, d - 1) + Math.random() * (Math.pow(10, d) - Math.pow(10, d - 1)));
@@ -6421,9 +6429,11 @@ window.App = (function () {
     st.el.querySelector('.pl-prog i').style.width = (st.done / st.total * 100) + '%';
     st.el.querySelector('.pl-pts').textContent = st.pts;
   }
+  function gridCols(g) { return Math.max(1, getComputedStyle(g).gridTemplateColumns.split(' ').length); }
   function renderMlt(anim) {
     const g = st.el.querySelector('.pl-grid');
-    g.innerHTML = st.bd.cells.map((n, i) => '<button class="pl-c q ml-c' + (anim ? ' pop' : '') + (st.picked[i] ? ' pk' : '') + '" data-i="' + i + '" style="--mc:' + MLT_COL[i % 4] + '"><span dir="ltr">' + n + '</span></button>').join('');
+    const cols = gridCols(g);   // الداما حسب عدد الأعمدة
+    g.innerHTML = st.bd.cells.map((n, i) => '<button class="pl-c ' + (((i / cols | 0) + i % cols) % 2 ? 'a' : 'q') + ' ml-c' + (anim ? ' pop' : '') + (st.picked[i] ? ' pk' : '') + '" data-i="' + i + '"><span dir="ltr">' + n + '</span></button>').join('');
     g.querySelectorAll('.ml-c').forEach(b => {
       b.addEventListener('pointerdown', () => tapMlt(+b.dataset.i, b));
       App.ui.fit(b.querySelector('span'), Math.min(34, Math.max(18, Math.round(b.clientHeight * .42))), 12);
@@ -6596,9 +6606,9 @@ window.App = (function () {
     el.querySelector('.pl-prog i').style.width = (st.done / st.total * 100) + '%';
     el.querySelector('.pl-pts').textContent = st.pts;
     if (!full) return;
-    const g = el.querySelector('.pl-grid');
+    const g = el.querySelector('.pl-grid'), sc = gridCols(g);   // الداما
     g.innerHTML = st.cells.map((o, i) => o
-      ? '<button class="pl-c ' + (i % 2 ? 'a' : 'q') + ' sn-c' + (o.u ? ' used' : '') + '" data-i="' + i + '" data-id="' + o.s + '_' + o.k + '"><span dir="' + (st.ar ? 'rtl' : 'ltr') + '">' + esc(o.t) + '</span></button>'
+      ? '<button class="pl-c ' + (((i / sc | 0) + i % sc) % 2 ? 'a' : 'q') + ' sn-c' + (o.u ? ' used' : '') + '" data-i="' + i + '" data-id="' + o.s + '_' + o.k + '"><span dir="' + (st.ar ? 'rtl' : 'ltr') + '">' + esc(o.t) + '</span></button>'
       : '<div class="pl-c empty"></div>').join('');
     App.mosaic.paint(g);
     const L = Math.max(4, ...st.cells.filter(Boolean).map(o => o.t.length));
@@ -7311,7 +7321,8 @@ window.App = (function () {
   App.register('ch-result', {
     tab: 'challenges',
     mount(el, prm) {
-      const t = App.t, R = prm.res, w = App.duel.winner(R[0], R[1]), bot = prm.mode === 'bot', local = prm.mode === 'local';
+      const t = App.t, R = prm.res, w = prm.rank ? (prm.rank === 1 ? 0 : 1) : App.duel.winner(R[0], R[1]),   // الترتيب (أونلاين) هو اللي كيحكم، حتى ملي الخصم انسحب
+        bot = prm.mode === 'bot', local = prm.mode === 'local';
       this.tab = local ? null : 'challenges'; this.game = local;   // نفس التليفون: الشاشة كاملة بلا شريط التبويبات
       const F = frames(prm, w);
       const line = k => '<p class="rs-name"><b>' + esc(prm.names[k]) + '</b><span><i dir="ltr">' + R[k].pts + '</i> ' + t('cxPts') + '</span></p>' + stats(R[k]);
@@ -7328,6 +7339,7 @@ window.App = (function () {
         App.sound.win();
       } else {
         /* أونلاين وضد Arqamox: اللاعب كيشوف غير الإطار ديالو */
+        const quit = prm.list && prm.list.find(o => o.left && !o.me);   // الخصم غادر قبل ما يسالي: هو الخاسر
         const won = prm.rank ? prm.rank === 1 : w === 0, gain = prm.gain || (prm.stars ? { stars: prm.stars } : null);
         /* 3 ولا 4 لاعبين: لائحة الترتيب بالميداليات، والخانة ديالي ملونة */
         const medal = r => window.ASSETS['mp_medal' + r] ? '<img alt="" src="' + window.ASSETS['mp_medal' + r] + '">' : '<i>' + ['🥇', '🥈', '🥉', '4️⃣'][r - 1] + '</i>';
@@ -7336,7 +7348,7 @@ window.App = (function () {
         el.classList.add('form', 'cx', 'rs-one');
         el.innerHTML = '<div class="form-body">' + App.ui.head(t('cxResult'), false) +
           '<div class="rs-cw">' + card(prm, 0, won, F[0]) + line(0) + '</div>' +
-          (!ranks && R[0].pts === R[1].pts ? '<p class="cx-tie">' + t('cxTieWon') + '</p>' : '') + ranks +
+          (!ranks && quit ? '<p class="cx-tie">🏆 ' + t('cxQuitWin').replace('%', esc(quit.n)) + '</p>' : !ranks && R[0].pts === R[1].pts ? '<p class="cx-tie">' + t('cxTieWon') + '</p>' : '') + ranks +
           (bot && won && prm.starNote ? '<p class="cx-tie">' + t(prm.starNote === 'cap' ? 'cxStarCap' : 'cxStarDone') + '</p>' : '') +
           (gain ? '<div class="cx-gain">' + (gain.stars ? '<span><img alt="" src="' + window.ASSETS.icStar + '">' + (gain.stars > 0 ? '+' : '') + gain.stars + '</span>' : '') +
             (gain.power != null ? '<span><img alt="" src="' + window.ASSETS['rank_' + App.rules.rankFace(gain.power)] + '">' + t('cxPower') + ' ' + gain.power + '</span>' : '') + '</div>' : '') +
@@ -7691,8 +7703,24 @@ window.App = (function () {
       $('.ui-back').onclick = () => askLeave();
       App.guard = go => askLeave(go);
       cdO(() => { O.t0 = Date.now(); O.board.start(); clockO(); paintPw(); });
+      /* النبض: كل 5 ثواني كنقولو «باقي هنا»، وكنشوفو الآخرين. اللي بدا كينبض ووقف 45 ثانية (سد التطبيق ولا طاح الإنترنت) = خرج.
+         كنحسبو بالساعة ديالنا (ملي تبدل النبض)، ماشي بالساعة ديالو، باش الفرق بين التيليفونات ما يأثرش */
+      const seen = {};
+      App.net.ping();
+      O.beat = setInterval(() => {
+        if (!O || O.el !== el || O.over) return;
+        App.net.ping();
+        const room = App.net.room, now = Date.now();
+        if (!room || !room.p) return;
+        O.P.forEach(o => {
+          if (o.uid === O.me.uid || O.gone[o.uid] || O.res[o.uid]) return;
+          const v = room.p[o.uid] && room.p[o.uid].at; if (v == null) return;
+          if (!seen[o.uid] || seen[o.uid].v !== v) seen[o.uid] = { v, t: now };
+          else if (now - seen[o.uid].t > 45000) gone(o.uid);
+        });
+      }, 5000);
     },
-    unmount() { if (O && O.el.classList.contains('leaving')) { clearTimeout(O.timer); clearTimeout(O.atk && O.atk.t); clearInterval(O.atk && O.atk.iv); clearInterval(O.immT); O.board.stop(); O = null; } }
+    unmount() { if (O && O.el.classList.contains('leaving')) { clearTimeout(O.timer); clearTimeout(O.atk && O.atk.t); clearInterval(O.atk && O.atk.iv); clearInterval(O.immT); clearInterval(O.beat); O.board.stop(); O = null; } }
   });
 
   /* ===== القوى والملصقات (أونلاين فقط) =====
@@ -7853,7 +7881,6 @@ window.App = (function () {
     if (!O || O.over || !O.res[O.me.uid]) return;
     const live = O.P.filter(o => !O.gone[o.uid]);
     if (live.some(o => !O.res[o.uid])) return;
-    if (O.n === 2 && live.length < 2) return;   // 2 لاعبين: الخصم خرج → left()
     O.over = true; clearTimeout(O.timer); clearInterval(O.immT); App.guard = null;
     const L = App.duel.rank(O.P.map(o => ({ uid: o.uid, n: o.n, av: o.av, st: o.st, role: o.role, pw: o.pw, res: O.res[o.uid] || null, left: !!O.gone[o.uid] })));
     const rank = L.findIndex(o => o.uid === O.me.uid) + 1, won = rank === 1;
@@ -7871,19 +7898,22 @@ window.App = (function () {
     };
     tick();
   }
-  /* لاعب خرج: مع 2 الماتش كيتوقف، مع 3 ولا 4 كيكمل للباقيين واللي خرج كيجي الأخير */
+  /* لاعب خرج (ولا سد التطبيق): كيتحسب خاسر ويجي الأخير. إلا بقيت بوحدي، الماتش كيسالا وأنا الرابح */
   function gone(u) {
     if (!O || O.over || O.gone[u]) return;
-    O.gone[u] = true;
+    O.gone[u] = true; App.sound.leave();
     const b = O.el.querySelector('.ms-p[data-u="' + u + '"]'); if (b) { b.classList.add('gone'); b.querySelector('.ms-sc').textContent = t('cxLeftShort'); }
-    if (O.n === 2 || O.P.filter(o => !O.gone[o.uid]).length < 2) return left();
+    if (O.P.filter(o => !O.gone[o.uid]).length < 2) return winLeft(u);
     paintImm(); check();
   }
-  function left() {
-    if (!O || O.over) return;
-    O.over = true; clearTimeout(O.timer); clearInterval(O.immT); App.guard = null; O.board.stop();
-    App.ui.confirm({ title: t('cxOppLeft'), text: t('cxNewRoom'), stay: t('cxNewRoomBtn'), go: t('cxBackChal'),
-      onStay: () => { App.net.leave(); App.go('champions'); }, onGo: () => { App.net.leave(); App.go('challenges', { mode: 'online' }); } });
+  function winLeft(u) {
+    if (!O.res[O.me.uid]) { O.board.stop(); const r = O.board.result(); O.res[O.me.uid] = r; App.net.result(r); }
+    endAttack(false); cancelAim(); clearTimeout(O.timer);
+    const o = O.P.find(x => x.uid === u) || {}, ov = O.el.querySelector('.dl-over');
+    ov.hidden = false; ov.className = 'dl-over wait';
+    ov.innerHTML = '<b>🏆</b><span>' + t('cxQuitWin').replace('%', C().esc(o.n || '')) + '</span>';
+    App.guard = null;
+    O.timer = setTimeout(check, 1800);
   }
 })();
 
