@@ -625,6 +625,7 @@ html[dir=rtl] .hm-subs .hm-sub:not(.brain) .hm-go::after{left:7px}
 .cl-bk.g1{background:linear-gradient(180deg,#ffa23f,#f2780c)}.cl-bk.g2{background:linear-gradient(180deg,#4fd07e,#1f9e55)}.cl-bk.g3{background:linear-gradient(180deg,#f57fb3,#d63c84)}
 .cl-bk b{font:750 16px/1.1 var(--font)}.cl-bk span{font:700 13px/1.2 var(--font);opacity:.95}.cl-bk small{font:600 11px/1.2 var(--font);opacity:.85;text-align:center}
 .cl-bk i{position:absolute;top:-8px;right:-6px;min-width:26px;height:26px;border-radius:13px;background:#fff;color:var(--ink);font:700 14px/26px var(--font);font-style:normal;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.cl-bk.sel{transform:translateY(-3px);box-shadow:0 0 0 4px #ff8a1f,0 0 0 7px #ffc48a,0 8px 16px rgba(15,63,79,.2)!important}
 .cl-bk.over,.cl-bk.hit{transform:scale(1.07);box-shadow:0 0 0 4px #ffd34d,0 8px 14px rgba(15,63,79,.2)}
 .cl-bk.miss{animation:ui-shake .35s}
 /* أزرار الرأس تبقى فوق نافذة النتيجة */
@@ -2221,7 +2222,7 @@ window.App = (function () {
     loseRound: { ar: 'إذا خرجت الآن لن تُحسب هذه الجولة.', fr: 'Si tu quittes maintenant, cette manche ne sera pas comptée.', en: 'If you leave now, this round will not count.' },
     keepPlaying: { ar: 'تابع اللعب', fr: 'Continuer', en: 'Keep playing' },
     quit: { ar: 'خروج', fr: 'Quitter', en: 'Quit' },
-    clsHelp: { ar: 'Glisse chaque verbe dans le bon panier (ou touche le verbe, puis le panier).', fr: 'Glisse chaque verbe dans le bon panier (ou touche le verbe, puis le panier).', en: 'Glisse chaque verbe dans le bon panier (ou touche le verbe, puis le panier).' },
+    clsHelp: { ar: 'Un verbe puis son panier, ou un panier puis ses verbes.', fr: 'Un verbe puis son panier, ou un panier puis ses verbes.', en: 'Un verbe puis son panier, ou un panier puis ses verbes.' },
     clsWrong: { ar: '✗ Pas ce panier. Regarde la terminaison du verbe !', fr: '✗ Pas ce panier. Regarde la terminaison du verbe !', en: '✗ Pas ce panier. Regarde la terminaison du verbe !' },
     exitTitle: { ar: 'الخروج من اللعبة؟', fr: 'Quitter le jeu ?', en: 'Exit the game?' },
     exitText: { ar: 'سيُحفظ تقدمك، ويمكنك العودة متى شئت.', fr: 'Ta progression est enregistrée, tu peux revenir quand tu veux.', en: 'Your progress is saved, come back any time.' },
@@ -2364,7 +2365,7 @@ window.App = (function () {
     pwStorm: { ar: 'عاصفة على بطاقاتك!', fr: 'Tempête sur tes cartes !', en: 'Storm on your cards!' },
     pwSaved: { ar: 'الدرع حماك!', fr: 'Le bouclier t’a protégé !', en: 'Shield saved you!' },
     pwBlocked: { ar: 'خصمك صدّ هجومك بالدرع', fr: 'Ton adversaire a bloqué avec son bouclier', en: 'Your opponent blocked it with a shield' },
-    bkHelp: { ar: 'اضغط الكلمة ثم السلة المناسبة', fr: 'Touche le mot puis le bon panier', en: 'Tap the word, then the right basket' },
+    bkHelp: { ar: 'كلمة ثم سلتها، أو سلة ثم كلماتها', fr: 'Un mot puis son panier, ou un panier puis ses mots', en: 'A word then its basket, or a basket then its words' },
     snTaskAr: { ar: 'رتّب الكلمات لتكوّن جملة مفيدة', fr: 'Range les mots pour former une phrase', en: 'Order the words to make a sentence' },
     odDone: { ar: 'أحسنت! الترتيب صحيح', fr: 'Bravo ! Le rangement est juste', en: 'Well done! Correct order' },
     odNotMin: { ar: 'ابحث عن أصغر عدد باقٍ', fr: 'Cherche le plus petit nombre restant', en: 'Find the smallest number left' },
@@ -2583,7 +2584,7 @@ window.App = (function () {
     cxHostCan: { ar: 'يمكن لصاحب الغرفة أن يبدأ الآن', fr: 'L’hôte peut lancer maintenant', en: 'The host can start now' },
     cxCanPlay: { ar: 'ابدؤوا بمن حضر، أو ادعوا لاعبا آخر', fr: 'Jouez à ceux présents ou invitez-en un autre', en: 'Start with who is here, or invite another' },
     cxInviteOther: { ar: 'دعوة لاعب آخر', fr: 'Inviter un autre', en: 'Invite another' },
-    clsDrop: { ar: 'اضغط على البطاقة ثم على سلتها', fr: 'Touche la carte, puis son panier', en: 'Tap the card, then its basket' },
+    clsDrop: { ar: 'بطاقة ثم سلتها، أو سلة ثم بطاقاتها', fr: 'Carte puis panier, ou panier puis ses cartes', en: 'Card then basket, or basket then its cards' },
     cxPickUpTo: { ar: 'اختر جولة أو أكثر (حتى %)', fr: 'Choisis une manche ou plus (jusqu’à %)', en: 'Pick one round or more (up to %)' },
     cxWaitPlayers: { ar: 'ننتظر اللاعبين…', fr: 'On attend les joueurs…', en: 'Waiting for players…' },
     cxWaitHost: { ar: 'ننتظر صاحب الغرفة ليبدأ', fr: 'On attend que l’hôte lance', en: 'Waiting for the host to start' },
@@ -2709,7 +2710,7 @@ window.App = (function () {
     wlOk: { ar: 'رائع! 👍', fr: 'Super ! 👍', en: 'Great! 👍' },
   };
   App.lang = 'ar';
-  App.VERSION = '2.3.4';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
+  App.VERSION = '2.3.5';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
   App.t = function (key, lang) { const e = T[key]; return e ? (e[lang || App.lang] || e.ar) : key; };   // lang: لغة ثابتة (مادة بلغتها)
   /* لغة الواجهة التي اختارها اللاعب. App.lang قد تختلف عنها مؤقتا داخل شاشات مادة لغتها ثابتة (العربية، الفرنسية) */
   App.uiLang = 'ar';
@@ -4527,8 +4528,10 @@ window.App = (function () {
         if (i >= 0 && !s.C[i]) return;
         const k = kindOf(i);
         App.sound.sel();
+        if (s.sel && s.sel.i === i && i < 0) { s.sel = null; render(); return; }   // السلة المختارة: ضغطة أخرى كتلغيها
         if (!s.sel || kindOf(s.sel.i) === k) { s.sel = { i }; render(); return; }
         const q = k === 'q' ? i : s.sel.i, a = k === 'a' ? i : s.sel.i;
+        const keep = s.sel.i < 0 ? { i: s.sel.i } : null;   // اختار السلة اللول: كتبقى مختارة للبطاقة الجاية
         s.sel = null; s.lock = true;
         const Q = s.C[q].o;
         // سؤال السلة كيتجاوب غير بالبطاقة الكبيرة، والزوج العادي غير بالجواب الصغير ديالو (المطابقة بنص الجواب)
@@ -4546,7 +4549,7 @@ window.App = (function () {
             fill(t);
             // البطاقات كتتبدل أماكنها بحركة سريعة، والخانات الخاوية (قطع الشعار) كتبقى فبلاصتها
             if (s.done < s.total) mix();
-            render(); flip(old);
+            s.sel = keep; render(); flip(old);
             if (s.done >= s.total) return end();
             s.lock = false; s.lt = Date.now();   // اللعب كيكمل ديريكت، الحركة سريعة وبصرية فقط
           }, 150);
@@ -4555,7 +4558,7 @@ window.App = (function () {
           if (s.errs.length < 40) s.errs.push({ id: Q.id, w: ansOf(a).slice(0, 120) });   // للتفاصيل: السؤال + الجواب اللي اختار
           s.mark = { q, a, ok: false }; render(); if (opt.onPair) opt.onPair(s);
           App.fx.bad(box.querySelectorAll('.pl-c.bad'), box, true);
-          setTimeout(() => { if (s.fin) return; s.mark = null; s.lock = false; render(); }, 280);
+          setTimeout(() => { if (s.fin) return; s.mark = null; s.sel = keep; s.lock = false; render(); }, 280);
         }
       }
       // تبديل الأماكن: البطاقات اللي فوق كيتبدلو بيناتهم (الخانات الخاوية ثابتة، والسلات الكبار ثابتين)
@@ -6307,12 +6310,18 @@ window.App = (function () {
     } else { rules = CLS_RULES; deck = App.rounds.shuffle(window.BANK['fr.cls.1'].map((v, i) => ({ id: i, inf: v[0], g: v[1], stem: v[2], end: v[3], sp: v[4] }))); }
     const gs = Object.keys(rules).map(Number);
     const longT = !!bk && deck.some(v => v.img || String(v.inf).length > 16);   // جمل طويلة ولا صور: 6 بطاقات كبار
-    st = { prm, el, rules, two: !!two, bk: !!bk, per: longT ? 8 : 12, long: longT, total: deck.length, deck, shown: [], sel: null, lock: true, done: 0, ok: 0, bad: 0, pts: 0, run: 0, t0: 0, lt: 0, timer: 0, fin: false, cnt: { 1: 0, 2: 0, 3: 0 } };
+    st = { prm, el, rules, two: !!two, bk: !!bk, per: longT ? 8 : 12, long: longT, total: deck.length, deck, shown: [], sel: null, bsel: null, lock: true, done: 0, ok: 0, bad: 0, pts: 0, run: 0, t0: 0, lt: 0, timer: 0, fin: false, cnt: { 1: 0, 2: 0, 3: 0 } };
     const grid = el.querySelector('.pl-grid'); grid.className = 'pl-cls' + (two && (!bk || bk.length === 2) ? ' two' : '') + (st.long ? ' long' : '');
     grid.innerHTML = '<div class="cl-deck"></div><div class="cl-bks">' + gs.map(g =>
       '<button class="cl-bk g' + g + '" data-g="' + g + '"><b>' + rules[g][0] + '</b>' + (rules[g][1] ? '<span>' + rules[g][1] + '</span>' : '') + (rules[g][2] ? '<small>' + rules[g][2] + '</small>' : '') + '<i>0</i></button>').join('') + '</div>';
     fillCls();
-    grid.querySelectorAll('.cl-bk').forEach(b => b.addEventListener('click', () => { if (st.sel != null) dropCls(st.sel, +b.dataset.g); }));
+    /* جوج طرق: بطاقة ← سلة، ولا سلة ← بطاقاتها وحدة بوحدة (السلة كتبقى مختارة حتى تختار أخرى ولا تضغط عليها عاوتاني) */
+    grid.querySelectorAll('.cl-bk').forEach(b => b.addEventListener('click', () => {
+      if (st.lock || st.fin) return;
+      const g = +b.dataset.g;
+      if (st.sel != null) return dropCls(st.sel, g);
+      st.bsel = st.bsel === g ? null : g; App.sound.sel(); fillCls();
+    }));
     dragCls(grid);
     countdown(() => { st.lock = false; st.t0 = st.lt = Date.now(); tick(); msg(bk ? App.t('clsDrop', App.data.subjects[prm.sub].fixed) : two ? App.t('bkHelp') : App.t('clsHelp')); });
   }
@@ -6323,11 +6332,11 @@ window.App = (function () {
     d.innerHTML = st.shown.map((v, i) => '<button class="cl-v' + (v.sp ? ' sp' : '') + (v.img ? ' pic' : '') + (st.sel === v.id ? ' sel' : '') + ((Math.floor(i / cols) + i % cols) % 2 ? ' ca' : '') + '" data-id="' + v.id + '" dir="' + ((App.data.subjects[st.prm.sub].fixed || App.lang) === 'ar' ? 'rtl' : 'ltr') + '">' + (v.img ? '<img alt="" src="' + v.img + '">' : '<span>' + v.stem + '</span><em>' + v.end + '</em>') + (v.sp ? '<i>★</i>' : '') + '</button>').join('');
     clsSize();
     d.querySelectorAll('.cl-v span').forEach(x => App.ui.fit2(x, st.long ? 17 : 20, 11));
-    d.querySelectorAll('.cl-v').forEach(b => b.addEventListener('click', () => { if (st.lock || st.fin || st.dragged) return; st.sel = +b.dataset.id; fillCls(); }));
+    d.querySelectorAll('.cl-v').forEach(b => b.addEventListener('click', () => { if (st.lock || st.fin || st.dragged) return; if (st.bsel != null) return dropCls(+b.dataset.id, st.bsel); st.sel = +b.dataset.id; fillCls(); }));
     st.el.querySelector('.pl-cnt').textContent = st.done + ' / ' + st.total;
     st.el.querySelector('.pl-prog i').style.width = (st.done / st.total * 100) + '%';
     st.el.querySelector('.pl-pts').textContent = st.pts;
-    st.el.querySelectorAll('.cl-bk').forEach(b => { b.querySelector('i').textContent = st.cnt[b.dataset.g]; });
+    st.el.querySelectorAll('.cl-bk').forEach(b => { b.querySelector('i').textContent = st.cnt[b.dataset.g]; b.classList.toggle('sel', st.bsel === +b.dataset.g); });
   }
   /* التصنيف بحال لوحة التحدي: البطاقات فوق (12، ولا 8 للجمل الطوال والصور)، والسلات سطر ثابت لتحت بنفس العلو.
      العلو كيتحسب من المساحة اللي بقات حتى للشريط (بلا ما يفوت 0.62 من عرض البطاقة) */
