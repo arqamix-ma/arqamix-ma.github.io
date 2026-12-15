@@ -1400,6 +1400,10 @@ img.cx-vs{position:absolute;left:calc(50% - 25px);top:30px;width:50px;/* الت�
 .cx-sheet .cx-go:disabled{opacity:.45}
 .dlb .dl-frame .dl-box.bk{aspect-ratio:3/3.05}
 
+/* الخانة الخاوية كتتحرك ملي يضغط «مستعد» بلا ما يعرض على حد */
+.mp-empty.nudge{animation:mp-nudge .5s ease 2}
+@keyframes mp-nudge{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
 /* ===== حساب الأستاذ ===== */
 /* الرئيسية */
 .th-body{width:min(92vw,460px);margin-top:10px;display:flex;flex-direction:column;gap:14px}
@@ -2566,6 +2570,8 @@ window.App = (function () {
     cxChange: { ar: 'غيّر الجولة: اختار صديقك نفس الجولة', fr: 'Change de manche : ton ami a choisi la même', en: 'Change round: your friend picked the same one' },
     cxStarting: { ar: 'الانطلاق…', fr: 'C’est parti…', en: 'Starting…' },
     cxWaitFor: { ar: 'ننتظر %', fr: 'On attend %', en: 'Waiting for %' },
+    cxNoPlayer: { ar: 'لم تدعُ أي لاعب بعد', fr: 'Tu n’as encore invité personne', en: 'You haven’t invited anyone yet' },
+    cxNoPlayerT: { ar: 'ادعُ صديقا أولا، ثم اضغط «أنا مستعد»', fr: 'Invite d’abord un ami, puis appuie sur « Je suis prêt »', en: 'Invite a friend first, then tap “I’m ready”' },
     cxImReady: { ar: 'أنا مستعد', fr: 'Je suis prêt', en: 'I’m ready' },
     cxLeaveRoom: { ar: 'تخرج من الغرفة؟', fr: 'Quitter la salle ?', en: 'Leave the room?' },
     cxQuitWin: { ar: 'انسحاب «%»: أنت الفائز!', fr: '% a quitté le match, tu gagnes !', en: '% left the match, you win!' },
@@ -2710,7 +2716,7 @@ window.App = (function () {
     wlOk: { ar: 'رائع! 👍', fr: 'Super ! 👍', en: 'Great! 👍' },
   };
   App.lang = 'ar';
-  App.VERSION = '2.3.7';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
+  App.VERSION = '2.3.8';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
   App.t = function (key, lang) { const e = T[key]; return e ? (e[lang || App.lang] || e.ar) : key; };   // lang: لغة ثابتة (مادة بلغتها)
   /* لغة الواجهة التي اختارها اللاعب. App.lang قد تختلف عنها مؤقتا داخل شاشات مادة لغتها ثابتة (العربية، الفرنسية) */
   App.uiLang = 'ar';
@@ -7638,6 +7644,11 @@ window.App = (function () {
       $('.cx-go').onclick = () => {
         const m = App.net.me() || {}, P = App.net.others();
         if (!m.pick) return pickIt();
+        // بوحدو فالغرفة وما عرض على حتى واحد: تنبيه بلاصة ما يبقى يتسنى
+        if (!m.rdy && !P.length && !Object.keys(pend).length) {
+          const sl = $('.mp-slots button.mp-empty'); if (sl) { sl.classList.remove('nudge'); void sl.offsetWidth; sl.classList.add('nudge'); }
+          return App.ui.confirm({ title: t('cxNoPlayer'), text: t('cxNoPlayerT'), stay: t('cxInviteSlot'), go: t('ok'), onStay: doInvite, onGo: () => {} });   // الزر الكبير = ادعُ صديقا
+        }
         App.sound.sel();
         if (m.rdy && P.length && P.every(o => o.rdy) && App.net.isLeader() && App.net.canStart()) return App.net.startNow();
         App.net.ready(!m.rdy);
