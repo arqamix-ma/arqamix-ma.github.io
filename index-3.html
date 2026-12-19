@@ -957,7 +957,12 @@ button.cx-av{cursor:pointer}
 .rvl .rv-who img{width:30px;height:30px;border-radius:50%;object-fit:cover;background:#fff;border:2.5px solid var(--c)}
 .rvl.n2 .ccd{--ccw:min(38vw,150px)}.rvl.n3 .ccd{--ccw:min(28vw,120px)}.rvl.n4 .ccd{--ccw:min(38vw,24dvh,130px)}
 .rvl.n4 .rv-row{display:grid;grid-template-columns:auto auto}
+.rvl .ccd{animation:rv-float 1.8s ease-in-out var(--rd,0s) infinite}   /* مقلوبين: كيطفو بشوية */
+.rvl .ccd.shk{animation:rv-shk .65s ease-in-out;filter:drop-shadow(0 0 10px rgba(255,213,74,.85))}   /* قبل ما تتقلب: كتهتز وكتضوي */
 .rvl .ccd.up{animation:rv-pop .55s ease-out}
+@keyframes rv-float{50%{transform:translateY(-5px) rotate(-1.5deg)}}
+@keyframes rv-shk{0%{transform:scale(1)}15%{transform:scale(1.06) rotate(-6deg)}30%{transform:scale(1.08) rotate(6deg)}45%{transform:scale(1.09) rotate(-7deg)}60%{transform:scale(1.1) rotate(7deg)}75%{transform:scale(1.11) rotate(-5deg)}100%{transform:scale(1.12) rotate(0)}}
+@media (prefers-reduced-motion:reduce){.rvl .ccd,.rvl .ccd.shk{animation:none}}
 .rvl .rv-note{margin:0;font:700 13px var(--font);color:#7a4b00;background:#FFF4DE;border:1.5px dashed #FD7E0B;border-radius:12px;padding:8px 12px;text-align:center}
 @keyframes rv-in{from{opacity:0}to{opacity:1}}@keyframes rv-out{to{opacity:0}}
 @keyframes rv-pop{50%{transform:scale(1.12);filter:drop-shadow(0 0 14px rgba(255,213,74,.9))}}
@@ -975,9 +980,6 @@ button.cx-av{cursor:pointer}
 .cx-dd.ro{background:#f5f8f9;border-color:transparent;cursor:default}.cx-dd.ro i{display:none}
 img.cx-vs{position:absolute;left:calc(50% - 25px);top:30px;width:50px;/* التوسيط بلا transform: الحركة ديال vs-beat كتبدل transform */ z-index:2;animation:vs-beat 1.1s ease-in-out infinite;filter:drop-shadow(0 0 5px rgba(255,190,40,.8)) drop-shadow(0 3px 5px rgba(0,0,0,.25))}
 .cx-sum{margin:0 0 4px}
-@keyframes sum-gl{0%,100%{box-shadow:0 2px 8px rgba(15,63,79,.08)}50%{box-shadow:0 0 0 2px #ffd54a,0 0 14px rgba(255,190,40,.55)}}   /* ملاحظة الغرفة: سطر واحد كيلمع باش يتقرا */
-@media (prefers-reduced-motion:reduce){.mp-slots ~ .cx-sum{animation:none!important}}
-.mp-slots ~ .cx-sum{padding:5px 12px;gap:8px;min-height:0;animation:sum-gl 2.4s ease-in-out infinite}.mp-slots ~ .cx-sum span{font-size:clamp(10px,3.3vw,13px);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mp-slots ~ .cx-sum img{width:24px;height:24px}   /* الغرفة: سطر واحد.cx-sum.bad{color:#d62f35;background:#fff0f0}
 .cx-go{margin-top:12px}
 .cx-stt{font:700 12px var(--font);font-style:normal;border-radius:99px;padding:4px 10px;background:#eef3f4;color:#5d7a82}
 .cx-stt.ok{background:#e1f4f6;color:#1f8796}.cx-stt.pk{background:#fff0dc;color:#c66a00}
@@ -1475,11 +1477,11 @@ button.plc{cursor:pointer}
 .mp-room:active{transform:translateY(3px);box-shadow:0 1px 0 #ecd3bb}
 .mp-room:disabled{opacity:.6}
 /* الغرفة: نفس بطاقة اللاعب ديال الماتش (2 كبار · 3 فسطر · 4 = 2×2). خاوية: رمادية بـ«+»؛ فالانتظار: باهتة بـ⏳ */
-.rmx{display:grid;grid-template-columns:repeat(2,auto);justify-content:center;gap:calc(var(--h) * .17 + 4px) 14px;direction:ltr;padding:calc(var(--h) * .19) 4px 8px;margin-bottom:4px;
+.rmx{display:grid;grid-template-columns:repeat(2,auto);justify-content:center;gap:calc(var(--h) * .03 + 6px) 10px;direction:ltr;padding:calc(var(--h) * .19) 4px 8px;margin-bottom:4px;
   --h:max(96px,min(30dvh,230px,(100vw - 50px) / 2 / .6827,(100dvh - 480px)))}
-.rmx.n3{column-gap:14px;--h:max(90px,min(18.5dvh,180px,(100dvh - 505px) / 2))}
+.rmx.n3{column-gap:10px;--h:max(90px,min(18.5dvh,180px,(100dvh - 505px) / 2))}
 .rmx.n3 > .rmc:first-child{grid-column:1 / -1;justify-self:center}   /* 3: أنا فالفوق، والجوج اللي تزادو لتحت (كبار بحال 4) */
-.rmx.n4{column-gap:14px;--h:max(90px,min(18.5dvh,180px,(100dvh - 505px) / 2))}
+.rmx.n4{column-gap:10px;--h:max(90px,min(18.5dvh,180px,(100dvh - 505px) / 2))}
 .rmc{position:relative;height:var(--h);aspect-ratio:540/791;direction:rtl;font:inherit}
 .rmc > *,.rmc .mp-inv > *{position:absolute;box-sizing:border-box}
 .rmc .cx-stt{left:50%;top:calc(100% + 3px);bottom:auto;transform:translateX(-50%);z-index:4;white-space:nowrap;font-size:max(10px,calc(var(--h) * .062));padding:2px 9px;box-shadow:0 2px 4px rgba(0,0,0,.15)}
@@ -1579,15 +1581,49 @@ button.plc{cursor:pointer}
 /* الغرفة: البطاقات فالوسط، والملاحظة و«أنا مستعد» تحت قريبين من الأزرار */
 .screen.screen-ch-room .form-body{min-height:calc(100% - 14px);box-sizing:border-box}
 .screen-ch-room .mp-slots{flex:1 0 auto;align-content:center}
-.screen-ch-room .cx-sum{margin-bottom:10px}
 /* ما زال ما اختار موضوعو: كلشي كيقول ليه «اختر» */
-.mp-slots ~ .cx-sum.pick{background:#FFF1E2;color:#b25a00;cursor:pointer;animation:pk-gl 1.2s ease-in-out infinite}
 @keyframes pk-gl{0%,100%{box-shadow:0 0 0 2px #FD7E0B}50%{box-shadow:0 0 0 3px #FD7E0B,0 0 16px rgba(253,126,11,.6)}}
 .cx-go.pk{animation:rq-pulse 1.2s ease-in-out infinite}
-.mp-slots.topick .rmc.me .rm-cc{animation:cc-pk 1.2s ease-in-out infinite}
 @keyframes cc-pk{0%,100%{transform:rotate(8deg) scale(1)}50%{transform:rotate(8deg) scale(1.15);filter:drop-shadow(0 0 8px #FD7E0B)}}
-@media (prefers-reduced-motion:reduce){.mp-slots ~ .cx-sum.pick,.cx-go.pk,.mp-slots.topick .rmc.me .rm-cc{animation:none}}
-.screen-ch-room .cx-sum,.screen-ch-room .cx-go,.screen-ch-room .cx-rttl{flex-shrink:0}
+@media (prefers-reduced-motion:reduce){.cx-go.pk{animation:none}}
+.screen-ch-room .cx-go,.screen-ch-room .cx-rttl{flex-shrink:0}
+.screen-ch-room .cx-rttl{font-size:17px;text-align:center;margin:0}   /* عنوان الغرفة صغير وفالوسط */
+.screen-ch-room .mp-slots{padding-top:calc(var(--h) * .1)}
+.rmc{--avt:-9%;--avh:60%}   /* الغرفة: الراس خارج شوية أقل، باش السطور يقربو */
+/* ===== شاشة المواضيع (ch-pick): الآخرين صغار فوق، الوقت، البطاقة ديالي كبيرة لتحت ===== */
+.screen.pkx .form-body{min-height:calc(100% - 14px);box-sizing:border-box;display:flex;flex-direction:column;margin-bottom:4px!important;padding-bottom:8px!important}
+.pk-top{display:flex;justify-content:center;gap:10px;direction:ltr;padding:calc(var(--h) * .12) 4px 2px;flex-shrink:0}
+.pk-top .rmc{height:var(--h)}
+.pk-top .pk-c .pc-fc{visibility:hidden}.pk-c.rdy .pk-st{background:radial-gradient(circle at 35% 30%,#d8ffe6,#7be3a0 75%)}   /* الحالة بلاصة الوجه: 🤔 كيختار · ✅ مستعد · 🚪 غادر */
+.pk-c:not(.rdy):not(.gone) .pk-st{animation:pk-think 1.4s ease-in-out infinite}
+.pk-c.rdy .pk-st,.pk-c.gone .pk-st{animation:none}
+@keyframes pk-think{50%{transform:translate(-50%,-50%) rotate(-12deg) scale(1.08)}}
+.pk-c.gone{filter:grayscale(1);opacity:.55}.pk-c.gone .pk-st{filter:none}
+.pk-tm{display:flex;align-items:center;gap:8px;direction:ltr;margin:10px 6px 4px;flex-shrink:0}
+.pk-tm i{flex:1;height:10px;border-radius:6px;background:#e3ecee;overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.12)}
+.pk-tm em{display:block;height:100%;width:100%;border-radius:6px;background:linear-gradient(90deg,#1FA3B3,#5fd6e2);transition:width .25s linear}
+.pk-tm b{min-width:26px;text-align:center;font:800 16px var(--font);color:#0a7f93}
+.pk-tm.low em{background:linear-gradient(90deg,#d62f35,#ff7a5c)}.pk-tm.low b{color:#d62f35;animation:pk-low .5s ease-in-out infinite alternate}
+@keyframes pk-low{to{transform:scale(1.2)}}
+.pk-me{flex:1 0 auto;display:grid;place-items:center;padding-top:calc(var(--h) * .1)}
+.pk-me .rmc{cursor:pointer}
+.pk-me.topick .rm-cc{animation:cc-pk 1.2s ease-in-out infinite}
+.pk-hint{margin:4px 0 8px;text-align:center;font:750 clamp(11px,3.4vw,14px)/1.3 var(--font);color:var(--ink);padding:6px 10px;border-radius:14px;background:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:0}
+.pk-hint.pick{background:#FFF1E2;color:#b25a00;animation:pk-gl 1.2s ease-in-out infinite}
+.pk-go{flex-shrink:0}
+.pk-cd[hidden]{display:none}
+.pk-cd{position:absolute;inset:0;z-index:40;display:grid;place-items:center;background:rgba(255,248,238,.72);backdrop-filter:blur(2px)}
+.pk-cd b{font:900 120px/1 var(--font);color:#FD7E0B;text-shadow:0 4px 0 #b95700,0 10px 24px rgba(0,0,0,.2)}
+.pk-cd.pop b{animation:pk-pop .8s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pk-pop{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.pk-c .pk-st,.pk-me.topick .rm-cc,.pk-hint.pick,.pk-tm.low b,.pk-cd.pop b{animation:none}}
+.pk-me .rmc{left:calc(var(--h) * -.1)}   /* بطاقة الموضوع على الجنب: البطاقة ديالي كتزحل شوية */
+.pk-me .rm-cc{right:-36%;top:20%;width:40%;transform:rotate(6deg)}
+.pk-me .rm-cc > i{left:auto;right:-14%;top:-8%;bottom:auto;transform:none}   /* القفل فالركن الفوقاني، السمية باينة */
+.pk-top .pk-bk{pointer-events:none}
+.pk-top .pk-bk.drop{animation:pk-drop .6s cubic-bezier(.2,1.3,.4,1)}
+@keyframes pk-drop{0%{transform:translateY(-60%) rotate(-25deg) scale(.4);opacity:0}70%{transform:translateY(4%) rotate(12deg) scale(1.08);opacity:1}100%{transform:rotate(8deg)}}
+@media (prefers-reduced-motion:reduce){.pk-top .pk-bk.drop{animation:none}}
 
 /* ===== حساب الأستاذ ===== */
 /* الرئيسية */
@@ -2709,7 +2745,7 @@ window.App = (function () {
     cxPower: { ar: 'القوة', fr: 'Force', en: 'Power' },
     cxAgain: { ar: 'جولة أخرى', fr: 'Encore une manche', en: 'Another round' },
     cxOther: { ar: 'موضوع آخر', fr: 'Autre thème', en: 'Another topic' },
-    cxLoseDuel: { ar: 'ستخسر هذه المباراة.', fr: 'Tu perdras ce match.', en: 'You will lose this match.' },
+    cxLoseDuel: { ar: 'ستخسر هذه المباراة و3 نجوم ⭐⭐⭐', fr: 'Tu perdras ce match et 3 étoiles ⭐⭐⭐', en: 'You will lose this match and 3 stars ⭐⭐⭐' },
     cxMotto: { ar: 'العب مع صديقك واكتشف من الأفضل!', fr: 'Joue avec ton ami et découvre qui est le meilleur !', en: 'Play with your friend and find out who’s best!' },
     cxSearch: { ar: 'ابحث عن صديق بالرمز', fr: 'Chercher un ami par code', en: 'Find a friend by code' },
     cxSearchSub: { ar: 'اكتب رمز صديقك (يظهر في أعلى شاشته الرئيسية)', fr: 'Écris le code de ton ami (en haut de son écran d’accueil)', en: 'Type your friend’s code (at the top of their home screen)' },
@@ -2755,7 +2791,6 @@ window.App = (function () {
     cxWaitFor: { ar: 'ننتظر %', fr: 'On attend %', en: 'Waiting for %' },
     cxNoPlayer: { ar: 'لم تدعُ أي لاعب بعد', fr: 'Tu n’as encore invité personne', en: 'You haven’t invited anyone yet' },
     cxNoPlayerT: { ar: 'ادعُ صديقا أولا، ثم اضغط «أنا مستعد»', fr: 'Invite d’abord un ami, puis appuie sur « Je suis prêt »', en: 'Invite a friend first, then tap “I’m ready”' },
-    cxImReady: { ar: 'أنا مستعد', fr: 'Je suis prêt', en: 'I’m ready' },
     cxLeaveRoom: { ar: 'تخرج من الغرفة؟', fr: 'Quitter la salle ?', en: 'Leave the room?' },
     cxQuitWin: { ar: 'انسحاب «%»: أنت الفائز!', fr: '% a quitté le match, tu gagnes !', en: '% left the match, you win!' },
     cxOppLeft: { ar: 'صديقك غادر الغرفة', fr: 'Ton ami a quitté la salle', en: 'Your friend left the room' },
@@ -2770,7 +2805,6 @@ window.App = (function () {
     cxInviteSlot: { ar: 'ادعُ صديقا', fr: 'Inviter un ami', en: 'Invite a friend' },
     cxPending: { ar: 'ننتظر الرد…', fr: 'En attente…', en: 'Waiting…' },
     cxStartNow: { ar: 'ابدأ الآن', fr: 'Commencer', en: 'Start now' },
-    cxHostCan: { ar: 'يمكن لصاحب الغرفة أن يبدأ الآن', fr: 'L’hôte peut lancer maintenant', en: 'The host can start now' },
     cxCanPlay: { ar: 'ابدؤوا بمن حضر، أو ادعوا لاعبا آخر', fr: 'Jouez à ceux présents ou invitez-en un autre', en: 'Start with who is here, or invite another' },
     ptWell: { ar: 'أحسنت! 10 دقائق من اللعب المتواصل', fr: 'Bravo ! 10 minutes de jeu d’affilée', en: 'Well done! 10 minutes of play in a row' },
     cxAdd: { ar: 'أضف', fr: 'Ajouter', en: 'Add' },
@@ -2779,10 +2813,19 @@ window.App = (function () {
     cxGotIt: { ar: 'فهمت', fr: 'J’ai compris', en: 'Got it' },
     cxWaitOthers: { ar: 'ننتظر الآخرين…', fr: 'On attend les autres…', en: 'Waiting for the others…' },
     cxFirst: { ar: 'الأول!', fr: 'Premier !', en: 'First!' },
+    cxNext: { ar: 'التالي', fr: 'Suivant', en: 'Next' },
+    cxWaitHostNext: { ar: 'ننتظر صاحب الغرفة', fr: 'On attend l’hôte', en: 'Waiting for the host' },
+    cxPickTitle: { ar: 'اختر موضوعك', fr: 'Choisis ton thème', en: 'Choose your topic' },
+    cxSecretShort: { ar: '🔒 موضوعك سرّي حتى الكشف', fr: '🔒 Ton thème reste secret jusqu’à la révélation', en: '🔒 Your topic stays secret until the reveal' },
+    cxChange: { ar: 'بدّل الموضوع', fr: 'Changer de thème', en: 'Change topic' },
+    cxAutoPick: { ar: 'انتهى الوقت: اختارت اللعبة موضوعك', fr: 'Temps écoulé : le jeu a choisi ton thème', en: 'Time’s up: the game picked your topic' },
+    cxPenPick: { ar: 'ستخسر نجمة ⭐', fr: 'Tu perdras une étoile ⭐', en: 'You will lose a star ⭐' },
+    cxLeftRoom: { ar: 'غادر % الغرفة', fr: '% a quitté la salle', en: '% left the room' },
+    cxReplaceBot: { ar: 'تضيف Arqamox مكانه؟', fr: 'Ajouter Arqamox à sa place ?', en: 'Add Arqamox in their place?' },
+    cxGoOn: { ar: 'نكمل بدونه', fr: 'Continuer sans', en: 'Go on without' },
     cxPickHint: { ar: '👆 اضغط على بطاقتك واختر موضوعك', fr: '👆 Touche ta carte et choisis ton thème', en: '👆 Tap your card and choose your topic' },
     cxDark: { ar: '🤫 النتائج مخفية حتى النهاية!', fr: '🤫 Scores cachés jusqu’à la fin !', en: '🤫 Scores hidden until the end!' },
-    cxSecret: { ar: 'بطاقتك سرّية: لن يراها أحد حتى يبدأ التحدي', fr: 'Ta carte est secrète jusqu’au début du défi', en: 'Your card stays secret until the challenge starts' },
-    cxRevealNote: { ar: 'من يغادر بعد كشف البطاقات يُحسب خاسرًا', fr: 'Qui quitte après la révélation des cartes perd', en: 'Leaving after the cards are revealed counts as a loss' },
+    cxRevealNote: { ar: 'من يغادر بعد كشف البطاقات يخسر 3 نجوم ⭐⭐⭐', fr: 'Qui quitte après la révélation perd 3 étoiles ⭐⭐⭐', en: 'Leaving after the reveal costs 3 stars ⭐⭐⭐' },
     cxReveal: { ar: 'كشف البطاقات!', fr: 'Révélation des cartes !', en: 'Cards revealed!' },
     cxMyCard: { ar: 'بطاقتك', fr: 'Ta carte', en: 'Your card' },
     cxAddBot: { ar: 'أضف Arqamox', fr: 'Ajouter Arqamox', en: 'Add Arqamox' },
@@ -2793,7 +2836,6 @@ window.App = (function () {
     clsDrop: { ar: 'بطاقة ثم سلتها، أو سلة ثم بطاقاتها', fr: 'Carte puis panier, ou panier puis ses cartes', en: 'Card then basket, or basket then its cards' },
     cxPickUpTo: { ar: 'اختر جولة أو أكثر (حتى %)', fr: 'Choisis une manche ou plus (jusqu’à %)', en: 'Pick one round or more (up to %)' },
     cxWaitPlayers: { ar: 'ننتظر اللاعبين…', fr: 'On attend les joueurs…', en: 'Waiting for players…' },
-    cxWaitHost: { ar: 'ننتظر صاحب الغرفة ليبدأ', fr: 'On attend que l’hôte lance', en: 'Waiting for the host to start' },
     cxInvRoom: { ar: '% يدعوك إلى غرفة من # لاعبين', fr: '% t’invite dans une salle de # joueurs', en: '% invites you to a #-player room' },
     cxStarCap: { ar: 'وصلت لنجوم اليوم من Arqamox، عد غدا لتربح المزيد', fr: 'Tu as eu toutes tes étoiles Arqamox du jour, reviens demain', en: 'You got all today\u2019s Arqamox stars, come back tomorrow' },
     cxStarDone: { ar: 'ربحت نجوم هذه الجولة من قبل، جرّب جولة أخرى أو مستوى أصعب', fr: 'Étoiles déjà gagnées sur cette manche : essaie une autre manche ou un niveau plus dur', en: 'Stars already won on this round: try another round or a harder level' },
@@ -2915,7 +2957,7 @@ window.App = (function () {
     wlOk: { ar: 'رائع! 👍', fr: 'Super ! 👍', en: 'Great! 👍' },
   };
   App.lang = 'ar';
-  App.VERSION = '2.5.1';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
+  App.VERSION = '2.5.2';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
   App.t = function (key, lang) { const e = T[key]; return e ? (e[lang || App.lang] || e.ar) : key; };   // lang: لغة ثابتة (مادة بلغتها)
   /* لغة الواجهة التي اختارها اللاعب. App.lang قد تختلف عنها مؤقتا داخل شاشات مادة لغتها ثابتة (العربية، الفرنسية) */
   App.uiLang = 'ar';
@@ -4005,6 +4047,9 @@ window.App = (function () {
     wow: () => { sweep(330, 620, 0, .22, 'sine', .16); sweep(560, 1250, .2, .4, 'sine', .16); [784, 988, 1175, 1568].forEach((f, i) => tone(f, .5 + i * .06, .18, 'triangle', .07)); },
     oops: () => { sweep(620, 260, 0, .35, 'triangle', .1); },
     drum: () => { for (let i = 0; i < 12; i++) tone(95 + (i % 2) * 18, i * .05, .06, 'triangle', .05 + i * .012); },   // طبلة قصيرة (كشف الترتيب)
+    // كشف البطاقات: البطاقة كتهتز (صوت كيطلع) ← كتتقلب (ضربة + لمعة)
+    rvShake: () => { for (let i = 0; i < 6; i++) tone(180 + i * 40, i * .07, .07, 'triangle', .04 + i * .012); sweep(300, 900, .25, .25, 'sine', .06); },
+    rvHit: () => { tone(110, 0, .18, 'sine', .22); [1047, 1319, 1568, 2093].forEach((f, i) => tone(f, .05 + i * .045, .22, 'triangle', .06)); },
     stopJingle: () => { if (jStop) { jStop(); jStop = null; } },
     note: i => tone([392, 494, 587, 698, 784, 880, 988, 1175, 1319][i % 9], 0, .32, 'triangle', .2),   // نغمة كل مربع فلعبة تتبع الأضواء
     key: () => tone(720 + Math.random() * 260, 0, .05, 'triangle', .05)   // كتابة رسالة الترحيب حرفا حرفا
@@ -4927,7 +4972,7 @@ window.App = (function () {
    القواعد في firestore.rules. */
 (function () {
   const BEAT = 20000, ALIVE = 50000, INV_TTL = 30000;
-  const ONLINE = ['champions', 'ch-room', 'duel-online', 'ch-result'];
+  const ONLINE = ['champions', 'ch-room', 'ch-pick', 'duel-online', 'ch-result'];
   const fb = () => App.fire.ready();
   const PRES = 'ax_presence', INV = 'ax_invites', ROOMS = 'ax_rooms';
 
@@ -4962,7 +5007,7 @@ window.App = (function () {
   }
   function launch(room) {
     const order = present(room);
-    return write({ start: { id: Date.now(), seed: Math.random() * 2147483647 | 0, r: Math.random(), keys: order.map(u => room.p[u].pick), order, live: true } });
+    return write({ phase: 'play', start: { id: Date.now(), seed: Math.random() * 2147483647 | 0, r: Math.random(), keys: order.map(u => room.p[u].pick), order, live: true } });
   }
 
   /* حالتي للآخرين: free (برا الغرفة) · room (بوحدي فغرفتي، نقدر نقبل دعوة) · busy (معايا لاعبين ولا فماتش) */
@@ -4976,8 +5021,11 @@ window.App = (function () {
     if (S.beatNow && S.lastSt !== myState()) S.beatNow();   // تبدلات الحالة كتوصل للآخرين ديريكت، ماشي حتى البيت الجاي
     if (!room || !room.p || !room.p[S.uid]) { if (App.net.onRoom) App.net.onRoom(null); if (App.net.onOpp) App.net.onOpp({ left: true, all: true }); return; }
     const live = room.start && room.start.live;
-    // الغرفة عمرات والكل مستعد: كتبدا بوحدها
-    if (S.uid === leader(room) && !live && present(room).length === room.size && canStart(room)) launch(room);
+    // شاشة المواضيع: اللي ما اختارش فـ 30 ثانية + 10 (سد التطبيق ولا طاح الإنترنت) كيتحسب خارج، باش الماتش ما يبقاش واقف
+    if (S.uid === leader(room) && room.phase === 'pick' && !live) {
+      clearTimeout(S.pkT); const late = (room.pickAt || 0) + 40000 - Date.now();
+      S.pkT = setTimeout(() => { const r = S.room; if (!r || r.phase !== 'pick' || S.uid !== leader(r)) return; const o = {}; present(r).forEach(u => { if (!r.p[u].pick) o['p.' + u + '.on'] = false; }); if (Object.keys(o).length) write(o).catch(() => {}); }, Math.max(0, late));
+    }
     if (live && room.start.id !== S.lastStart) { S.lastStart = room.start.id; App.go('duel-online', { start: room.start }); return; }
     if (App.net.onOpp) present(room).concat((room.uids || []).filter(u => room.p[u] && room.p[u].on === false)).forEach(u => {
       if (u === S.uid) return;
@@ -5094,7 +5142,7 @@ window.App = (function () {
       const ok = await db.runTransaction(async tx => {
         const d = await tx.get(rr); if (!d.exists) return false;
         const r = d.data(), on = (r.uids || []).filter(u => r.p[u] && r.p[u].on !== false);
-        if (r.start && r.start.live) return false;
+        if ((r.start && r.start.live) || r.phase === 'pick') return false;   // الغرفة تسدات (دازو للمواضيع)
         if ((r.uids || []).indexOf(uid) === -1 && on.length >= r.size) return false;
         const f = {}; f['p.' + uid] = player(meData(uid));
         if ((r.uids || []).indexOf(uid) === -1) f.uids = (r.uids || []).concat(uid);
@@ -5104,7 +5152,17 @@ window.App = (function () {
       await watchRoom(cur.room);
       return true;
     },
-    pick(k) { const o = {}; o[mineKey('pick')] = k; o[mineKey('rdy')] = false; return write(o); },
+    pick(k) { const o = {}; o[mineKey('pick')] = k; o[mineKey('rdy')] = !!k; return write(o); },   // اختار = مستعد
+    /* صاحب الغرفة: «التالي» ← شاشة المواضيع للكل (30 ثانية)، والغرفة كتسد */
+    toPick() {
+      const r = S.room; if (!r || !App.net.isLeader() || present(r).length < 2) return Promise.resolve(false);
+      App.net.cancelInvite();
+      const o = { phase: 'pick', pickAt: Date.now() };
+      present(r).forEach(u => { if (u === BOT) { o['p.bot.pick'] = botPick(); o['p.bot.rdy'] = true; } else { o['p.' + u + '.pick'] = null; o['p.' + u + '.rdy'] = false; } });
+      return write(o).then(() => true);
+    },
+    /* بقا غير واحد فشاشة المواضيع: كيرجع لشاشة اللاعبين */
+    toRoom() { if (!S.room || !App.net.isLeader()) return Promise.resolve(); return write({ phase: null }); },
     ready(v) { const o = {}; o[mineKey('rdy')] = !!v; return write(o); },
     progress(s) { if (!S.code) return; const o = {}; o[mineKey('done')] = s.done; o[mineKey('ok')] = s.ok; o[mineKey('bad')] = s.bad; write(o).catch(() => {}); },
     /* حدث: ملصق {k:'s'}، قوة {k:'p', p, to} (to = اللاعب المستهدف)، إيموجي {k:'e'} — كيوصل للكل */
@@ -5119,7 +5177,7 @@ window.App = (function () {
       const o = {}; o[mineKey('rdy')] = false; o[mineKey('done')] = 0; o[mineKey('ok')] = 0; o[mineKey('bad')] = 0; o[mineKey('res')] = null;
       if (other) o[mineKey('pick')] = null;
       if (App.net.isLeader()) {
-        o['start.live'] = false;
+        o['start.live'] = false; o.phase = null;
         const b = S.room && S.room.p && S.room.p[BOT];   // Arqamox: كيبدا من الصفر وكيختار بطاقة جديدة
         if (b && b.on !== false) Object.assign(o, { 'p.bot.done': 0, 'p.bot.ok': 0, 'p.bot.bad': 0, 'p.bot.res': null, 'p.bot.ev': null, 'p.bot.pick': botPick(), 'p.bot.rdy': true });
       }
@@ -7858,18 +7916,17 @@ window.App = (function () {
     clearTimeout(x._mx); x.classList.remove('intro', 'dark'); x.classList.add('out');
   };
   /* بطاقات الغرفة: التلوين (كاش) وقياس السمية */
-  /* البطاقات ديال الغرفة كياخدو البلاصة الخاوية كاملة (حتى «أنا مستعد» فوق شريط التبويبات)، بلا ما يخرجو من العرض */
-  /* البطاقات ديال الغرفة: 200px فكاع الغرف (2 · 3 · 4)، ولا أصغر إلا ما كفاش العرض */
+  /* البطاقات ديال الغرفة: أكبر ما يمكن (العرض والطول ديال الشاشة) فكاع الغرف */
   function rmFit(root) {
     const cs = root.querySelectorAll('.rmc'), scr = root.closest('.screen'); if (!cs.length || !root.offsetParent || !scr) return;
-    const gap = 14, w = root.clientWidth - 8, perRow = 2;
-    let h = Math.max(90, Math.min(200, (w - gap * (perRow - 1)) / perRow / .6827 / 1.05));
+    const gap = 10, w = root.clientWidth - 8, perRow = 2;
+    let h = Math.max(90, Math.min(300, (w - gap * (perRow - 1)) / perRow / .6827 / 1.05));   // أكبر ما يمكن بلا ما تطلع وتهبط الشاشة
     root.style.setProperty('--h', h + 'px');
     for (let k = 0; k < 30 && h > 90 && scr.scrollHeight > scr.clientHeight + 1; k++) { h -= 3; root.style.setProperty('--h', h + 'px'); }   // بلا ما تطلع وتهبط الشاشة
   }
-  App.cx.rmInit = function (root) {
-    rmFit(root); setTimeout(() => rmFit(root), 60);   // من بعد ما يتخبى شريط التبويبات
-    if (!root._rz) { root._rz = 1; window.addEventListener('resize', () => { if (root.isConnected) rmFit(root); }); }
+  App.cx.rmInit = function (root, own) {   // own: القد كيتحسب برا (شاشة المواضيع)، هنا غير السميات
+    if (!own) rmFit(root), setTimeout(() => rmFit(root), 60);   // من بعد ما يتخبى شريط التبويبات
+    if (!own && !root._rz) { root._rz = 1; window.addEventListener('resize', () => { if (root.isConnected) rmFit(root); }); }
     requestAnimationFrame(() => root.querySelectorAll('.pc-nm').forEach(nd => {
       const b = nd.querySelector('b'), H = nd.clientHeight; if (!H) return; let f = Math.round(H * .8); b.style.fontSize = f + 'px';
       while (b.scrollWidth > nd.clientWidth * .92 && f > 7) b.style.fontSize = (f -= .5) + 'px';
@@ -8013,10 +8070,17 @@ window.App = (function () {
     d.innerHTML = '<h2>✨ ' + t('cxReveal') + ' ✨</h2><div class="rv-row">' + PL.map(o => '<div class="rv-p"><span class="rv-who"><img alt="" src="' + C().avOf(o.av) + '" style="--c:' + o.c + '">' + C().esc(o.n) + '</span>' + App.cx.ccard(keys[o.i], o.c, false) + '</div>').join('') +
       '</div><p class="rv-note">⚠️ ' + t('cxRevealNote') + '</p>';
     el.appendChild(d); App.cx.ccInit(d);
+    // كل البطاقات كيطفو بشوية، وطبلة · كل بطاقة: كتهتز وكتضوي ← كتتقلب بضربة ولمعة
     const cs = [...d.querySelectorAll('.ccd')]; let i = 0, T;
-    const step = () => { if (!document.body.contains(d)) return; if (i < cs.length) { cs[i].classList.add('up'); App.sound.flip(); i++; T = setTimeout(step, 650); }
-      else T = setTimeout(() => { d.classList.add('out'); setTimeout(() => { d.remove(); then(); }, 300); }, 1300); };
-    T = setTimeout(step, 700);
+    cs.forEach((c, k) => c.style.setProperty('--rd', (k * .23) + 's'));
+    App.sound.drum();
+    const step = () => {
+      if (!document.body.contains(d)) return;
+      if (i >= cs.length) { T = setTimeout(() => { d.classList.add('out'); setTimeout(() => { d.remove(); then(); }, 300); }, 1400); return; }
+      const c = cs[i]; c.classList.add('shk'); App.sound.rvShake();
+      T = setTimeout(() => { c.classList.remove('shk'); c.classList.add('up'); App.sound.flip(); App.sound.rvHit(); i++; T = setTimeout(step, 450); }, 650);
+    };
+    T = setTimeout(step, 900);
     return () => { clearTimeout(T); d.remove(); };
   };
 
@@ -8144,12 +8208,8 @@ window.App = (function () {
       el.innerHTML = '<div class="form-body">' + App.ui.head(t('cxRoom')) +
         '<h2 class="cx-rttl mp-size"></h2>' +   // عنوان الغرفة فقط (الرمز داخلي، اللاعبين كيدخلو بالدعوة)
         '<div class="mp-slots"></div>' +
-        '<div class="ui-note cx-sum"><img alt="" src="' + window.ASSETS.icInfo + '"><span></span></div><button class="ui-btn cx-go"></button></div>';
+        '<button class="ui-btn cx-go"></button></div>';   // اختيار اللاعبين فقط: المواضيع فالشاشة الجاية (ch-pick)
       const $ = s => el.querySelector(s);
-      // الحالة فخانة السمية (بلا تاغ تحت البطاقة): ✅ مستعد (الخانة كتخضار) · 🎯 اختار · 🤔 كيختار
-      const st = o => o.rdy ? '✅ ' : o.pick ? '🎯 ' : '🤔 ';
-      // بطاقة التحدي سرية: ما كنعرضوش مواضيع الآخرين، وجوج يقدرو يختارو نفس الموضوع (الأسئلة المكررة كتحيد)
-      const pickIt = () => { const m = App.net.me() || {}; App.cx.sheet(t('cxYourTopic'), m.pick, list, null, k => { App.store.set('cxOnPick', k); App.net.pick(k); }); };
       const doInvite = () => inviteDlg(u => {
         pend[u.uid] = u; paint(App.net.room);
         App.net.invite(u).then(r => {
@@ -8175,6 +8235,7 @@ window.App = (function () {
       function paint(room) {
         if (tok !== roomTok) return;
         const m = App.net.me();
+        if (room && m && room.phase === 'pick') { App.net.onRoom = null; App.go('ch-pick'); return; }   // صاحب الغرفة ضغط «التالي»
         if (!room || !m) {
           App.net.onRoom = null;
           App.ui.confirm({ title: t('cxOppLeft'), text: t('cxNewRoom'), stay: t('cxNewRoomBtn'), go: t('cxBackChal'), onStay: () => App.go('champions'), onGo: () => App.go('challenges', { mode: 'online' }) });
@@ -8187,7 +8248,7 @@ window.App = (function () {
         /* الأصوات: دخل ولا خرج لاعب، ولا ولا مستعد. حلقة الانتظار حتى تعمر الغرفة */
         const ids = O.map(o => o.uid), rdy = P.filter(o => o.rdy).map(o => o.uid);
         if (seen) { if (ids.some(u => seen.ids.indexOf(u) === -1)) App.sound.join(); else if (seen.ids.some(u => ids.indexOf(u) === -1)) App.sound.leave(); else if (rdy.some(u => seen.rdy.indexOf(u) === -1)) App.sound.ready(); }
-        seen = { ids, rdy }; App.sound.waiting(!(P.length >= 2 && P.every(o => o.rdy)));   // جوج ولا كثر وكلهم مستعدين: نوقفو حلقة الانتظار حتى إلا الغرفة ما عمراتش
+        seen = { ids, rdy }; App.sound.waiting(P.length < 2);   // حلقة الانتظار حتى يدخل لاعب آخر
         Object.keys(pend).forEach(u => { if (O.some(o => o.uid === u)) delete pend[u]; });
         $('.mp-size').textContent = size === 2 ? t('cxRoomOf2') : t('cxRoomOf').replace('%', size); App.ui.fit($('.mp-size'), 26, 16);
         const pl = Object.keys(pend).map(u => pend[u]);
@@ -8199,10 +8260,9 @@ window.App = (function () {
           const o = P[i];
           if (o) {   // لاعب: البطاقة بلونو، السمية، النجوم، شريط «مستعد»، والبطاقة ديال التحدي فالركن
             const c = colOf(o), bot = o.uid === 'bot', BL = bot && App.cx.BOT[o.bot], av = bot ? App.cx.botBust(o.bot) : C().avOf(o.av);
-            h += '<div class="rmc mp-pc' + (o.me ? ' me' : ' o') + (bot ? ' bot" data-lv="' + o.bot : '') + (o.rdy ? ' rdy' : '') + '" data-c="' + c + '" style="--c:' + c + '">' +
-              App.cx.plBody(av, (bot ? '' : st(o)) + C().esc(bot && BL ? BL.name : o.n), o.pw || 0, c, bot ? 'm' : o.g) +
-              (bot && App.net.isLeader() ? '<button class="mp-botx" aria-label="' + t('cxBotOff') + '">✕</button>' : '') +
-              (o.me ? '<button class="cx-ccb rm-cc" aria-label="' + t('cxMyCard') + '">' + App.cx.ccard(o.pick, c, true) + '<i>🔒</i></button>' : '<span class="rm-cc">' + App.cx.ccard('', c, false, o.pick ? '' : 'wait') + '</span>') + '</div>';
+            h += '<div class="rmc mp-pc' + (o.me ? ' me' : ' o') + (bot ? ' bot" data-lv="' + o.bot : '') + '" data-c="' + c + '" style="--c:' + c + '">' +
+              App.cx.plBody(av, C().esc(bot && BL ? BL.name : o.n), o.pw || 0, c, bot ? 'm' : o.g) +
+              (bot && App.net.isLeader() ? '<button class="mp-botx" aria-label="' + t('cxBotOff') + '">✕</button>' : '') + '</div>';
           } else if (i === botAt && !pl[i - P.length]) {
             h += '<div class="rmc mp-empty rm-botc" data-c="' + App.duel.HOT.orange + '" style="--c:' + App.duel.HOT.orange + '">' + App.cx.plBody(App.cx.botBust('mid'), 'Arqamox', null, App.duel.HOT.orange) +
               '<button class="mp-bot" aria-label="' + t('cxAddBot') + '"><img alt="" src="' + A.bot_addbot + '"><b>' + t('cxAdd') + '</b></button><button class="rm-nobot" aria-label="' + t('cancel') + '">✕</button></div>';
@@ -8211,49 +8271,149 @@ window.App = (function () {
               : '<div class="rmc mp-empty" style="--c:#9aa7b0"><button class="mp-inv" aria-label="' + t('cxInviteSlot') + '">' + App.cx.plBody('', t('cxInviteSlot')) + '<span class="rm-q"><img alt="" src="' + A.bot_unk + '"></span><img class="rm-plus" alt="" src="' + A.bot_inv + '"></button>' +
                 '</div>'; }
         }
-        $('.mp-slots').className = 'mp-slots rmx n' + size; $('.mp-slots').innerHTML = h; App.cx.ccInit($('.mp-slots')); App.cx.rmInit($('.mp-slots'));
-        $('.mp-slots').querySelectorAll('.cx-ccb').forEach(b => b.onclick = () => { if (list.length) pickIt(); });
+        $('.mp-slots').className = 'mp-slots rmx n' + size; $('.mp-slots').innerHTML = h; App.cx.rmInit($('.mp-slots'));
         $('.mp-slots').querySelectorAll('.mp-inv').forEach(b => b.onclick = doInvite);
         $('.mp-slots').querySelectorAll('.mp-bot').forEach(b => b.onclick = botDlg);
         $('.mp-slots').querySelectorAll('.rm-nobot').forEach(b => b.onclick = () => { App.sound.sel(); noBot = 1; paint(App.net.room); });
         $('.mp-slots').querySelectorAll('.mp-botx').forEach(b => b.onclick = () => { App.sound.sel(); App.net.removeBot(); });
-        const picks = P.map(o => o.pick).filter(Boolean);
-        const few = P.length >= 2 && P.length < size && !pl.length;   // الغرفة ما عمراتش وما كاين حتى دعوة كتسنى: يقدرو يلعبو بلي حاضرين
-        // ما زال ما اختار: الملاحظة والزر كيقولو ليه «اختر موضوعك» وكيلمعو بالبرتقالي
-        $('.cx-sum span').textContent = !m.pick && list.length ? t('cxPickHint') : few && picks.length === P.length ? t('cxCanPlay') : picks.length === P.length && P.length >= 2 ? t('cxRevealNote') : t('cxSecret');
-        $('.cx-sum').classList.toggle('pick', !m.pick && !!list.length); $('.mp-slots').classList.toggle('topick', !m.pick && !!list.length);
+        // الزر: صاحب الغرفة «التالي ←» (ملي يكون لاعب آخر ولا Arqamox) · الآخرين كيتسناوه
         const b = $('.cx-go'); b.disabled = false; b.className = 'ui-btn cx-go';
-        const allRdy = P.length >= 2 && P.every(o => o.rdy);
         if (!list.length) { b.textContent = '🏋️ ' + t('cxTrainBtn'); b.disabled = true; }
-        else if (!m.pick) { b.textContent = '🎯 ' + t('cxPickYours'); b.classList.add('pk'); }
-        else if (allRdy && App.net.isLeader() && App.net.canStart()) { b.textContent = '🚀 ' + t('cxStartNow') + (P.length < size ? ' · 👤' + P.length : ''); b.classList.add('go2'); }
-        else if (m.rdy) { b.textContent = '⏳ ' + (P.length < 2 ? t('cxWaitPlayers') : allRdy ? t(P.length < size ? 'cxHostCan' : 'cxWaitHost') : t('cxWaitPlayers')) + ' · ' + t('cancel'); b.classList.add('wait'); }
-        else b.textContent = '✅ ' + t('cxImReady');
+        else if (App.net.isLeader()) { b.textContent = t('cxNext') + ' ←'; if (P.length < 2) b.classList.add('wait'); else b.classList.add('go2'); }
+        else { b.textContent = '⏳ ' + t('cxWaitHostNext'); b.disabled = true; b.classList.add('wait'); }
       }
-      $('.cx-sum').onclick = () => { const m = App.net.me() || {}; if (!m.pick && list.length) pickIt(); };
       $('.cx-go').onclick = () => {
-        const m = App.net.me() || {}, P = App.net.others();
-        if (!m.pick) return pickIt();
-        // بوحدو فالغرفة وما عرض على حتى واحد: تنبيه بلاصة ما يبقى يتسنى
-        if (!m.rdy && !P.length && !Object.keys(pend).length) {
+        if (!App.net.isLeader()) return;
+        // بوحدو فالغرفة: تنبيه باش يدعي ولا يزيد Arqamox
+        if (App.net.others().length < 1) {
           const sl = $('.mp-slots .mp-empty:not(.pend)'); if (sl) { sl.classList.remove('nudge'); void sl.offsetWidth; sl.classList.add('nudge'); }
-          return App.ui.confirm({ title: t('cxNoPlayer'), text: t('cxNoPlayerT'), stay: t('cxInviteSlot'), go: t('ok'), onStay: doInvite, onGo: () => {} });   // الزر الكبير = ادعُ صديقا
+          return App.ui.confirm({ title: t('cxNoPlayer'), text: t('cxNoPlayerT'), stay: t('cxInviteSlot'), go: t('ok'), onStay: doInvite, onGo: () => {} });
         }
-        App.sound.sel();
-        if (m.rdy && P.length && P.every(o => o.rdy) && App.net.isLeader() && App.net.canStart()) return App.net.startNow();
-        App.net.ready(!m.rdy);
+        App.sound.sel(); Object.keys(pend).forEach(u => delete pend[u]); App.net.toPick();
       };
       $('.ui-back').onclick = () => App.ui.confirm({ title: t('cxLeaveRoom'), text: '', stay: t('cancel'), go: t('quit'), onGo: () => { App.net.leave(); App.go('champions'); } });
       App.net.onRoom = paint;
-      const go = () => {
-        const m = App.net.me() || {}, last = App.store.get('cxOnPick');
-        if (!m.pick && list.length) { const k = list.indexOf(last) !== -1 ? last : list[0]; if (k) App.net.pick(k); }
-        if (App.net.room) paint(App.net.room);
-      };
+      App.cx.pen(0);   // رجع للغرفة عادي: ما كاين حتى عقوبة معلقة
+      const go = () => { if (App.net.room) paint(App.net.room); };
       if (prm && prm.again) App.net.reset(prm.other).then(go); else go();
       App.ui.fitTitle($('.ui-title'));
     },
     unmount() { }
+  });
+
+  /* ---------- عقوبة الانسحاب: نجمة فشاشة المواضيع، 3 من بعد كشف المواضيع ----------
+     كتتسجل (cxPen) ملي يدخل للمواضيع وللماتش، وكتتحيد ملي يسالي عادي. إلا خرج ولا سد التطبيق، كتنقص فأول شاشة برا التحدي */
+  App.cx.pen = function (n) { if (n) App.store.set('cxPen', n); else App.store.del('cxPen'); };
+  App.cx.penApply = function () {
+    const n = App.store.get('cxPen'); if (!n) return 0;
+    App.store.del('cxPen');
+    const p = App.duel.prof(); if (App.duel.isTeacher(p)) return 0;
+    p.stars = Math.max(0, (p.stars || 0) - n); App.store.set('profile', p); return n;
+  };
+  App.onScreen(name => { if (['champions', 'ch-room', 'ch-pick', 'duel-online', 'ch-result'].indexOf(name) === -1) App.cx.penApply(); });
+
+  /* ---------- شاشة المواضيع: البطاقة ديالي كبيرة لتحت (كليك ← نختار الموضوع = مستعد)، والآخرين صغار فوق.
+     30 ثانية: اللي ما اختارش كتختار ليه اللعبة. ملي يستعدو كاملين: 3 2 1 ← الماتش (كشف المواضيع) ---------- */
+  const PICK_S = 30;
+  App.register('ch-pick', {
+    tab: 'challenges', noNav: true,
+    mount(el) {
+      const tok = ++roomTok, list = App.duel.catalog();
+      if (!App.net.code || !App.net.room) { App.go('champions'); return; }
+      App.cx.pen(1);
+      el.classList.add('form', 'cx', 'pkx');
+      el.innerHTML = '<div class="form-body">' + App.ui.head(t('cxPickTitle')) +
+        '<div class="pk-top"></div><div class="pk-tm"><i><em></em></i><b dir="ltr"></b></div>' +
+        '<div class="pk-me"></div><p class="pk-hint"></p><button class="ui-btn cx-go pk-go"></button><div class="pk-cd" hidden></div></div>';
+      const $ = q => el.querySelector(q);
+      let cd = 0, cdT = 0, tmT = 0, auto = 0, seen = null, asked = {}, start0 = null;
+      const pickIt = () => { if (cd) return; const m = App.net.me() || {}; App.cx.sheet(t('cxYourTopic'), m.pick, list, null, k => { App.store.set('cxOnPick', k); App.net.pick(k); App.sound.ready(); }); };
+      let fresh = [];   // اللي عاد استعد: البطاقة المقلوبة ديالو كتطيح
+      const card = (o, c, big) => {
+        const bot = o.uid === 'bot', BL = bot && App.cx.BOT[o.bot], av = bot ? App.cx.botBust(o.bot) : C().avOf(o.av);
+        const gone = o.on === false;
+        return '<div class="rmc pk-c' + (o.me ? ' me' : '') + (o.rdy && !gone ? ' rdy' : '') + (gone ? ' gone' : '') + '" data-u="' + o.uid + '" style="--c:' + c + '">' +
+          App.cx.plBody(av, C().esc(bot && BL ? BL.name : o.n), o.pw || 0, c, bot ? 'm' : o.g) +
+          (big ? '<button class="cx-ccb rm-cc" aria-label="' + t('cxMyCard') + '">' + App.cx.ccard(o.pick, c, true) + '<i>🔒</i></button>'
+            : (o.rdy && !gone ? '<span class="rm-cc pk-bk' + (fresh.indexOf(o.uid) !== -1 ? ' drop' : '') + '">' + App.cx.ccard('', c, false) + '</span>' : '') +   // اختار: بطاقة مقلوبة (سرية)
+              '<span class="rm-hg pk-st" title="' + (gone ? t('cxLeftShort') : o.rdy ? t('cxReady') : t('cxChoosing')) + '">' + (gone ? '👋' : o.rdy ? '✅' : '🤔') + '</span>') + '</div>';   // الحالة فالدائرة ديال الوجه
+      };
+      function fit() {
+        const fb = $('.form-body'), top = $('.pk-top'), me = $('.pk-me'); if (!fb || !el.offsetParent) return;
+        const n = top.children.length || 1, w = top.clientWidth;
+        // الآخرين: بين 100 و140 حسب العرض والطول · أنا: اللي بقا (أكبر منهم ديما)
+        let ht = Math.min(140, el.clientHeight * .19, (w - 10 * (n - 1)) / Math.max(n, 2.6) / .6827); top.style.setProperty('--h', ht.toFixed(1) + 'px');
+        let h = Math.min(340, (w * .56) / .6827); me.style.setProperty('--h', h + 'px');   // البطاقة ديال الموضوع حداها
+        for (let k = 0; k < 80 && h > 120 && el.scrollHeight > el.clientHeight + 1; k++) { h -= 3; if (h < ht * 1.45 && ht > 90) { ht -= 3; top.style.setProperty('--h', ht + 'px'); h += 3; } me.style.setProperty('--h', h + 'px'); }
+      }
+      function paint(room) {
+        if (tok !== roomTok) return;
+        const m = App.net.me();
+        if (!room || !m) { App.net.onRoom = null; App.ui.confirm({ title: t('cxOppLeft'), text: t('cxNewRoom'), stay: t('cxNewRoomBtn'), go: t('cxBackChal'), onStay: () => App.go('champions'), onGo: () => App.go('challenges', { mode: 'online' }) }); App.net.leave(); return; }
+        if (room.phase !== 'pick') { stop(); App.net.onRoom = null; if (!(room.start && room.start.live)) { App.cx.pen(0); App.go('ch-room'); } return; }
+        const U = room.uids || [], all = U.filter(u => room.p[u]).map(u => Object.assign({ uid: u, me: u === App.net.uid }, room.p[u]));
+        const live = all.filter(o => o.on !== false); if (!start0) start0 = live.map(o => o.uid);
+        const others = all.filter(o => !o.me && (o.on !== false || start0.indexOf(o.uid) !== -1));   // اللي خرج من هنا كيبقى رمادي «غادر»
+        // بقيت بوحدي: نرجعو لشاشة اللاعبين نعيطو على شي واحد آخر
+        if (live.length < 2) { if (App.net.isLeader()) App.net.toRoom(); return; }
+        const CO = App.cx.colors(all.map((x, i) => ({ uid: x.uid, g: x.g, i })), all.length);
+        // الأصوات: واحد استعد ولا خرج
+        const rdy = live.filter(o => o.rdy).map(o => o.uid), ids = live.map(o => o.uid);
+        fresh = seen ? rdy.filter(u => seen.rdy.indexOf(u) === -1) : [];
+        if (seen) { if (seen.ids.some(u => ids.indexOf(u) === -1)) App.sound.leave(); else if (fresh.length) App.sound.ready(); }
+        // واحد خرج: صاحب الغرفة كيتسول واش يزيد Arqamox بلاصتو
+        if (seen && App.net.isLeader() && !App.net.hasBot()) seen.ids.filter(u => ids.indexOf(u) === -1 && !asked[u]).forEach(u => {
+          asked[u] = 1; const o = all.find(x => x.uid === u) || {};
+          App.ui.confirm({ title: t('cxLeftRoom').replace('%', o.n || ''), text: t('cxReplaceBot'), stay: t('cxAdd') + ' 🤖', go: t('cxGoOn'), onStay: () => { if (App.net.room && App.net.room.phase === 'pick' && !cd) App.net.addBot('mid'); }, onGo: () => {} });
+        });
+        seen = { ids, rdy };
+        $('.pk-top').innerHTML = others.map(o => card(o, CO[o.uid], false)).join('');
+        $('.pk-me').innerHTML = card(Object.assign({}, m, { uid: App.net.uid, me: true }), CO[App.net.uid], true);
+        fit(); App.cx.ccInit($('.pk-me')); App.cx.ccInit($('.pk-top')); App.cx.rmInit($('.pk-top'), 1); App.cx.rmInit($('.pk-me'), 1);
+        $('.pk-me .rmc').onclick = pickIt;
+        $('.pk-hint').textContent = m.pick ? t('cxSecretShort') : t('cxPickHint'); $('.pk-hint').classList.toggle('pick', !m.pick);
+        $('.pk-me').classList.toggle('topick', !m.pick);
+        const b = $('.pk-go'); b.className = 'ui-btn cx-go pk-go' + (m.pick ? ' wait' : ' pk');
+        b.textContent = m.pick ? '🔄 ' + t('cxChange') : '🎯 ' + t('cxPickYours');
+        // الكل مستعدين: 3 2 1 والماتش (صاحب الغرفة كيطلقو)
+        const allRdy = live.every(o => o.rdy && o.pick);
+        if (allRdy && !cd) countdown(); else if (!allRdy && cd) { clearTimeout(cdT); cd = 0; $('.pk-cd').hidden = true; }
+        clock(room);
+      }
+      function clock(room) {
+        clearTimeout(tmT); if (tok !== roomTok || cd) return;
+        const left = Math.max(0, PICK_S - (Date.now() - (room.pickAt || Date.now())) / 1000), m = App.net.me() || {};
+        $('.pk-tm b').textContent = Math.ceil(left); $('.pk-tm em').style.width = (left / PICK_S * 100) + '%'; $('.pk-tm').classList.toggle('low', left <= 10);
+        if (!left && !m.pick && !auto && list.length) {   // سالا الوقت: اللعبة كتختار ليه
+          auto = 1; const last = App.store.get('cxOnPick'), k = list.indexOf(last) !== -1 ? last : list[Math.random() * list.length | 0];
+          App.net.pick(k); toast(t('cxAutoPick'));
+        }
+        tmT = setTimeout(() => App.net.room && clock(App.net.room), 250);
+      }
+      function countdown() {
+        cd = 3; clearTimeout(tmT); const o = $('.pk-cd'); o.hidden = false;
+        const step = () => {
+          if (tok !== roomTok || !cd) return;
+          if (cd === 0.5) return;
+          o.innerHTML = '<b>' + cd + '</b>'; o.classList.remove('pop'); void o.offsetWidth; o.classList.add('pop'); App.sound.tick(cd);
+          if (cd === 1) { cdT = setTimeout(() => { cd = 0.5; App.sound.go(); App.cx.pen(3); if (App.net.isLeader()) { App.guard = null; App.net.startNow(); } }, 850); return; }
+          cd--; cdT = setTimeout(step, 850);
+        };
+        step();
+      }
+      function toast(msg) { const x = document.createElement('div'); x.className = 'dl-toast mp-toast'; x.textContent = msg; el.appendChild(x); setTimeout(() => x.remove(), 2200); }
+      function stop() { clearTimeout(tmT); clearTimeout(cdT); App.guard = null; }
+      const leave = then => App.ui.confirm({ title: t('cxLeaveRoom'), text: t('cxPenPick'), stay: t('cancel'), go: t('quit'), onGo: () => { stop(); App.net.onRoom = null; App.cx.penApply(); App.net.leave(); (typeof then === 'function' ? then : () => App.go('champions'))(); } });
+      $('.pk-go').onclick = () => { App.sound.sel(); pickIt(); };
+      $('.ui-back').onclick = () => leave();
+      App.guard = go => { const r = App.net.room; if (r && r.start && r.start.live) { stop(); return go(); } leave(go); };   // بدا الماتش: ندوزو بلا سؤال
+      App.net.onRoom = paint; paint(App.net.room);
+      setTimeout(fit, 80);   // من بعد ما يتخبى شريط التبويبات
+      const rz = () => { if (el.isConnected) fit(); }; window.addEventListener('resize', rz);
+      App.ui.fitTitle($('.ui-title'));
+      el._stop = () => { stop(); window.removeEventListener('resize', rz); };
+    },
+    unmount(el) { if (el && el._stop) el._stop(); }
   });
 
   /* ---------- اللعب عبر الإنترنت ----------
@@ -8270,6 +8430,7 @@ window.App = (function () {
       const me = P.find(o => o.uid === myU) || P[0], others = P.filter(o => o.uid !== myU);
       App.net.onRoom = null;   // غرفة الاختيار لا تُرسم أثناء اللعب
       App.duel.useTicket();   // كل مباراة أونلاين تنقص 1 من الرصيد (الروبو ونفس الهاتف لا)
+      App.cx.pen(3);   // من بعد الكشف: اللي خرج كتنقص ليه 3 نجوم
       const qs = App.duel.questions(st.keys, st.seed);
       const CO = App.cx.colors(P, n); P.forEach(o => { o.c = CO[o.uid]; if (o.uid === 'bot') { const L = App.cx.BOT[o.bot] || App.cx.BOT.mid; o.pw = L.pw; } });
       O = { el, n, P, me, others, res: {}, gone: {}, imm: {}, board: null, timer: 0, t0: 0, paused: 0, over: false, total: qs.length, myC: me.c, aim: null, rd: {}, rq: null };
@@ -8326,7 +8487,7 @@ window.App = (function () {
           if (o.uid === O.me.uid || O.gone[o.uid] || O.res[o.uid]) return;
           const v = room.p[o.uid] && room.p[o.uid].at; if (v == null) return;
           if (!seen[o.uid] || seen[o.uid].v !== v) seen[o.uid] = { v, t: now };
-          else if (now - seen[o.uid].t > 45000) gone(o.uid);
+          else if (now - seen[o.uid].t > 20000) gone(o.uid);   // 20 ثانية باش يرجع (طاح الإنترنت) قبل ما يتحسب خارج
         });
       }, 5000);
     },
@@ -8471,7 +8632,7 @@ window.App = (function () {
     if (!O || O.over) { App.guard = null; (then || (() => App.go('champions')))(); return; }
     App.ui.confirm({ title: t('sureLeave'), text: t('cxLoseDuel'), stay: t('keepPlaying'), go: t('quit'), onGo: () => leaveNow(then) });
   }
-  function leaveNow(then) { if (O) O.over = true; App.guard = null; App.net.leave(); (typeof then === 'function' ? then : () => App.go('champions'))(); }
+  function leaveNow(then) { if (O) O.over = true; App.guard = null; App.cx.penApply(); App.net.leave(); (typeof then === 'function' ? then : () => App.go('champions'))(); }
   /* Arqamox فالغرفة: كيلعب فتيليفون القائد بنفس الإيقاع ديال اللعب ضدو (ms ±30%، err)، وكيكتب التقدم ديالو فالغرفة */
   function botRun() {
     if (!O || O.over || O.botT || !O.t0 || !App.net.isLeader() || O.gone.bot || O.res.bot) return;
@@ -8516,7 +8677,7 @@ window.App = (function () {
       if (!O) return;
       ov.hidden = false; ov.className = 'dl-over soon'; ov.innerHTML = '<span>' + t('cxSoon') + '</span><b>' + n + '</b>';
       if (n === 1) App.cx.plExit(O.el);
-      if (n === 0) return App.go('ch-result', { mode: 'online', res: R, names: [O.me.n].concat(oth.map(o => o.n)), avs: [O.me.av].concat(oth.map(o => o.av)), gain, rank, list: lst });
+      if (n === 0) { App.cx.pen(0); return App.go('ch-result', { mode: 'online', res: R, names: [O.me.n].concat(oth.map(o => o.n)), avs: [O.me.av].concat(oth.map(o => o.av)), gain, rank, list: lst }); }
       App.sound.tick(n); n--; O.timer = setTimeout(tick, 1000);
     };
     tick();
