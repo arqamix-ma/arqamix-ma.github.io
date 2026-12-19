@@ -1227,8 +1227,10 @@ button.plc{cursor:pointer}
 @keyframes htm-in{0%{transform:translateY(-120%) scale(.6);opacity:0}100%{transform:none;opacity:1}}
 @media (max-height:700px){.dq{--k:.72;min-height:50px;font-size:13px;line-height:1.2}.dq[data-v="a"],.dq[data-v="c"]{padding:7px 0 0}.dq[data-v="b"]{padding:0}.dq small{font-size:10px!important}.dq[data-v="b"]{flex-direction:row;gap:6px}.dcol:has(.plx) {gap:5px}}   /* القصار: إطار أصغر شوية */
 @keyframes dq-in{0%{transform:scale(.92);opacity:.3}100%{transform:none;opacity:1}}
-.dl-grid.nr > *{animation:nr-in .4s ease-out both}
-@keyframes nr-in{0%{transform:translateY(-14px) scale(.9);opacity:0}100%{transform:none;opacity:1}}
+.dl-grid.nr > *{animation:nr-in .62s cubic-bezier(.25,1.35,.45,1) calc(var(--di,0) * 55ms) both}   /* الجولة الجديدة: البطاقات كيطيحو من الفوق وحدة بوحدة وكينطو */
+.dl-box.wait > *{visibility:hidden}
+.dl-grid.nr{overflow:hidden}   /* البطاقات اللي كيطيحو ما كيخرجوش من اللوحة (ما كيركبوش على اللاعبين) */
+@keyframes nr-in{0%{transform:translateY(-140%) rotate(var(--dr,0deg)) scale(.85);opacity:0}45%{opacity:1}70%{transform:translateY(6%) rotate(calc(var(--dr,0deg) * -.4)) scale(1.02)}85%{transform:translateY(-2%)}100%{transform:none;opacity:1}}
 /* «اقرأ السؤال»: فوسط الشاشة، كيغطي اللوحة حتى يضغط «فهمت» */
 .rq{position:absolute;inset:0;z-index:40;display:grid;place-items:center;padding:16px;background:rgba(255,247,238,.82);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:rq-bg .3s ease-out both}
 .rq.out{animation:rq-bg .3s ease-in reverse both}
@@ -1627,6 +1629,9 @@ button.plc{cursor:pointer}
 .pk-big.back .ccd{transition:transform .45s cubic-bezier(.5,0,.3,1);transform:translate(var(--tx),var(--ty)) scale(var(--ts)) rotate(6deg)}
 @keyframes pk-up{0%{transform:translateY(40%) scale(.3) rotate(-12deg);opacity:0}70%{transform:translateY(-3%) scale(1.06) rotate(3deg);opacity:1}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){.pk-big .ccd{animation:none}}
+.plx{margin-bottom:calc(var(--h) * .14)}   /* شريط الأسئلة تحت البطاقات: فراغ بينو وبين اللوحة */
+.rs-det .cmp .hw{grid-column:auto;border-top:1.5px dashed #e3d6c8;padding-top:8px;margin-top:4px}.rs-det .cmp .lb.hw{font-weight:800;color:#0a7f93;white-space:nowrap}   /* «كيف جمعت نقاطك؟» */
+.rs-det .cmp .lb.sm{font-size:.86em}.rs-det .cmp .v.sm{font-size:.9em;opacity:.9}
 
 /* ===== حساب الأستاذ ===== */
 /* الرئيسية */
@@ -2736,6 +2741,13 @@ window.App = (function () {
     rsOk: { ar: 'الصحيحة', fr: 'Justes', en: 'Correct' },
     rsBad: { ar: 'الأخطاء', fr: 'Erreurs', en: 'Mistakes' },
     rsTime: { ar: 'الوقت', fr: 'Temps', en: 'Time' },
+    rsHow: { ar: 'كيف جمعتَ نقاطك؟', fr: 'Comment tu as gagné tes points ?', en: 'How you earned your points' },
+    rsP4: { ar: '⚡ أقل من 2 ث ⁦(+4)⁩', fr: '⚡ moins de 2 s (+4)', en: '⚡ under 2 s (+4)' },
+    rsP3: { ar: '🙂 من 2 إلى 4 ث ⁦(+3)⁩', fr: '🙂 de 2 à 4 s (+3)', en: '🙂 2 to 4 s (+3)' },
+    rsP2: { ar: '🐢 من 4 إلى 6 ث ⁦(+2)⁩', fr: '🐢 de 4 à 6 s (+2)', en: '🐢 4 to 6 s (+2)' },
+    rsP1: { ar: '🐌 أكثر من 6 ث ⁦(+1)⁩', fr: '🐌 plus de 6 s (+1)', en: '🐌 over 6 s (+1)' },
+    rsCb: { ar: '🔥 3 متتالية ⁦(+3)⁩', fr: '🔥 3 bonnes à la suite (+3)', en: '🔥 3 right in a row (+3)' },
+    rsPb: { ar: '❌ خطأ ⁦(−2)⁩', fr: '❌ erreur (−2)', en: '❌ mistake (−2)' },
     rsSpeed: { ar: 'السرعة (لكل جواب)', fr: 'Vitesse (par réponse)', en: 'Speed (per answer)' },
     rsNoErr: { ar: 'بلا أخطاء 🎉', fr: 'Aucune erreur 🎉', en: 'No mistakes 🎉' },
     rsMore: { ar: 'أخطاء أخرى', fr: 'autres erreurs', en: 'more mistakes' },
@@ -2960,7 +2972,7 @@ window.App = (function () {
     wlOk: { ar: 'رائع! 👍', fr: 'Super ! 👍', en: 'Great! 👍' },
   };
   App.lang = 'ar';
-  App.VERSION = '2.5.4';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
+  App.VERSION = '2.5.5';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
   App.t = function (key, lang) { const e = T[key]; return e ? (e[lang || App.lang] || e.ar) : key; };   // lang: لغة ثابتة (مادة بلغتها)
   /* لغة الواجهة التي اختارها اللاعب. App.lang قد تختلف عنها مؤقتا داخل شاشات مادة لغتها ثابتة (العربية، الفرنسية) */
   App.uiLang = 'ar';
@@ -4050,6 +4062,7 @@ window.App = (function () {
     wow: () => { sweep(330, 620, 0, .22, 'sine', .16); sweep(560, 1250, .2, .4, 'sine', .16); [784, 988, 1175, 1568].forEach((f, i) => tone(f, .5 + i * .06, .18, 'triangle', .07)); },
     oops: () => { sweep(620, 260, 0, .35, 'triangle', .1); },
     drum: () => { for (let i = 0; i < 12; i++) tone(95 + (i % 2) * 18, i * .05, .06, 'triangle', .05 + i * .012); },   // طبلة قصيرة (كشف الترتيب)
+    cardDrop: i => tone(520 + (i % 4) * 70, 0, .05, 'triangle', .035),   // البطاقات كيطيحو فاللوحة: طقطقة خفيفة لكل وحدة
     // كشف البطاقات: البطاقة كتهتز (صوت كيطلع) ← كتتقلب (ضربة + لمعة)
     rvShake: () => { for (let i = 0; i < 6; i++) tone(180 + i * 40, i * .07, .07, 'triangle', .04 + i * .012); sweep(300, 900, .25, .25, 'sine', .06); },
     rvHit: () => { tone(110, 0, .18, 'sine', .22); [1047, 1319, 1568, 2093].forEach((f, i) => tone(f, .05 + i * .045, .22, 'triangle', .06)); },
@@ -4652,15 +4665,27 @@ window.App = (function () {
   const shuf = (a, r) => { for (let i = a.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const score = ms => ms <= 2000 ? 4 : ms <= 4000 ? 3 : ms <= 6000 ? 2 : 1;
+  /* جواب صحيح: النقط حسب السرعة، وكل 3 متتابعين +3. كنحسبو شحال من جواب جاب +4 / +3 / +2 / +1 وشحال من تتابع (التفاصيل) */
+  function hit(o, ms) {
+    const p = score(ms); o.pts += p; o.sp = o.sp || [0, 0, 0, 0]; o.sp[4 - p]++; o.run++;
+    if (o.run % 3 === 0) { o.pts += 3; o.cb = (o.cb || 0) + 1; return true; }
+    return false;
+  }
   const parse = key => { const [sub, sk, n] = String(key || '').split('.'); return { sub, sk, n: +n }; };
   const usable = key => { const k = parse(key); if (!App.data.subjects[k.sub]) return false; if (k.sub === 'fr' && k.sk === 'con' && k.n === 1) return false; if (['fsc', 'asc', 'mlt', 'dvs', 'ord'].indexOf(k.sk) !== -1) return false; return !!App.rounds.pairs(k.sub, k.sk, k.n); };
   const SUBIMG = { math: 'subMath', fr: 'subFr', ar: 'subAr', sci: 'subSci', soc: 'subSoc', isl: 'subIsl' };
   const CODE_CH = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
   /* الجولة الجديدة: البطاقات كيطيحو مرة وحدة. الكلاس كيتحيد من بعد الحركة، وإلا كل ضغطة (اللوحة كتترسم من جديد) كانت كتعاود الطيحة لكاع البطاقات */
-  function drop(box) { if (!box) return; box.classList.remove('nr'); void box.offsetWidth; box.classList.add('nr'); clearTimeout(box._nr); box._nr = setTimeout(() => box.classList.remove('nr'), 450); }
+  function drop(box) {
+    if (!box) return; const K = [...box.children];
+    K.forEach((c, i) => { c.style.setProperty('--di', i); c.style.setProperty('--dr', ((i * 37) % 13 - 6) + 'deg'); });   // كل بطاقة: تأخير وميلة صغيرة ديالها
+    box.classList.remove('nr'); void box.offsetWidth; box.classList.add('nr');
+    if (App.sound.cardDrop) K.forEach((c, i) => setTimeout(() => App.sound.cardDrop(i), 300 + i * 55));
+    clearTimeout(box._nr); box._nr = setTimeout(() => box.classList.remove('nr'), 700 + K.length * 55);
+  }
   App.duel = {
-    drop,
+    drop, hit,
     CARDS, parse, rng,
     prof() { return App.store.get('profile') || {}; },
     isTeacher(p) { return (p || App.duel.prof()).role === 'teacher'; },
@@ -4866,8 +4891,8 @@ window.App = (function () {
         // سؤال السلة كيتجاوب غير بالبطاقة الكبيرة، والزوج العادي غير بالجواب الصغير ديالو (المطابقة بنص الجواب)
         const right = isB(Q) ? (a < 0 && ansOf(a) === String(Q.a)) : (a >= 0 && ansOf(a) === String(Q.a));
         if (right) {
-          s.ok++; s.done++; s.run++; s.pts += score(Date.now() - s.lt);
-          if (s.run % 3 === 0) { s.pts += 3; App.sound.combo(); } else App.sound.ok();
+          s.ok++; s.done++;
+          if (hit(s, Date.now() - s.lt)) App.sound.combo(); else App.sound.ok();
           s.mark = { q, a, ok: true }; render(); if (opt.onPair) opt.onPair(s);
           App.fx.good(box.querySelectorAll('.pl-c.good'), box, 0, s.run, true);
           setTimeout(() => {
@@ -4910,7 +4935,7 @@ window.App = (function () {
       }
       function end() {
         s.fin = true;
-        const r = { pts: s.pts, ok: s.ok, bad: s.bad, total: s.total, time: Math.max(1, Math.round((Date.now() - s.t0) / 1000)), at: Date.now(), errs: s.errs };
+        const r = { pts: s.pts, ok: s.ok, bad: s.bad, sp: s.sp || [0, 0, 0, 0], cb: s.cb || 0, total: s.total, time: Math.max(1, Math.round((Date.now() - s.t0) / 1000)), at: Date.now(), errs: s.errs };
         const row = box.querySelector('.dl-bkrow'); if (row) row.remove();   // السلات كيمشيو، والقطع كتجمع الشعار
         App.mosaic.assemble(box, () => { if (box.isConnected) opt.onDone(r); });   // الاحتفال داخل اللوحة، والنتيجة (الوقت محسوب ديجا) من بعد
       }
@@ -4924,7 +4949,7 @@ window.App = (function () {
         shift(d) { s.t0 += d; s.lt += d; },
         stop() { s.fin = true; },
         /* النتيجة ديال دابا (ملي الخصم كيخرج وسط الماتش) */
-        result() { return { pts: s.pts, ok: s.ok, bad: s.bad, total: s.total, time: Math.max(1, Math.round((Date.now() - (s.t0 || Date.now())) / 1000)), at: Date.now(), errs: s.errs }; },
+        result() { return { pts: s.pts, ok: s.ok, bad: s.bad, sp: s.sp || [0, 0, 0, 0], cb: s.cb || 0, total: s.total, time: Math.max(1, Math.round((Date.now() - (s.t0 || Date.now())) / 1000)), at: Date.now(), errs: s.errs }; },
         /* العاصفة: كل البطاقات تتبدل أماكنها مع حركة (لا يغير الأزواج ولا النقط) */
         shuffle() { if (s.fin || s.mark) return; const old = snap(); s.sel = null; mix(); render(); flip(old); }
       };
@@ -7517,11 +7542,12 @@ window.App = (function () {
         D.onRs = () => requestAnimationFrame(draw); addEventListener('resize', D.onRs);
         requestAnimationFrame(draw); setTimeout(draw, 300); if (document.fonts) document.fonts.ready.then(draw);
       }
+      App.ui.fitTitle(el.querySelector('.ui-title'));   // «ضد Arqamox» كيدخل فالإطار حتى فالتيليفونات الصغار
       const go = () => countdown(() => { D.t0 = Date.now(); D.boards.forEach(b => b.start()); clock(); if (prm.bot) botMove(); });
-      if (prm.bot) {   // ضد Arqamox: الدخلة، ثم «اقرأ السؤال» (Arqamox ديما فاهم)، ثم 3-2-1
-        App.cx.plIntro(el);
+      if (prm.bot) {   // ضد Arqamox: الدخلة، ثم «اقرأ السؤال» (Arqamox ديما فاهم)، ثم البطاقات كيطيحو، ثم 3-2-1
+        App.cx.plIntro(el); el.querySelectorAll('.dl-box').forEach(b => b.classList.add('wait'));   // السؤال هو اللول، البطاقات من بعد
         setTimeout(() => { if (!D || D.el !== el) return; const rq = App.cx.readQ(el, { key: D.keys[0], i: 0, n: D.keys.length, pl: [{ uid: 'me', n: prm.names[0], av: prm.avs[0], c: D.cols[0] }, { uid: 'bot', n: 'Arqamox', bot: prm.bot, c: D.cols[1] }], ready: ['bot'], wait: 20000,
-          onOk: () => { rq.mark('me'); setTimeout(() => rq.close(), 450); }, onDone: () => { if (D && D.el === el) go(); } }); }, 900);
+          onOk: () => { rq.mark('me'); setTimeout(() => rq.close(), 450); }, onDone: () => { if (D && D.el === el) { el.querySelectorAll('.dl-box').forEach(b => { b.classList.remove('wait'); App.duel.drop(b); }); go(); } } }); }, 900);
       } else go();
     },
     unmount() { if (D && D.el.classList.contains('leaving')) { clearTimeout(D.timer); clearTimeout(D.bt); D.boards.forEach(b => b.stop()); if (D.onRs) removeEventListener('resize', D.onRs); D = null; } }
@@ -7542,10 +7568,10 @@ window.App = (function () {
         if (y) (B.errs = B.errs || []).push({ id: x.id, w: String(y.a).slice(0, 120) });
       }
       else {
-        B.ok++; B.run++; B.pts += ms <= 2000 ? 4 : ms <= 4000 ? 3 : ms <= 6000 ? 2 : 1; if (B.run % 3 === 0) B.pts += 3;
+        B.ok++; App.duel.hit(B, ms);
         App.cx.plSet(D.el, 'bot', { done: B.ok });
       }
-      if (B.ok >= D.total) return done(1, { pts: B.pts, ok: B.ok, bad: B.bad, total: D.total, time: Math.max(1, Math.round((Date.now() - D.t0) / 1000)), at: Date.now(), errs: B.errs || [] });
+      if (B.ok >= D.total) return done(1, { pts: B.pts, ok: B.ok, bad: B.bad, sp: B.sp || [0, 0, 0, 0], cb: B.cb || 0, total: D.total, time: Math.max(1, Math.round((Date.now() - D.t0) / 1000)), at: Date.now(), errs: B.errs || [] });
       botMove();
     }, wait);
   }
@@ -7687,7 +7713,10 @@ window.App = (function () {
     const PL = prm.list && prm.list.length > 2 ? prm.list.map(o => ({ n: o.n, av: o.av, r: o.res })) : prm.res.map((r, k) => ({ n: prm.names[k], av: prm.avs[k], r }));
     Q.forEach(o => { byId[o.id] = o; });
     const sp = r => r.ok ? r.time / r.ok : 1e9;
-    const rows = [['rsPts', r => r.pts], ['rsOk', r => r.ok], ['rsBad', r => r.bad, 1], ['rsTime', r => r.time, 1, r => fmt(r.time)], ['rsSpeed', sp, 1, r => spd(r)]];
+    // منين جات النقط: شحال من جواب +4 / +3 / +2 / +1، شحال من تتابع (+3)، والأخطاء (−2). nb = بلا تلوين الأحسن
+    const sq = k => r => r.sp ? r.sp[k] : '–', nb = 'nb';
+    const rows = [['rsPts', r => r.pts], ['rsOk', r => r.ok], ['rsBad', r => r.bad, 1], ['rsTime', r => r.time, 1, r => fmt(r.time)], ['rsSpeed', sp, 1, r => spd(r)],
+      ['rsHow', null], ['rsP4', sq(0), nb], ['rsP3', sq(1), nb], ['rsP2', sq(2), nb], ['rsP1', sq(3), nb], ['rsCb', r => r.cb != null ? r.cb : '–', nb], ['rsPb', r => r.bad, nb]];
     const ans = (v, html) => html && /^(<img class="mf"|\d[\d ]*<sup>[23]<\/sup>$)/.test(v) ? v : esc(v);
     const qtx = o => o.img ? '<img alt="" src="' + o.img + '">' : o.html ? o.q : esc(o.q);
     const errs = k => {
@@ -7697,7 +7726,10 @@ window.App = (function () {
         return '<div class="rs-err"><span class="q">' + qtx(o) + '</span><span class="w"><s>' + ans(e.w, o.html) + '</s></span><span class="c">' + ans(o.a, o.html) + '</span></div>'; }).join('') +
         (E.length > 15 ? '<p class="rs-none">+' + (E.length - 15) + ' ' + t('rsMore') + '</p>' : '');
     };
-    const cells = row => { const v = PL.map(p => row[1](p.r)), best = row[2] ? Math.min(...v) : Math.max(...v), uniq = v.filter(x => x === best).length === 1;
+    const cells = row => {
+      if (!row[1]) return '<span class="lb hw">' + t(row[0]) + '</span>' + PL.map(() => '<span class="hw"></span>').join('');   // عنوان: كيفاش تجمعو النقط
+      if (row[2] === 'nb') return '<span class="lb sm">' + t(row[0]) + '</span>' + PL.map(p => '<b class="v sm" dir="ltr">' + row[1](p.r) + '</b>').join('');
+      const v = PL.map(p => row[1](p.r)), best = row[2] ? Math.min(...v) : Math.max(...v), uniq = v.filter(x => x === best).length === 1;
       return '<span class="lb">' + t(row[0]) + '</span>' + PL.map((p, k) => '<b class="v' + (uniq && v[k] === best ? ' best' : '') + '" dir="ltr">' + (row[3] ? row[3](p.r) : v[k]) + '</b>').join(''); };
     const ov = document.createElement('div');
     ov.className = 'rs-det' + (flip ? ' flip' : '');
@@ -8292,7 +8324,7 @@ window.App = (function () {
         // الزر: صاحب الغرفة «التالي ←» (ملي يكون لاعب آخر ولا Arqamox) · الآخرين كيتسناوه
         const b = $('.cx-go'); b.disabled = false; b.className = 'ui-btn cx-go';
         if (!list.length) { b.textContent = '🏋️ ' + t('cxTrainBtn'); b.disabled = true; }
-        else if (App.net.isLeader()) { b.textContent = t('cxNext') + ' ←'; if (P.length < 2) b.classList.add('wait'); else b.classList.add('go2'); }
+        else if (App.net.isLeader()) { b.textContent = t('cxNext'); if (P.length < 2) b.classList.add('wait'); else b.classList.add('go2'); }
         else { b.textContent = '⏳ ' + t('cxWaitHostNext'); b.disabled = true; b.classList.add('wait'); }
       }
       $('.cx-go').onclick = () => {
@@ -8475,6 +8507,7 @@ window.App = (function () {
       el.innerHTML = App.ui.head(t('cxChampions')) + '<div class="dcol">' + App.cx.players([me].concat(others).map(o => ({ uid: o.uid, n: o.n, av: o.av, c: o.c, g: o.uid === 'bot' ? 'm' : o.g || App.duel.gender(o.av), pw: o.pw, bot: o.bot, me: o.uid === myU }))) +
         board + pwRow + '<div class="dstk-in" hidden></div></div>';   // السؤال ما بقاش فالشاشة: كيبان فنافذة «فهمت» قبل كل جولة
       App.cx.playersInit(el); el.querySelector('.plx').dataset.total = qs.length;
+      el.querySelector('.dl-box').classList.add('wait');   // السؤال («فهمت») هو اللول، والبطاقات كيطيحو من بعد
       if (n > 2) el.querySelectorAll('.ms-p').forEach(b => b.addEventListener('click', () => aimAt(b.dataset.u)));
       const $ = s => el.querySelector(s);
       const owner = tt => (P.find(o => o.i === tt) || {}).n;
@@ -8506,7 +8539,7 @@ window.App = (function () {
         const all = [me].concat(others), need = () => all.filter(o => o.uid !== 'bot' && !O.gone[o.uid]).every(o => O.rd[o.uid]);
         O.rq = App.cx.readQ(el, { key: st.keys[me.i], i: 0, n: st.keys.length, who: me.n, pl: all.map(o => ({ uid: o.uid, n: o.n, av: o.av, c: o.c, bot: o.bot })), ready: ['bot'].concat(Object.keys(O.rd)), wait: 20000,
           onOk: () => { O.rd[myU] = 1; O.rq.mark(myU); App.net.send({ k: 'rd' }); if (need()) O.rq.close(); },
-          onDone: () => { O.rq = null; if (O && O.el === el && !O.over) cdO(() => { O.t0 = Date.now(); O.board.start(); clockO(); paintPw(); botRun(); }); } });
+          onDone: () => { O.rq = null; const bx = $('.dl-box'); bx.classList.remove('wait'); App.duel.drop(bx); if (O && O.el === el && !O.over) cdO(() => { O.t0 = Date.now(); O.board.start(); clockO(); paintPw(); botRun(); }); } });
         O.rdCheck = () => { if (O.rq && need()) O.rq.close(); };
       }
       /* النبض: كل 5 ثواني كنقولو «باقي هنا»، وكنشوفو الآخرين. اللي بدا كينبض ووقف 45 ثانية (سد التطبيق ولا طاح الإنترنت) = خرج.
@@ -8679,9 +8712,9 @@ window.App = (function () {
       if (B.slow > Date.now() || O.paused) { B.lt = Date.now(); return botRun(); }   // العاصفة (5 ث) ولا «فهمت»: بلا ما يجاوب
       const ms = Date.now() - B.lt; B.lt = Date.now();
       if (Math.random() < L.err) { B.bad++; B.run = 0; B.pts = Math.max(0, B.pts - 2); }
-      else { B.ok++; B.run++; B.pts += ms <= 2000 ? 4 : ms <= 4000 ? 3 : ms <= 6000 ? 2 : 1; if (B.run % 3 === 0) B.pts += 3; }
+      else { B.ok++; App.duel.hit(B, ms); }
       const f = { done: B.ok, ok: B.ok, bad: B.bad, at: Date.now() };
-      if (B.ok >= O.total) f.res = { pts: B.pts, ok: B.ok, bad: B.bad, total: O.total, time: Math.max(1, Math.round((Date.now() - O.t0) / 1000)), at: Date.now(), errs: [] };
+      if (B.ok >= O.total) f.res = { pts: B.pts, ok: B.ok, bad: B.bad, sp: B.sp || [0, 0, 0, 0], cb: B.cb || 0, total: O.total, time: Math.max(1, Math.round((Date.now() - O.t0) / 1000)), at: Date.now(), errs: [] };
       App.net.botSet(f);
       if (!f.res) botRun();
     }, L.ms * (0.7 + Math.random() * 0.6));
