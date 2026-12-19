@@ -1213,9 +1213,9 @@ button.plc{cursor:pointer}
 .plc.fin-in{animation:fin-gl 1.4s ease-out}
 @keyframes fb-in{0%{transform:translate(-50%,-50%) scale(0) rotate(-30deg);opacity:0}25%{transform:translate(-50%,-50%) scale(1.15) rotate(5deg);opacity:1}45%,80%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(60%,-120%) scale(.3);opacity:0}}
 @keyframes fin-gl{0%,100%{filter:none}30%{filter:brightness(1.35) drop-shadow(0 0 14px #ffd54a)}}
-@media (prefers-reduced-motion:reduce){.plx.intro .plc,.plx.intro .vsc,.plx.intro .rkm,.plx.intro .rkx::before,.plx.out .plc,.plx.out .rkm,.dq.in,.dq.out,.plx.intro ~ .htm,.plc .pc-sh,.plc .pc-sp i,.plc.hot .pc-bg,.plc.up,.plc .pc-you,.plx.dark .plc .pc-my,.plc.fin-in,.plc.fin-in .pc-fbig{animation:none}.cr-fly{transition:none}}
+@media (prefers-reduced-motion:reduce){.plx.intro .plc,.plx.intro .vsc,.plx.intro .rkm,.plx.intro .rkx::before,.plx.out .plc,.plx.out .rkm,.plx.intro ~ .htm,.plc .pc-sh,.plc .pc-sp i,.plc.hot .pc-bg,.plc.up,.plc .pc-you,.plx.dark .plc .pc-my,.plc.fin-in,.plc.fin-in .pc-fbig{animation:none}.cr-fly{transition:none}}
 /* السؤال ديال الجولة */
-/* إطار السؤال: 3 أشكال كيتبدلو مع الجولات (اللوحة · المخطوطة · الإطار التركواز). الجناب ثابتين والوسط كيتمد على طول السؤال */
+/* إطار السؤال (فنافذة «فهمت»): 3 أشكال كيتبدلو مع الجولات (اللوحة · المخطوطة · الإطار التركواز). الجناب ثابتين والوسط كيتمد على طول السؤال */
 .dq{flex:none;position:relative;width:100%;box-sizing:border-box;min-height:62px;border:solid transparent;background:none;text-align:center;font:800 clamp(13px,4vw,16px)/1.3 var(--font);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 .dq{--k:1}
 .dq[data-v="a"]{border-width:calc(24px * var(--k)) calc(36px * var(--k)) calc(15px * var(--k));border-image:var(--qa) 80 120 50 fill / calc(24px * var(--k)) calc(36px * var(--k)) calc(15px * var(--k)) stretch;padding:4px 0 2px}
@@ -1224,12 +1224,8 @@ button.plc{cursor:pointer}
 .dq[data-v="a"] small{position:absolute;left:50%;top:calc(-24px * var(--k));transform:translateX(-50%);height:calc(25px * var(--k));min-width:112px;padding:0 28px calc(5px * var(--k));box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:var(--qr) center/100% 100% no-repeat;color:#fff;font:800 11px/1 var(--font);white-space:nowrap;text-shadow:0 1px 1px rgba(0,0,0,.25)}   /* الشريط التركواز فوق اللوحة */
 .dq[data-v="c"] small{position:absolute;left:50%;top:calc(-22px * var(--k));transform:translateX(-50%);height:calc(21px * var(--k));padding:0 14px;display:flex;align-items:center;border-radius:99px;background:linear-gradient(180deg,#FFB04A,#FD7E0B 55%,#E86300);border:2px solid #F6C744;box-shadow:inset 0 2px 2px rgba(255,255,255,.45);color:#fff;font:800 11px/1 var(--font);white-space:nowrap;text-shadow:0 1px 1px rgba(0,0,0,.25)}   /* الخانة البرتقالية فوق الإطار */
 .dq small{background:#FD7E0B;color:#fff;border-radius:99px;padding:1px 10px;font:800 11px/1.4 var(--font);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}   /* المخطوطة: العنوان لداخل */
-.dq.in{animation:dq-swin .55s cubic-bezier(.3,1.4,.5,1) both}   /* السؤال الجديد كيدخل من اليمين بنقزة */
-.dq.out{animation:dq-swout .28s ease-in both}   /* القديم كيخرج لليسار */
-@keyframes dq-swin{0%{transform:translateX(70%) scale(.85);opacity:0}60%{opacity:1}100%{transform:none;opacity:1}}
-@keyframes dq-swout{100%{transform:translateX(-70%) scale(.85);opacity:0}}
-.plx.pre ~ .dq,.plx.pre ~ .htm{visibility:hidden}
-.plx.intro ~ .htm{animation:htm-in .5s cubic-bezier(.3,1.6,.5,1) calc(var(--n,2) * .16s + .5s) both}
+.plx.pre ~ .htm,.plx.pre ~ .dpw{visibility:hidden}
+.plx.intro ~ .htm,.plx.intro ~ .dpw{animation:htm-in .5s cubic-bezier(.3,1.6,.5,1) calc(var(--n,2) * .16s + .5s) both}
 @keyframes htm-in{0%{transform:translateY(-120%) scale(.6);opacity:0}100%{transform:none;opacity:1}}
 @media (max-height:700px){.dq{--k:.72;min-height:50px;font-size:13px;line-height:1.2}.dq[data-v="a"],.dq[data-v="c"]{padding:7px 0 0}.dq[data-v="b"]{padding:0}.dq small{font-size:10px!important}.dq[data-v="b"]{flex-direction:row;gap:6px}.dcol:has(.plx) {gap:5px}}   /* القصار: إطار أصغر شوية */
 @keyframes dq-in{0%{transform:scale(.92);opacity:.3}100%{transform:none;opacity:1}}
@@ -1269,6 +1265,8 @@ button.plc{cursor:pointer}
 @keyframes bst{0%{transform:translate(-50%,-30%) scale(.2);opacity:0}25%{opacity:1;transform:translate(calc(-50% + var(--dx)),-110%) scale(1.15) rotate(calc((var(--i) - 1) * 12deg))}100%{transform:translate(calc(-50% + var(--dx) * 1.4),-260%) scale(.9);opacity:0}}
 @keyframes bstw{0%{transform:translate(-50%,-50%) scale(0) rotate(-12deg);opacity:0}30%{transform:translate(-50%,-80%) scale(1.25) rotate(4deg);opacity:1}75%{transform:translate(-50%,-90%) scale(1);opacity:1}100%{transform:translate(-50%,-130%) scale(.9);opacity:0}}
 @media (prefers-reduced-motion:reduce){.pl-burst i,.pl-burst b{animation-duration:.01s}}
+/* البطاقة المختارة فلوحة التحدي: ثابتة (بلا طلعة ولا تكبير)، غير اللون البرتقالي */
+.dl-box .pl-c.sel{transform:none!important;transition:none}
 /* رسالة قصيرة فوق اللوحة */
 .cx-toast{position:fixed;z-index:60;left:50%;top:50%;transform:translate(-50%,-50%);background:#1d3a4a;color:#fff;font:800 15px var(--font);padding:8px 16px;border-radius:99px;box-shadow:0 4px 14px rgba(0,0,0,.25);white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis;animation:dq-in .3s ease-out;transition:opacity .4s}
 .cx-toast.out{opacity:0}
@@ -1337,8 +1335,10 @@ button.plc{cursor:pointer}
 @media (prefers-reduced-motion:reduce){.dl-vs{animation:none}}
 
 /* ===== أونلاين: القوى والملصقات ===== */
-.dpw{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;direction:ltr;height:60px}
-.dpw .pw{position:relative;width:56px;height:56px;padding:0;border:0;background:none;cursor:pointer;transition:transform .12s,filter .2s}
+.dpw{flex:none;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;direction:ltr;height:50px}
+.dpw-l,.dpw-r{display:flex;align-items:center;gap:6px}
+.dpw-l{justify-content:flex-start}.dpw-r{justify-content:flex-end}
+.dpw .pw{position:relative;width:48px;height:48px;padding:0;border:0;background:none;cursor:pointer;transition:transform .12s,filter .2s}
 .dpw .pw img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 4px rgba(15,63,79,.25))}
 .dpw .pw:active:not(:disabled){transform:scale(.9)}
 .dpw .pw:disabled{filter:grayscale(.85) opacity(.55);cursor:default}
@@ -1347,7 +1347,7 @@ button.plc{cursor:pointer}
 @keyframes pw-on{50%{transform:scale(1.1);filter:drop-shadow(0 0 10px #3fe0d0)}}
 .dpw .pw-st{display:flex;align-items:center;gap:3px;padding:4px 10px 4px 6px;border-radius:99px;background:#fff;box-shadow:0 2px 6px rgba(15,63,79,.15);font:800 15px var(--font);color:var(--ink)}
 .dpw .pw-st img{width:20px}
-.dpw .stk{font-size:34px;line-height:56px;border-radius:50%;background:#fff;box-shadow:0 3px 0 #d6c7b8,0 4px 10px rgba(15,63,79,.15)}
+.dpw .stk{font-size:30px;line-height:48px;border-radius:50%;background:#fff;box-shadow:0 3px 0 #d6c7b8,0 4px 10px rgba(15,63,79,.15)}
 /* لوحة الملصقات */
 .dstk{position:absolute;left:8px;right:8px;bottom:154px;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px;border-radius:22px;background:#fff;box-shadow:0 10px 30px rgba(15,63,79,.3);animation:ui-fade .2s}
 .dstk button{border:0;background:none;padding:2px;cursor:pointer}
@@ -1376,7 +1376,7 @@ button.plc{cursor:pointer}
 @media (prefers-reduced-motion:reduce){.brd.atk-storm .pl-c[data-k],.dstk-in .sk{animation-duration:.01s}}
 
 /* الشاشات القصيرة: القوى أصغر لتبقى البطاقات كبيرة */
-@media (max-height:700px){.dpw{height:46px;gap:6px}.dpw .pw{width:44px;height:44px}.dpw .stk{font-size:26px;line-height:44px}.dpw .pw-st{font-size:13px}.dcol{gap:5px}}
+@media (max-height:700px){.dpw{height:42px;gap:4px}.dpw .pw{width:40px;height:40px}.dpw .stk{font-size:24px;line-height:40px}.dpw .pw-st{font-size:13px}.dcol{gap:5px}}
 .dl-end{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:rgba(252,243,236,.9)}
 .dl-end b{font:700 140px/1 var(--font);color:var(--orange);text-shadow:0 6px 0 #c85e00;animation:dl-pop .85s ease-out both}
 @keyframes dl-pop{0%{transform:scale(.4);opacity:0}25%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}
@@ -1526,7 +1526,7 @@ button.plc{cursor:pointer}
 @keyframes pc-tg{50%{transform:translate(-50%,-50%) scale(1.2)}}
 .aiming .ms-p.dis{opacity:.45}
 @keyframes ms-aim{50%{transform:translateY(-4px)}}
-@media (prefers-reduced-motion:reduce){.plc .pc-fc,.plc .pc-fc.pop,.plc .pc-fc.shk,.plc,.plc.err,.plc .pc-cr,.plc .pc-lr,.plx .vsc,.dq.nw,.dl-grid.nr{animation:none}}
+@media (prefers-reduced-motion:reduce){.plc .pc-fc,.plc .pc-fc.pop,.plc .pc-fc.shk,.plc,.plc.err,.plc .pc-cr,.plc .pc-lr,.plx .vsc,.dl-grid.nr{animation:none}}
 /* لائحة الترتيب فالنتيجة */
 .rs-rank{display:flex;flex-direction:column;gap:5px;width:100%;margin:8px 0 2px}
 .rs-rank .rr{display:flex;align-items:center;gap:8px;padding:5px 10px;border-radius:14px;background:#fff;box-shadow:0 2px 0 #ecd3bb}
@@ -2892,7 +2892,7 @@ window.App = (function () {
     wlOk: { ar: 'رائع! 👍', fr: 'Super ! 👍', en: 'Great! 👍' },
   };
   App.lang = 'ar';
-  App.VERSION = '2.4.7';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
+  App.VERSION = '2.4.8';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
   App.t = function (key, lang) { const e = T[key]; return e ? (e[lang || App.lang] || e.ar) : key; };   // lang: لغة ثابتة (مادة بلغتها)
   /* لغة الواجهة التي اختارها اللاعب. App.lang قد تختلف عنها مؤقتا داخل شاشات مادة لغتها ثابتة (العربية، الفرنسية) */
   App.uiLang = 'ar';
@@ -7405,8 +7405,8 @@ window.App = (function () {
         D.cols = [App.duel.gender(prm.avs[0]) === 'f' ? App.duel.HOT.pink : App.duel.HOT.blue, App.duel.HOT.orange];   // اللاعب أزرق (ولا وردي للبنت)، Arqamox برتقالي
         D.keys = keys;
         return App.ui.head(t('cxBot')) + '<div class="dcol">' + App.cx.players([{ uid: 'me', n: prm.names[0], av: prm.avs[0], g: App.duel.gender(prm.avs[0]), c: D.cols[0], pw: App.rules.power(p.wins, p.losses), me: true }, { uid: 'bot', n: 'Arqamox', av: 'bot', g: 'm', bot: prm.bot, c: D.cols[1], pw: L.pw }]) +
-          '<div class="dq"></div><div class="htm cx-time"><img alt="" src="' + window.ASSETS.icWait + '"><b dir="ltr">0:00</b></div>' +
-          '<div class="brd" style="--c:' + D.cols[0] + '"><div class="dl-box"></div><div class="dl-over" hidden></div></div></div>'; };
+          '<div class="brd" style="--c:' + D.cols[0] + '"><div class="dl-box"></div><div class="dl-over" hidden></div></div>' +
+          '<div class="htm cx-time"><img alt="" src="' + window.ASSETS.icWait + '"><b dir="ltr">0:00</b></div></div>'; };
       setTimeout(() => el.querySelectorAll('.cx-pill b').forEach(n => App.ui.shrink(n, parseFloat(getComputedStyle(n).fontSize) || 15, 8)), 0);   // الأسماء الطويلة تصغر داخل إطارها
       if (prm.bot) { el.classList.add('dlo', 'dlb'); el.innerHTML = botView(); App.cx.playersInit(el); el.querySelector('.plx').dataset.total = qs.length; }
       else el.innerHTML = '<button class="ui-back" aria-label="back"></button>' + half(1) + mid + half(0);
@@ -7414,7 +7414,7 @@ window.App = (function () {
         const h = prm.bot ? el.querySelector('.brd') : el.querySelector('.dl-half[data-p="' + k + '"]');
         D.boards[k] = App.duel.Board(h.querySelector('.dl-box'), qs, {
           compact: !prm.bot,   // جوج فنفس التيليفون: البلاصة قليلة
-          seq: prm.bot ? D.keys.map((x, i) => i) : null, onRound: prm.bot ? (tt, i) => { App.cx.dq(el, D.keys[tt], i, D.keys.length); if (i) App.cx.midRead(el, D.keys[tt], i, D.keys.length); } : null,   // ضد Arqamox: جولة بجولة
+          seq: prm.bot ? D.keys.map((x, i) => i) : null, onRound: prm.bot ? (tt, i) => { if (i) App.cx.midRead(el, D.keys[tt], i, D.keys.length); } : null,   // ضد Arqamox: جولة بجولة
           onPair: s => { if (prm.bot) { App.cx.plSet(el, 'me', { done: s.done, bad: s.bad }); return; }
             const c = el.querySelector('.dl-cnt[data-p="' + k + '"] b'); if (c) c.textContent = s.done + '/' + s.total; },
           onDone: r => done(k, r)
@@ -7814,7 +7814,6 @@ window.App = (function () {
       c.style.setProperty('--fx', e[0] + '%'); c.style.setProperty('--fy', e[1] + '%'); c.style.setProperty('--fr', e[2] + 'deg'); c.style.setProperty('--d', (i * .16) + 's');
       if (!quiet) setTimeout(() => App.sound.sel(), 150 + i * 160); });
     x.querySelectorAll('.rkm').forEach((m, i) => m.style.setProperty('--d', (.45 + n * .16 + i * .12) + 's'));
-    const q = root.querySelector('.dq'); if (q) { q.classList.remove('in', 'out'); void q.offsetWidth; q.style.animationDelay = (.35 + n * .16) + 's'; q.classList.add('in'); setTimeout(() => { q.style.animationDelay = ''; }, 1500); }   // السؤال الأول كيدخل من بعد البطاقات
     if (!quiet) setTimeout(() => App.sound.combo(), 200 + cs.length * 180);
     setTimeout(() => x.classList.remove('intro'), 1400 + n * 180);
   };
@@ -7822,7 +7821,6 @@ window.App = (function () {
   App.cx.plExit = function (root) {
     const x = root.querySelector('.plx'); if (!x || x.classList.contains('out')) return;
     clearTimeout(x._mx); x.classList.remove('intro', 'dark'); x.classList.add('out');
-    const q = root.querySelector('.dq'); if (q) { q.classList.remove('in'); q.classList.add('out'); }
   };
   /* بطاقات الغرفة: التلوين (كاش) وقياس السمية */
   App.cx.rmInit = function (root) {
@@ -7916,14 +7914,7 @@ window.App = (function () {
     const d = document.createElement('div'); d.className = 'cx-toast'; d.textContent = msg; document.body.appendChild(d);
     setTimeout(() => d.classList.add('out'), 2600); setTimeout(() => d.remove(), 3000);
   };
-  /* السؤال فوق اللوحة (جولة بجولة): «الجولة 2/3 · المرادفات (سلمى)» والمطلوب تحتو */
-  App.cx.dq = function (root, key, i, n, who) {
-    const q = root.querySelector('.dq'); if (!q) return; const I = App.duel.info(key) || {};
-    const put = () => { q.innerHTML = '<small>' + t('round') + ' ' + (i + 1) + '/' + n + ' · ' + C().esc(I.name || '') + (who ? ' · ' + C().esc(who) : '') + '</small><span>' + C().esc(App.duel.ask(key)) + '</span>';
-      q.dataset.v = 'abc'[i % 3]; q.classList.remove('out', 'in'); void q.offsetWidth; q.classList.add('in'); };   // كل جولة بإطار
-    // السؤال القديم كيخرج لليسار والجديد كيدخل من اليمين بنقزة
-    if (q.innerHTML) { q.classList.remove('in'); q.classList.add('out'); clearTimeout(q._t); q._t = setTimeout(put, 280); } else put();
-  };
+
   /* «اقرأ السؤال»: السؤال كبير فوسط الشاشة وزر «فهمت». o = {key, i, n, who, pl:[{uid,n,av,c}], ready:[uid], wait, onOk, onDone}
      pl (فالبداية): اللاعبين بعلامة ✓ ملي يفهمو · wait: من بعدو كيتسد بوحدو (الساعة الصغيرة كتنقص) */
   App.cx.readQ = function (root, o) {
@@ -8234,18 +8225,19 @@ window.App = (function () {
       O = { el, n, P, me, others, res: {}, gone: {}, imm: {}, board: null, timer: 0, t0: 0, paused: 0, over: false, total: qs.length, myC: me.c, aim: null, rd: {}, rq: null };
       App.cx.lastQs = qs;   // أسئلة الماتش: التفاصيل فشاشة النتيجة
       el.classList.add('dl', 'dlo'); if (n > 2) el.classList.add('mp');
-      const pwRow = '<div class="dpw">' + ['storm', 'shield'].map(k => '<button class="pw" data-p="' + k + '"><img alt="" src="' + window.ASSETS['stk_pw_' + k] + '"><i dir="ltr"></i></button>').join('') +
-        '<span class="pw-st"><img alt="" src="' + window.ASSETS.icStar + '"><b dir="ltr"></b></span><button class="pw stk" aria-label="stickers">😀</button></div>';
+      // سطر واحد تحت السؤال: القوى على اليسار · الوقت فالوسط · النجوم والإيموجي على اليمين
+      const pwRow = '<div class="dpw"><span class="dpw-l">' + ['storm', 'shield'].map(k => '<button class="pw" data-p="' + k + '"><img alt="" src="' + window.ASSETS['stk_pw_' + k] + '"><i dir="ltr"></i></button>').join('') + '</span>' +
+        '<div class="htm cx-time"><img alt="" src="' + window.ASSETS.icWait + '"><b dir="ltr">0:00</b></div><span class="dpw-r"><span class="pw-st"><img alt="" src="' + window.ASSETS.icStar + '"><b dir="ltr"></b></span><button class="pw stk" aria-label="stickers">😀</button></span></div>';
       const board = '<div class="brd" style="--c:' + me.c + '"><div class="dl-box"></div><div class="dl-fx" hidden></div><div class="dl-over" hidden></div></div>';
       // بطاقات اللاعبين (أنا اللول) · السؤال ديال الجولة · الوقت · اللوحة (جولة بجولة: كنبدا بالموضوع ديالي)
       el.innerHTML = App.ui.head(t('cxChampions')) + '<div class="dcol">' + App.cx.players([me].concat(others).map(o => ({ uid: o.uid, n: o.n, av: o.av, c: o.c, g: o.uid === 'bot' ? 'm' : o.g || App.duel.gender(o.av), pw: o.pw, bot: o.bot, me: o.uid === myU }))) +
-        '<div class="dq"></div><div class="htm cx-time"><img alt="" src="' + window.ASSETS.icWait + '"><b dir="ltr">0:00</b></div>' + board + pwRow + '<div class="dstk-in" hidden></div></div>';
+        board + pwRow + '<div class="dstk-in" hidden></div></div>';   // السؤال ما بقاش فالشاشة: كيبان فنافذة «فهمت» قبل كل جولة
       App.cx.playersInit(el); el.querySelector('.plx').dataset.total = qs.length;
       if (n > 2) el.querySelectorAll('.ms-p').forEach(b => b.addEventListener('click', () => aimAt(b.dataset.u)));
       const $ = s => el.querySelector(s);
       const owner = tt => (P.find(o => o.i === tt) || {}).n;
       O.board = App.duel.Board($('.dl-box'), qs, {
-        seq: App.cx.seq(st.keys.length, me.i), onRound: (tt, i) => { App.cx.dq(el, st.keys[tt], i, st.keys.length, owner(tt)); if (i) App.cx.midRead(el, st.keys[tt], i, st.keys.length, owner(tt)); },
+        seq: App.cx.seq(st.keys.length, me.i), onRound: (tt, i) => { if (i) App.cx.midRead(el, st.keys[tt], i, st.keys.length, owner(tt)); },   // السؤال كيبان غير فنافذة «فهمت»
         onPair: s => { App.cx.plSet(el, myU, { done: s.done, bad: s.bad }); App.net.progress(s); },
         onDone: r => mine(r)
       });
@@ -8392,6 +8384,7 @@ window.App = (function () {
     const old = O.el.querySelector('.dstk'); if (old) return old.remove();
     const d = document.createElement('div'); d.className = 'dstk'; const L = App.uiLang;
     d.innerHTML = STK.map(k => '<button data-s="' + k + '"><img alt="" src="' + window.ASSETS['stk_' + k + '_' + L] + '"></button>').join('');
+    const row = O.el.querySelector('.dpw'); if (row) d.style.bottom = (O.el.getBoundingClientRect().bottom - row.getBoundingClientRect().top + 6) + 'px';   // اللوحة فوق سطر الإيموجي
     d.addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
       if (Date.now() - O.lastStk < 3000) return;   // ملصق كل 3 ث
