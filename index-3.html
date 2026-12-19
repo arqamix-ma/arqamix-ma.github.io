@@ -1098,7 +1098,7 @@ img.cx-vs{position:absolute;left:calc(50% - 25px);top:30px;width:50px;/* الت�
 button.plc{cursor:pointer}
 .plc > *{position:absolute;box-sizing:border-box;pointer-events:none}
 .plc,.rmc{--avt:-15%;--avh:66%}
-.plc.bot,.rmc.bot,.rmc.rm-botc{--avh:70%}   /* Arqamox: الرجلين نازلين حتى للسمية */
+.plc.bot,.rmc.bot{--avh:70%}   /* Arqamox: الرجلين نازلين حتى للسمية */
 .plc .pc-win,.rmc .pc-win{position:absolute;inset:0;z-index:0;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
   background:linear-gradient(0deg,var(--c) 45%,color-mix(in srgb,var(--c) 60%,transparent) 62%,color-mix(in srgb,var(--c) 20%,transparent) 85%,transparent 100%)}   /* اللون من التحت وكيتلاشى فوق */
 .plc .pc-av,.rmc .pc-av,.plc .pc-avf,.rmc .pc-avf{position:absolute;z-index:0;left:10%;width:80%;top:var(--avt);height:var(--avh);object-fit:contain;object-position:50% 100%;pointer-events:none}
@@ -1109,7 +1109,7 @@ button.plc{cursor:pointer}
   background:linear-gradient(180deg,color-mix(in srgb,var(--c) 75%,#fff) 0,var(--c) 45%,color-mix(in srgb,var(--c) 70%,#000) 100%);box-shadow:inset 0 2px 3px rgba(255,255,255,.45),inset 0 -2px 4px rgba(0,0,0,.25)}   /* خانة السمية بلون اللاعب (بلاصة الرمادي الغامق) */
 .plc .pc-np.g,.rmc .pc-np.g{left:16.6%;right:16.6%;top:54.3%;height:9%}
 .plx.dark .plc .pc-np{background:linear-gradient(180deg,#5b5f74,#2d3040)}
-.rmc.mp-empty:not(.rm-botc) .pc-np,.rmc.pend .pc-np{background:linear-gradient(180deg,#b9c3c9,#7d8a92)}
+.rmc.mp-empty .pc-np,.rmc.pend .pc-np{background:linear-gradient(180deg,#b9c3c9,#7d8a92)}
 .plc .pc-nm,.rmc .pc-nm{position:absolute;left:18%;right:18%;top:54.3%;height:8.6%;display:flex;align-items:center;justify-content:center;z-index:3;overflow:hidden}
 .plc .pc-nm b,.rmc .pc-nm b{color:#fff;font-weight:800;font-family:var(--font);white-space:nowrap;line-height:1;text-shadow:0 1px 2px rgba(0,0,0,.35)}
 .plc .pc-fc,.rmc .pc-fc{position:absolute;z-index:0;left:30.4%;top:69.6%;width:39.4%;height:26.6%;object-fit:cover;border-radius:50%;padding:0;pointer-events:none;background:#fff}   /* وجه القوة: ورا الحلقة ديال الإطار */
@@ -1486,33 +1486,23 @@ button.plc{cursor:pointer}
 .rmc .rm-cc{right:-9%;top:14%;width:31%;z-index:5;transform:rotate(8deg);--ccw:100%;justify-self:auto}
 .rmc .rm-cc .ccd{width:100%}
 .rmc .rm-cc > i{bottom:-10%;inset-inline-start:auto;left:-22%;width:calc(var(--h) * .13);height:calc(var(--h) * .13);font-size:calc(var(--h) * .07)}
-.rmc .mp-botx{top:-4%;left:-5%;right:auto;inset-inline-end:auto;z-index:6}
 /* خاوية: كتدعو صديق، و«أضف Arqamox» لداخل (غير القائد) */
 .rmc.mp-empty{min-height:0;border:0;border-radius:0;background:none;padding:0;display:block}
 .rmc .mp-inv{inset:0;border:0;background:none;padding:0;cursor:pointer;font:inherit}
 .rmc .rm-plus{left:50%;top:82.9%;width:42%;transform:translate(-50%,-50%);z-index:3;filter:drop-shadow(0 3px 4px rgba(0,0,0,.2));animation:rm-pl 1.6s ease-in-out infinite}   /* ادعُ صديقًا: الزر فالدائرة ديال وجه القوة */
 .rmc .rm-q{left:12%;width:76%;top:3%;height:50%;z-index:0;pointer-events:none;display:grid;place-items:end center}
-.rmc.mp-empty:not(.pend):not(.rm-botc) .pc-win{background:linear-gradient(0deg,#cfd8de 0,#eef2f4 70%,#fff 100%)}
+.rmc.mp-empty:not(.pend) .pc-win{background:linear-gradient(0deg,#cfd8de 0,#eef2f4 70%,#fff 100%)}
 .rmc .rm-q img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 2px 3px rgba(15,63,79,.25))}   /* خاوية: ظل ديال طفل رمادي بـ«؟» (بحال صور الدراري: الراس فوق الإطار) */
-.rmc.mp-empty:not(.pend):not(.rm-botc) .pc-np{background:linear-gradient(180deg,#5fd6e2 0,#1FA3B3 50%,#147d89 100%)}   /* «ادعُ صديقًا» بالتركواز */
+.rmc.mp-empty:not(.pend) .pc-np{background:linear-gradient(180deg,#5fd6e2 0,#1FA3B3 50%,#147d89 100%)}   /* «ادعُ صديقًا» بالتركواز */
 @keyframes rm-pl{50%{transform:translate(-50%,-50%) scale(1.07)}}
-.rmc.mp-empty:not(.rm-botc) .pc-nm b{color:#eef7f8}
-.rmc .mp-bot{left:50%;top:82.9%;width:46%;aspect-ratio:1;height:auto;transform:translate(-50%,-50%);z-index:4;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;cursor:pointer;animation:rm-pl 1.6s ease-in-out infinite}   /* أضف Arqamox: فالدائرة ديال وجه القوة بالضبط */
-.rmc .mp-bot img{position:absolute;inset:0;width:100%;height:100%}
-.rmc .mp-bot b{position:absolute;inset:16%;display:grid;place-items:center;border-radius:50%;background:#fff;color:#e86d00;font:900 calc(var(--h) * .085)/1 var(--font)}
-.rmc.rm-botc .pc-av{opacity:.7}
-.rmc .rm-nobot{position:absolute;z-index:6;top:-4%;left:-5%;width:calc(var(--h) * .15);height:calc(var(--h) * .15);min-width:24px;min-height:24px;border:0;border-radius:50%;background:#fff;color:#7a8a92;font:900 calc(max(24px,var(--h) * .15) * .5)/1 var(--font);box-shadow:0 2px 4px rgba(0,0,0,.2);cursor:pointer;display:grid;place-items:center}
-.rmc .mp-bot:active{transform:translate(-50%,-50%) scale(.94);animation:none}
+.rmc.mp-empty .pc-nm b{color:#eef7f8}
 .rmc.pend .pc-bg{filter:grayscale(1) brightness(1.05)}
 .rmc.pend .pc-av,.rmc.pend .pc-avf{opacity:.55;filter:grayscale(.7)}   /* الراس والجسم بنفس الشكل */
 .rmc .rm-hg{left:50%;top:82.9%;width:39%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:3;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#e9eef1 70%);font-size:calc(var(--h) * .19);animation:rm-hg 1.4s ease-in-out infinite}   /* فالانتظار: ⏳ فالدائرة */
 @keyframes rm-hg{50%{transform:translate(-50%,-50%) rotate(180deg)}}
-@media (prefers-reduced-motion:reduce){.rmc .rm-plus,.rmc .rm-hg,.rmc .mp-bot{animation:none}}
+@media (prefers-reduced-motion:reduce){.rmc .rm-plus,.rmc .rm-hg{animation:none}}
 
 /* زر Arqamox فالخانة الخاوية (غير عند القائد) */
-.mp-bot{display:flex;align-items:center;gap:4px;border:0;border-radius:12px;padding:4px 10px 4px 6px;background:#FFE9D3;color:#c45f00;font:800 12px var(--font);cursor:pointer;box-shadow:0 2px 0 #f3c79b}
-.mp-bot img{width:24px;height:24px;object-fit:contain}
-.mp-bot:active{transform:translateY(2px);box-shadow:none}
 .mp-botx{position:absolute;top:6px;inset-inline-end:6px;width:26px;height:26px;border:0;border-radius:50%;background:#fff;color:#c45f00;font:900 13px var(--font);box-shadow:0 2px 4px rgba(0,0,0,.18);cursor:pointer;z-index:2}
 .cx-room .cx-bt{text-align:center;font:700 14px var(--font);color:#5b6b75;margin:-4px 0 10px}
 .cx-room .cx-bnote{font:700 12.5px var(--font);color:#1d3a8a;background:#EEF6FF;border:1.5px dashed #2D6BFF;border-radius:12px;padding:8px 10px;text-align:center;margin:0 0 10px}
@@ -1632,6 +1622,16 @@ button.plc{cursor:pointer}
 .plx{margin-bottom:calc(var(--h) * .14)}   /* شريط الأسئلة تحت البطاقات: فراغ بينو وبين اللوحة */
 .rs-det .cmp .hw{grid-column:auto;border-top:1.5px dashed #e3d6c8;padding-top:8px;margin-top:4px}.rs-det .cmp .lb.hw{font-weight:800;color:#0a7f93;white-space:nowrap}   /* «كيف جمعت نقاطك؟» */
 .rs-det .cmp .lb.sm{font-size:.86em}.rs-det .cmp .v.sm{font-size:.9em;opacity:.9}
+.rm-addbot[hidden]{display:none}
+/* Arqamox (اختياري): الروبو كبير خارج من فوق الإطار، والإطار كيشدو من النص، وكيلمع باش يبان. تحت البطاقات مباشرة */
+.rm-addbot{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;margin:calc(var(--h,150px) * .02 + 14px) auto auto;min-width:210px;height:54px;padding:0 18px 0 86px;border:2.5px solid #FD7E0B;border-radius:999px;background:linear-gradient(180deg,#fff8ef,#ffe5c8);box-shadow:0 4px 0 #e2700a;cursor:pointer;flex-shrink:0;font-family:var(--font);animation:ab-gl 1.8s ease-in-out infinite}
+.rm-addbot img{position:absolute;left:10px;bottom:2px;width:68px;height:84px;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 3px 4px rgba(0,0,0,.18))}
+.rm-addbot span{text-align:center}
+.rm-addbot b{display:block;font:800 17px/1.15 var(--font);color:#c95d00}.rm-addbot small{display:inline-block;margin-top:2px;padding:1px 8px;border-radius:8px;background:#FD7E0B;font:800 11px/1.4 var(--font);color:#fff}
+@keyframes ab-gl{0%,100%{box-shadow:0 4px 0 #e2700a,0 0 0 0 rgba(253,126,11,0)}50%{box-shadow:0 4px 0 #e2700a,0 0 16px 3px rgba(253,126,11,.45)}}
+.rm-addbot:active{transform:translateY(3px);box-shadow:0 1px 0 #e2700a}
+@media (prefers-reduced-motion:reduce){.rm-addbot{animation:none}}
+.screen-ch-room .mp-slots:has(+ .rm-addbot:not([hidden])){flex:0 0 auto;margin-top:auto}   /* البطاقات والزر مجموعين فالوسط */
 
 /* ===== حساب الأستاذ ===== */
 /* الرئيسية */
@@ -1817,6 +1817,49 @@ button.tc-hard{width:100%;border:0;border-top:2px solid #f3eee9;background:none;
 .tc-fix p span{color:var(--orange)}
 html[dir=ltr] .tc-fix p span{transform:scaleX(-1)}
 .tc-fix .r{display:flex;gap:8px}.tc-fix .r .tc-btn{flex:1;margin:0}
+/* لائحة التلاميذ: النجوم، النقاط، دقائق السيمانة، الجولات */
+.tc-st .t small.t2{gap:8px;margin-top:2px;font-size:11px;color:#5d7a82;white-space:nowrap;overflow:hidden}
+.tc-st .t small.t2 span{flex:none}
+/* الجولات حسب المادة */
+.tc-sub .sub-tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-bottom:8px}
+.tc-sub .sub-tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;border:2px solid transparent;border-radius:14px;background:#f4f8f9;padding:5px 2px;cursor:pointer;min-width:0}
+.tc-sub .sub-tabs button img{width:30px;height:30px;object-fit:contain}
+.tc-sub .sub-tabs button b{font:800 11px var(--font);color:#5d7a82}
+.tc-sub .sub-tabs button.on{border-color:var(--c);background:#fff;box-shadow:0 2px 8px rgba(15,63,79,.12)}.tc-sub .sub-tabs button.on b{color:var(--c)}
+.tc-sub .sk-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:5px;margin-bottom:8px}
+.tc-sub .sk-chips button{display:flex;flex-direction:column;align-items:center;gap:1px;border:2px solid transparent;border-radius:12px;background:#f4f8f9;padding:5px 3px;cursor:pointer;min-width:0}
+.tc-sub .sk-chips button img{width:28px;height:28px;object-fit:contain}
+.tc-sub .sk-chips button span{display:block;max-width:100%;font:750 11px/1.15 var(--font);color:var(--ink);text-align:center;overflow-wrap:anywhere;min-height:2.3em;display:flex;align-items:center;justify-content:center}
+.tc-sub .sk-chips button b{font:800 11px var(--font);color:#0a7f93}
+.tc-sub .sk-chips button.on{border-color:#1FA3B3;background:#fff}
+.tc-sub .rd-cells h4{margin:2px 0 6px;font:800 14px var(--font);color:var(--ink)}
+.tc-sub .rd-cells .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:5px}
+.tc-sub .rd-cells .g button{border:2px solid transparent;border-radius:10px;background:#eef1f3;padding:4px 2px;cursor:pointer;min-width:0}
+.tc-sub .rd-cells .g button b{display:block;font:800 13px var(--font);color:#7d9399}
+.tc-sub .rd-cells .g button small{display:block;font:700 10.5px var(--font);color:#8aa1a7}
+.tc-sub .rd-cells .g button.ok{background:#dff5e4}.tc-sub .rd-cells .g button.ok b,.tc-sub .rd-cells .g button.ok small{color:#1f8a3e}
+.tc-sub .rd-cells .g button.mid{background:#fff0dc}.tc-sub .rd-cells .g button.mid b,.tc-sub .rd-cells .g button.mid small{color:#c06a00}
+.tc-sub .rd-cells .g button.sel{border-color:#1FA3B3}
+.tc-sub .lg-k{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:6px 0 0;font:700 11px var(--font);color:#6d8a92}
+.tc-sub .lg-k i{width:12px;height:12px;border-radius:4px;background:#eef1f3;margin-inline-start:6px}.tc-sub .lg-k i.ok{background:#bfe9c9}.tc-sub .lg-k i.mid{background:#ffdcae}
+.tc-sub .ri{margin-top:8px;background:#f4fbfc;border:1.5px solid #cfe9ed;border-radius:14px;padding:8px 10px}
+.tc-sub .ri > b{display:block;font:800 14px var(--font);color:#0a7f93;margin-bottom:4px}
+.tc-sub .ri .kv{display:grid;grid-template-columns:1fr auto;gap:3px 10px;font:700 13px var(--font);color:#5d7a82}.tc-sub .ri .kv b{color:var(--ink);text-align:end}
+/* آخر الحصص */
+.tc-log .lg{display:flex;flex-direction:column;gap:5px}
+.tc-log .ls{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;width:100%;border:0;border-radius:12px;background:#f4f8f9;padding:6px 8px;cursor:pointer;text-align:start}
+.tc-log .ls.on{background:#e6f5f7}
+.tc-log .ls .w{font:700 11px/1.25 var(--font);color:#6d8a92;max-width:76px}
+.tc-log .ls .r{display:flex;align-items:center;gap:6px;min-width:0}.tc-log .ls .r img{width:24px;height:24px;object-fit:contain;flex:none}
+.tc-log .ls .r b{font:750 12.5px/1.25 var(--font);color:var(--ink);min-width:0;overflow-wrap:anywhere}
+.tc-log .ls .v{display:flex;flex-direction:column;align-items:center;min-width:44px}.tc-log .ls .v b{font:800 14px var(--font);color:#c06a00}.tc-log .ls.ok .v b{color:#1f8a3e}
+.tc-log .ls .v small{font:700 10.5px var(--font);color:#8aa1a7}.tc-log .ls .v small.e{color:#c73a33}
+.tc-log .le{background:#fff;border:1.5px solid #f2d3d1;border-radius:12px;padding:6px 8px;margin-top:-2px}
+.tc-log .le .eh,.tc-log .le .er{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:6px;align-items:center;font:700 12.5px var(--font)}
+.tc-log .le .eh{color:#8aa1a7;font-size:11px;border-bottom:1px dashed #e6d6d4;padding-bottom:3px;margin-bottom:3px}
+.tc-log .le .er span{color:var(--ink)}.tc-log .le .er s{color:#c73a33}.tc-log .le .er b{color:#1f8a3e}
+.tc-log .le .er > *{overflow-wrap:anywhere}
+.tc-k6 span{white-space:normal!important;line-height:1.2!important;min-height:2.4em;display:flex!important;align-items:center;justify-content:center}   /* العناوين الطوال: سطرين */
 
 /* ===== معلوماتي ===== */
 .mi-card{background:#fdf5ef;border:3px solid #fff;border-radius:28px;padding:16px 14px 14px;box-shadow:0 6px 18px rgba(15,63,79,.12);
@@ -2838,6 +2881,8 @@ window.App = (function () {
     cxLeftRoom: { ar: 'غادر % الغرفة', fr: '% a quitté la salle', en: '% left the room' },
     cxReplaceBot: { ar: 'تضيف Arqamox مكانه؟', fr: 'Ajouter Arqamox à sa place ?', en: 'Add Arqamox in their place?' },
     cxGoOn: { ar: 'نكمل بدونه', fr: 'Continuer sans', en: 'Go on without' },
+    cxAddBotBtn: { ar: 'أضف Arqamox', fr: 'Ajouter Arqamox', en: 'Add Arqamox' },
+    cxOptional: { ar: 'اختياري', fr: 'facultatif', en: 'optional' },
     cxPickHint: { ar: '👆 اضغط على بطاقتك واختر موضوعك', fr: '👆 Touche ta carte et choisis ton thème', en: '👆 Tap your card and choose your topic' },
     cxDark: { ar: '🤫 النتائج مخفية حتى النهاية!', fr: '🤫 Scores cachés jusqu’à la fin !', en: '🤫 Scores hidden until the end!' },
     cxRevealNote: { ar: 'من يغادر بعد كشف البطاقات يخسر 3 نجوم ⭐⭐⭐', fr: 'Qui quitte après la révélation perd 3 étoiles ⭐⭐⭐', en: 'Leaving after the reveal costs 3 stars ⭐⭐⭐' },
@@ -2911,6 +2956,32 @@ window.App = (function () {
     tMinWeekS: { ar: 'دقيقة هذا الأسبوع', fr: 'min cette semaine', en: 'min this week' },
     tErr: { ar: 'نسبة الأخطاء', fr: 'taux d’erreurs', en: 'error rate' },
     tResp: { ar: 'وقت الجواب', fr: 'temps de réponse', en: 'response time' },
+    tPoints: { ar: 'النقاط', fr: 'points', en: 'points' },
+    tPlays: { ar: 'جولة مكتملة', fr: 'manches jouées', en: 'rounds played' },
+    tDuels: { ar: 'التحديات', fr: 'défis', en: 'challenges' },
+    tAppToday: { ar: 'د في اللعبة اليوم', fr: 'min en jeu aujourd’hui', en: 'min in game today' },
+    tAppWeek: { ar: 'د في اللعبة هذا الأسبوع', fr: 'min en jeu cette semaine', en: 'min in game this week' },
+    tAppAll: { ar: 'د في اللعبة (المجموع)', fr: 'min en jeu (total)', en: 'min in game (total)' },
+    tRounds: { ar: 'الجولات حسب المادة', fr: 'Manches par matière', en: 'Rounds by subject' },
+    tRoundsOf: { ar: 'الجولات', fr: 'manches', en: 'rounds' },
+    tLgOk: { ar: 'متقنة', fr: 'maîtrisée', en: 'mastered' },
+    tLgMid: { ar: 'بدأها', fr: 'commencée', en: 'started' },
+    tLgNo: { ar: 'لم يلعبها', fr: 'pas jouée', en: 'not played' },
+    tNotPlayed: { ar: 'لم يلعب هذه الجولة بعد', fr: 'Pas encore jouée', en: 'Not played yet' },
+    tTimesPlayed: { ar: 'عدد المرات', fr: 'Nombre de fois', en: 'Times played' },
+    tBestAcc: { ar: 'أحسن نسبة', fr: 'Meilleur %', en: 'Best %' },
+    tLastAcc: { ar: 'آخر نسبة', fr: 'Dernier %', en: 'Last %' },
+    tBestTime: { ar: 'أحسن وقت', fr: 'Meilleur temps', en: 'Best time' },
+    tRMin: { ar: 'الدقائق', fr: 'Minutes', en: 'Minutes' },
+    tRErr: { ar: 'مجموع الأخطاء', fr: 'Total des erreurs', en: 'Total mistakes' },
+    tLastPlay: { ar: 'آخر مرة', fr: 'Dernière fois', en: 'Last time' },
+    tLog: { ar: 'آخر الحصص', fr: 'Dernières séances', en: 'Latest sessions' },
+    tNoLog: { ar: 'تظهر هنا الحصص التي سيلعبها من الآن', fr: 'Les prochaines séances apparaîtront ici', en: 'Sessions played from now on appear here' },
+    tQ: { ar: 'السؤال', fr: 'Question', en: 'Question' },
+    tHisAns: { ar: 'جوابه', fr: 'Sa réponse', en: 'Their answer' },
+    tRight: { ar: 'الصحيح', fr: 'Correct', en: 'Correct' },
+    tErrNoDetail: { ar: '% أخطاء (بدون تفاصيل في هذا النوع من الجولات)', fr: '% erreurs (sans détail pour ce type de manche)', en: '% mistakes (no detail for this round type)' },
+    tDaysFull: { ar: ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'], fr: ['dim', 'lun', 'mar', 'mer', 'jeu', 'ven', 'sam'], en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] },
     tWeekTitle: { ar: 'النشاط في آخر 7 أيام (دقائق)', fr: 'Activité des 7 derniers jours (min)', en: 'Last 7 days activity (min)' },
     tReview: { ar: 'يحتاج إلى مراجعة', fr: 'À revoir', en: 'Needs review' },
     tBest: { ar: 'أفضل نتيجة %%', fr: 'Meilleur résultat % %', en: 'Best result %%' },
@@ -2972,7 +3043,7 @@ window.App = (function () {
     wlOk: { ar: 'رائع! 👍', fr: 'Super ! 👍', en: 'Great! 👍' },
   };
   App.lang = 'ar';
-  App.VERSION = '2.5.5';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
+  App.VERSION = '2.5.6';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
   App.t = function (key, lang) { const e = T[key]; return e ? (e[lang || App.lang] || e.ar) : key; };   // lang: لغة ثابتة (مادة بلغتها)
   /* لغة الواجهة التي اختارها اللاعب. App.lang قد تختلف عنها مؤقتا داخل شاشات مادة لغتها ثابتة (العربية، الفرنسية) */
   App.uiLang = 'ar';
@@ -3551,7 +3622,7 @@ window.App = (function () {
   }
   /* تلميذ كما تحتاجه شاشات الأستاذ */
   const studentOf = (id, d) => ({ uid: id, code: d.code, name: d.name, av: App.data.av(d.avatar), lvl: d.level || 1, rounds: d.rounds || {}, days: d.days || {},
-    ans: d.ans || {}, last: d.last || null, stars: d.stars || 0, wins: d.wins || 0, losses: d.losses || 0, points: d.points || 0, fix: d.fix || null });
+    ans: d.ans || {}, last: d.last || null, stars: d.stars || 0, wins: d.wins || 0, losses: d.losses || 0, points: d.points || 0, plays: d.plays || 0, log: d.log || [], appm: d.appm || {}, fix: d.fix || null });
 
   App.api = {
     profileOf,
@@ -3791,7 +3862,8 @@ window.App = (function () {
    - النقاط تُضاف دائما. يُحفظ أفضل إتقان وأقل وقت. */
 (function () {
   App.progress = {
-    saveRound(sub, sk, n, acc, time, pts) {
+    saveRound(sub, sk, n, acc, time, pts, ex) {
+      ex = ex || {};
       const p = App.store.get('profile') || {};
       p.rounds = p.rounds || {};
       const key = sub + '.' + sk + '.' + n, old = p.rounds[key], M = App.data.MASTERY;
@@ -3803,10 +3875,14 @@ window.App = (function () {
         }
       }
       const best = old || {};
+      // للأستاذ: n مرات اللعب · m الدقائق · e الأخطاء · la آخر نسبة · d آخر مرة
       p.rounds[key] = {
         acc: Math.max(best.acc || 0, acc),
-        time: acc >= M ? Math.min(best.time || Infinity, time) : (best.time || time)
+        time: acc >= M ? Math.min(best.time || Infinity, time) : (best.time || time),
+        n: (best.n || 0) + 1, m: Math.round(((best.m || 0) + time / 60) * 10) / 10, e: (best.e || 0) + (ex.bad || 0), la: acc, d: Date.now()
       };
+      // آخر الحصص (30): الجولة، الوقت، المدة، النسبة، الأخطاء، و5 ديال الأسئلة اللي غلط فيهم
+      p.log = [{ k: key, d: Date.now(), t: time, a: acc, e: ex.bad || 0, w: (ex.errs || []).slice(0, 5) }].concat(p.log || []).slice(0, 30);
       p.stars = (p.stars || 0) + stars;
       p.points = (p.points || 0) + Math.max(0, pts);
       App.rank.addWeek(p, pts);                           // نقاط هاد الأسبوع (للترتيب)
@@ -5002,7 +5078,7 @@ window.App = (function () {
    «القسم» = نفس رمز الأستاذ ونفس المستوى. الأستاذ يرى تلاميذه المتصلين من كل مستوياته (رمز أستاذه = رمزه).
    القواعد في firestore.rules. */
 (function () {
-  const BEAT = 20000, ALIVE = 50000, INV_TTL = 30000;
+  const BEAT = 25000, ALIVE = 60000, INV_TTL = 30000;
   const ONLINE = ['champions', 'ch-room', 'ch-pick', 'duel-online', 'ch-result'];
   const fb = () => App.fire.ready();
   const PRES = 'ax_presence', INV = 'ax_invites', ROOMS = 'ax_rooms';
@@ -5134,16 +5210,14 @@ window.App = (function () {
       return { user: o };
     },
     /* صاحب الغرفة كيصاوبها (2 حتى 4 لاعبين) ومن بعد كيعرض للخانات الخاوية */
+    /* غرفة جديدة: رمز فريد (الوقت + عشوائي، بلا تحقق من القاعدة) والكتابة كتمشي فالخلفية، باش الغرفة تبان ديريكت بلا تسناية */
     async create(size) {
       const { db, uid } = await fb(); S.uid = uid;
-      let code;
-      for (let i = 0; i < 8 && !code; i++) {
-        const c = String(1000 + Math.random() * 9000 | 0), rr = db.collection(ROOMS).doc(c), P = {};
-        P[uid] = player(meData(uid));
-        const ok = await db.runTransaction(async tx => { const d = await tx.get(rr); if (d.exists && Date.now() - (d.data().at || 0) < 3 * 3600e3) return false; tx.set(rr, { size: Math.max(2, Math.min(4, size)), at: Date.now(), host: uid, uids: [uid], p: P, start: null }); return true; });
-        if (ok) code = c;
-      }
-      if (!code) throw new Error('busy');
+      const CH = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', code = Date.now().toString(36).toUpperCase().slice(-5) + CH[Math.random() * CH.length | 0] + CH[Math.random() * CH.length | 0];
+      const P = {}; P[uid] = player(meData(uid));
+      const data = { size: Math.max(2, Math.min(4, size)), at: Date.now(), host: uid, uids: [uid], p: P, start: null };
+      S.room = data;
+      db.collection(ROOMS).doc(code).set(data).catch(() => { if (S.code === code) onRoomData(null); });
       await watchRoom(code);
       return code;
     },
@@ -5174,7 +5248,7 @@ window.App = (function () {
         const d = await tx.get(rr); if (!d.exists) return false;
         const r = d.data(), on = (r.uids || []).filter(u => r.p[u] && r.p[u].on !== false);
         if ((r.start && r.start.live) || r.phase === 'pick') return false;   // الغرفة تسدات (دازو للمواضيع)
-        if ((r.uids || []).indexOf(uid) === -1 && on.length >= r.size) return false;
+        if ((r.uids || []).indexOf(uid) === -1 && (on.filter(u => u !== BOT).length >= r.size || on.length >= 4)) return false;   // Arqamox ما كياخدش بلاصة ديال لاعب (المجموع 4 على الأكثر)
         const f = {}; f['p.' + uid] = player(meData(uid));
         if ((r.uids || []).indexOf(uid) === -1) f.uids = (r.uids || []).concat(uid);
         tx.update(rr, f); return true;
@@ -5217,7 +5291,7 @@ window.App = (function () {
     /* ---------- Arqamox فالغرفة (غير صاحب/قائد الغرفة) ---------- */
     hasBot() { const b = S.room && S.room.p && S.room.p[BOT]; return !!(b && b.on !== false && (S.room.uids || []).indexOf(BOT) !== -1); },
     addBot(lv) {
-      const r = S.room; if (!r || !App.net.isLeader() || App.net.hasBot() || present(r).length >= r.size) return Promise.resolve(false);
+      const r = S.room; if (!r || !App.net.isLeader() || App.net.hasBot() || present(r).length >= 4 || (r.size >= 4 && present(r).length >= r.size)) return Promise.resolve(false);   // زايد: 2 ← 3، 3 ← 4
       const L = App.cx.BOT[lv] || App.cx.BOT.mid, f = {};
       f['p.' + BOT] = Object.assign(player({ uid: BOT, n: 'Arqamox', av: BOT, g: BOT, code: '', tcode: '', lvl: 0, role: 'bot', pw: L.pw, pts: 0, st: 0, ch: 0 }), { bot: lv, pick: botPick(), rdy: true });
       if ((r.uids || []).indexOf(BOT) === -1) f.uids = (r.uids || []).concat(BOT);
@@ -5236,8 +5310,15 @@ window.App = (function () {
     }
   };
   App.net.offline = () => { App.net.cancelInvite(); if (S.code) App.net.leave(); if (S.on) App.net.online(false); };
-  /* خارج شاشات تحدي الأبطال: يغادر الغرفة ويصبح غير متصل (App.net قد تكون نسخة المعاينة) */
-  App.onScreen(name => { if (ONLINE.indexOf(name) === -1) App.net.offline(); });
+  /* متصل ديما ملي التطبيق مفتوح وباين (أي شاشة: جولة، المواد، الإحصائيات...)، باش يبان لصحابو ويوصلو ليه الدعوات.
+     كيولي غير متصل ملي كيتخبى التطبيق (شاشة أخرى، التيليفون مسدود) ولا ملي ما عندوش حساب.
+     خارج شاشات تحدي الأبطال: كيخرج من الغرفة غير (App.net قد تكون نسخة المعاينة) */
+  const can = () => { const p = App.duel.prof(); return !document.hidden && !!(p && p.name); };
+  let isOn = false;
+  const auto = () => { const on = can(); if (on !== isOn) { isOn = on; Promise.resolve(App.net.online(on)).catch(() => { isOn = false; }); } };
+  App.netOnline = () => isOn;
+  App.onScreen(name => { if (ONLINE.indexOf(name) === -1) { App.net.cancelInvite(); if (App.net.code) App.net.leave(); } auto(); });
+  document.addEventListener('visibilitychange', auto);
 })();
 
 /* ===== ترتيب اللاعبين =====
@@ -5308,7 +5389,7 @@ window.App = (function () {
    غير للتلاميذ اللي عندهم حساب (الأستاذ لا). */
 (function () {
   const STEP = 5000, GOAL = 600000, IDLE = 90000, BREAK = 180000, STARS = 2;
-  let acc = 0, lastAct = Date.now(), away = 0;
+  let acc = 0, lastAct = Date.now(), away = 0, mins = 0;
   const who = () => { const p = App.duel.prof(); return p.name && !App.duel.isTeacher(p) ? p : null; };
   ['pointerdown', 'keydown'].forEach(e => document.addEventListener(e, () => { lastAct = Date.now(); }, { capture: true, passive: true }));
   function show() {
@@ -5325,6 +5406,8 @@ window.App = (function () {
     const now = Date.now(), active = !document.hidden && now - lastAct < IDLE;
     if (!active) { away += STEP; if (away >= BREAK) acc = 0; return; }
     away = 0; acc += STEP;
+    // للأستاذ: الدقائق اللي دوز فاللعبة كل نهار (كتتسجل كل دقيقة، آخر 60 يوم)
+    mins += STEP; if (mins >= 60000) { mins = 0; const p = who(), d = App.tstats.dayKey(new Date()); p.appm = p.appm || {}; p.appm[d] = (p.appm[d] || 0) + 1; Object.keys(p.appm).sort().slice(0, -60).forEach(k => delete p.appm[k]); App.store.set('profile', p); }
     if (acc < GOAL) return;
     acc = 0; const p = who(); p.stars = (p.stars || 0) + STARS; App.store.set('profile', p); App.rank.push(); show();
   }, STEP);
@@ -5417,7 +5500,13 @@ window.App = (function () {
       const lastDays = s.last ? Math.floor((now - s.last) / DAY) : null;
       const bySub = {}; SUBS.forEach(sub => { const a = keys.filter(k => k.indexOf(sub + '.') === 0).map(k => R[k].acc); bySub[sub] = a.length ? Math.round(avg(a)) : null; });
       const mast = Math.round(avg(accs));
+      // الوقت فاللعبة كاملة (ماشي غير الجولات): اليوم، آخر 7 أيام، والمجموع
+      const AM = s.appm || {}, appToday = AM[dayKey(new Date(now))] || 0;
+      const appWeek = Array.from({ length: 7 }, (_, i) => AM[dayKey(new Date(now - i * DAY))] || 0).reduce((x, y) => x + y, 0);
+      const appTotal = Object.keys(AM).reduce((x, k) => x + AM[k], 0);
       return {
+        points: s.points || 0, plays: s.plays || keys.reduce((x, k) => x + (R[k].n || 1), 0), wins: s.wins || 0, losses: s.losses || 0,
+        appToday, appWeek, appTotal, hasApp: Object.keys(AM).length > 0,
         played: keys.length, mastered: accs.filter(a => a >= M).length, mast, err: keys.length ? 100 - mast : 0,
         resp: per.length ? Math.round(avg(per) * 10) / 10 : null, week, weekMin: Math.round(week.reduce((x, y) => x + y, 0)),
         daysPlayed: week.filter(x => x > 0).length, lastDays, bySub,
@@ -6644,6 +6733,9 @@ window.App = (function () {
       }, 150);
     } else {                                    // خطأ: تبقى البطاقتان في مكانهما
       st.bad++; st.run = 0; st.pts = Math.max(0, st.pts - 2);
+      // للأستاذ (آخر الحصص): السؤال، الجواب اللي اختار، والجواب الصحيح (نص قصير؛ الصورة 🖼️)
+      const tx = (v, img) => { const x = String(v == null ? '' : v).replace(/<sup>(\d)<\/sup>/g, '^$1').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(); return img || !x ? '🖼️' : x.slice(0, 40); };
+      (st.errs = st.errs || []).push({ q: tx(Q.q, Q.img), w: tx(An.a), c: tx(Q.a) });
       msg(App.t('wrong'), 'bad'); App.sound.bad();
       st.mark = { q, a, ok: false }; render();
       App.fx.bad(st.el.querySelectorAll('.pl-grid .pl-c.bad'), st.el.querySelector('.pl-grid'));
@@ -6676,7 +6768,7 @@ window.App = (function () {
   function finish() {
     st.fin = true; clearTimeout(st.timer); App.guard = null;
     const time = Math.max(1, (Date.now() - st.t0) / 1000 | 0), acc = Math.round(st.ok / (st.ok + st.bad) * 100);
-    const r = App.progress.saveRound(st.prm.sub, st.prm.sk, st.prm.n, acc, time, st.pts);
+    const r = App.progress.saveRound(st.prm.sub, st.prm.sk, st.prm.n, acc, time, st.pts, { bad: st.bad, errs: st.errs || [] });
     // آخر الجولة: قطع الشعار تتجمع ويكتمل الشعار، ثم نافذة النتيجة (المضاعفات: البطاقات تتحول أولا إلى قطع)
     const me = st, g = st.el.querySelector('.pl-grid');
     App.sound.end();
@@ -8200,7 +8292,7 @@ window.App = (function () {
       onGo: () => { clearInterval(T); d.remove(); App.duel.block(inv.from); App.net.answer(inv, false).catch(() => {}); } });
     d.querySelector('.cx-yes').onclick = () => {
       clearInterval(T); d.querySelector('.btns').innerHTML = '<div class="cx-spin sm"></div>';
-      App.net.answer(inv, true).then(ok => { d.remove(); if (ok) App.go('ch-room'); else App.ui.confirm({ title: t('cxRoomFull'), text: '', stay: t('ok'), go: t('cancel'), onGo: () => {} }); })
+      App.net.answer(inv, true).then(ok => { d.remove(); if (ok) { App.guard = null; App.go('ch-room'); } else App.ui.confirm({ title: t('cxRoomFull'), text: '', stay: t('ok'), go: t('cancel'), onGo: () => {} }); })
         .catch(() => { d.remove(); App.ui.confirm({ title: t('cxNetErr'), text: '', stay: t('ok'), go: t('cancel'), onGo: () => {} }); });
     };
   }
@@ -8253,6 +8345,7 @@ window.App = (function () {
       el.innerHTML = '<div class="form-body">' + App.ui.head(t('cxRoom')) +
         '<h2 class="cx-rttl mp-size"></h2>' +   // عنوان الغرفة فقط (الرمز داخلي، اللاعبين كيدخلو بالدعوة)
         '<div class="mp-slots"></div>' +
+        '<button class="rm-addbot" hidden><img alt="" src="' + App.cx.botBust('mid') + '"><span><b>' + t('cxAddBotBtn') + '</b><small>' + t('cxOptional') + '</small></span></button>' +
         '<button class="ui-btn cx-go"></button></div>';   // اختيار اللاعبين فقط: المواضيع فالشاشة الجاية (ch-pick)
       const $ = s => el.querySelector(s);
       const doInvite = () => inviteDlg(u => {
@@ -8276,7 +8369,7 @@ window.App = (function () {
         d.querySelectorAll('.cx-lvb').forEach(b => b.onclick = () => { App.sound.sel(); d.remove(); App.net.addBot(b.dataset.l); });
       }
       function toast2(msg) { const b = document.createElement('div'); b.className = 'dl-toast mp-toast'; b.textContent = msg; el.appendChild(b); setTimeout(() => b.remove(), 2200); }
-      let seen = null, noBot = 0;
+      let seen = null;
       function paint(room) {
         if (tok !== roomTok) return;
         const m = App.net.me();
@@ -8298,28 +8391,32 @@ window.App = (function () {
         $('.mp-size').textContent = size === 2 ? t('cxRoomOf2') : t('cxRoomOf').replace('%', size); App.ui.fit($('.mp-size'), 26, 16);
         const pl = Object.keys(pend).map(u => pend[u]);
         let h = '';
-        // آخر خانة خاوية (عند القائد): بطاقة Arqamox بزر «أضف» و✕ «لا» (كترجع خانة ديال الدعوة)
-        const botAt = App.net.isLeader() && !App.net.hasBot() && !noBot ? size - 1 : -1;
-        const A = window.ASSETS;
-        for (let i = 0; i < size; i++) {
-          const o = P[i];
-          if (o) {   // لاعب: البطاقة بلونو، السمية، النجوم، شريط «مستعد»، والبطاقة ديال التحدي فالركن
+        /* البلايص ديال الدراري: size (فغرفة 4، Arqamox كياخد بلاصة إلا دخل). Arqamox ماشي بلاصة: كيتزاد بزر منعزل تحت البطاقات،
+           وكيولي بطاقة زايدة (2 ← 3، 3 ← 4)، والمجموع ما كيفوتش 4 */
+        const A = window.ASSETS, bt = P.find(o => o.uid === 'bot'), H = P.filter(o => o.uid !== 'bot');
+        const cap = size < 4 ? size : 4 - (bt ? 1 : 0), cards = [];
+        for (let i = 0; i < cap; i++) {
+          const o = H[i], pe = !o && pl[i - H.length];
+          cards.push(o ? { o } : pe ? { pe } : { inv: 1 });
+        }
+        if (bt) cards.push({ o: bt });
+        cards.forEach(x => {
+          const o = x.o;
+          if (o) {   // لاعب (ولا Arqamox): البطاقة بلونو والسمية
             const c = colOf(o), bot = o.uid === 'bot', BL = bot && App.cx.BOT[o.bot], av = bot ? App.cx.botBust(o.bot) : C().avOf(o.av);
             h += '<div class="rmc mp-pc' + (o.me ? ' me' : ' o') + (bot ? ' bot" data-lv="' + o.bot : '') + '" data-c="' + c + '" style="--c:' + c + '">' +
               App.cx.plBody(av, C().esc(bot && BL ? BL.name : o.n), o.pw || 0, c, bot ? 'm' : o.g) +
               (bot && App.net.isLeader() ? '<button class="mp-botx" aria-label="' + t('cxBotOff') + '">✕</button>' : '') + '</div>';
-          } else if (i === botAt && !pl[i - P.length]) {
-            h += '<div class="rmc mp-empty rm-botc" data-c="' + App.duel.HOT.orange + '" style="--c:' + App.duel.HOT.orange + '">' + App.cx.plBody(App.cx.botBust('mid'), 'Arqamox', null, App.duel.HOT.orange) +
-              '<button class="mp-bot" aria-label="' + t('cxAddBot') + '"><img alt="" src="' + A.bot_addbot + '"><b>' + t('cxAdd') + '</b></button><button class="rm-nobot" aria-label="' + t('cancel') + '">✕</button></div>';
-          } else { const pe = pl[i - P.length];
-            h += pe ? '<div class="rmc mp-empty pend" style="--c:#9aa7b0">' + App.cx.plBody(C().avOf(pe.av), C().esc(pe.n), null, App.duel.gender(pe.av) === 'f' ? App.duel.HOT.pink : App.duel.HOT.blue, App.duel.gender(pe.av)) + '<span class="rm-hg">⏳</span></div>'
-              : '<div class="rmc mp-empty" style="--c:#9aa7b0"><button class="mp-inv" aria-label="' + t('cxInviteSlot') + '">' + App.cx.plBody('', t('cxInviteSlot')) + '<span class="rm-q"><img alt="" src="' + A.bot_unk + '"></span><img class="rm-plus" alt="" src="' + A.bot_inv + '"></button>' +
-                '</div>'; }
-        }
-        $('.mp-slots').className = 'mp-slots rmx n' + size; $('.mp-slots').innerHTML = h; App.cx.rmInit($('.mp-slots'));
+          } else if (x.pe) { const pe = x.pe;
+            h += '<div class="rmc mp-empty pend" style="--c:#9aa7b0">' + App.cx.plBody(C().avOf(pe.av), C().esc(pe.n), null, App.duel.gender(pe.av) === 'f' ? App.duel.HOT.pink : App.duel.HOT.blue, App.duel.gender(pe.av)) + '<span class="rm-hg">⏳</span></div>';
+          } else h += '<div class="rmc mp-empty" style="--c:#9aa7b0"><button class="mp-inv" aria-label="' + t('cxInviteSlot') + '">' + App.cx.plBody('', t('cxInviteSlot')) + '<span class="rm-q"><img alt="" src="' + A.bot_unk + '"></span><img class="rm-plus" alt="" src="' + A.bot_inv + '"></button></div>';
+        });
+        $('.mp-slots').className = 'mp-slots rmx n' + cards.length; $('.mp-slots').innerHTML = h;
+        // زر «أضف Arqamox» المنعزل: عند صاحب الغرفة، إلا كانت بلاصة (المجموع أقل من 4، وفغرفة 4 كاينة بلاصة خاوية)
+        const canBot = App.net.isLeader() && !bt && P.length + pl.length < 4 && (size < 4 || H.length + pl.length < 4) && list.length;
+        $('.rm-addbot').hidden = !canBot;
+        App.cx.rmInit($('.mp-slots'));
         $('.mp-slots').querySelectorAll('.mp-inv').forEach(b => b.onclick = doInvite);
-        $('.mp-slots').querySelectorAll('.mp-bot').forEach(b => b.onclick = botDlg);
-        $('.mp-slots').querySelectorAll('.rm-nobot').forEach(b => b.onclick = () => { App.sound.sel(); noBot = 1; paint(App.net.room); });
         $('.mp-slots').querySelectorAll('.mp-botx').forEach(b => b.onclick = () => { App.sound.sel(); App.net.removeBot(); });
         // الزر: صاحب الغرفة «التالي ←» (ملي يكون لاعب آخر ولا Arqamox) · الآخرين كيتسناوه
         const b = $('.cx-go'); b.disabled = false; b.className = 'ui-btn cx-go';
@@ -8339,6 +8436,7 @@ window.App = (function () {
       $('.ui-back').onclick = () => App.ui.confirm({ title: t('cxLeaveRoom'), text: '', stay: t('cancel'), go: t('quit'), onGo: () => { App.net.leave(); App.go('champions'); } });
       App.net.onRoom = paint;
       App.cx.pen(0);   // رجع للغرفة عادي: ما كاين حتى عقوبة معلقة
+      el.querySelector('.rm-addbot').onclick = () => { App.sound.sel(); botDlg(); };
       const go = () => { if (App.net.room) paint(App.net.room); };
       if (prm && prm.again) App.net.reset(prm.other).then(go); else go();
       App.ui.fitTitle($('.ui-title'));
@@ -8879,7 +8977,8 @@ window.App = (function () {
           .map(c => '<button data-s="' + c[0] + '" class="' + (st.sort === c[0] ? 'on' : '') + '">' + t(c[1]) + '</button>').join('') + '</div>' +
           (V.length ? V.map((o, i) => '<button class="tc-st" data-c="' + esc(o.s.code) + '"><span class="n">' + (i + 1) + '</span><span class="a"><img alt="" src="' + avOf(o.s.av) + '"></span>' +
             '<span class="t"><b><span class="nm">' + esc(o.s.name) + '</span>' + (o.x.absent ? '<i class="tag">' + t('tAbsent') + '</i>' : o.x.help ? '<i class="tag">' + t('tHelp') + '</i>' : '') + '</b>' +
-            '<small><i class="dot" style="--d:' + dot(o.x.lastDays) + '"></i>' + lastTxt(o.x.lastDays) + '</small></span>' +
+            '<small><i class="dot" style="--d:' + dot(o.x.lastDays) + '"></i>' + lastTxt(o.x.lastDays) + '</small>' +
+            '<small class="t2" dir="rtl"><span>⭐ ' + fmtN(o.x.stars) + '</span><span>🏆 ' + fmtN(o.x.points) + '</span><span>⏱ ' + fmtN(o.x.weekMin) + ' ' + t('tMinShort') + '</span><span>✔ ' + fmtN(o.x.plays) + '</span></small></span>' +
             '<span class="m"><b dir="ltr">' + (o.x.played ? P(o.x.mast) : '—') + '</b><small>' + t('tMast') + '</small></span>' +
             '<img class="rk" alt="" src="' + A()['rank_' + App.rules.rankFace(o.x.power)] + '"></button>').join('')
             : '<p class="tc-none">' + t(st.sort === 'abs' ? 'tNoAbsent' : 'tNoStudents') + '</p>');
@@ -8919,6 +9018,54 @@ window.App = (function () {
       students().then(all => { L = all.filter(s => s.lvl === lvl); paint(); });
     }
   });
+  /* الجولات حسب المادة (بحال اللعبة الأولى): المادة ← المهارة (بالنسبة) ← مربعات الجولات ← تفاصيل الجولة */
+  const SEL = { sub: 'math', sk: {} };
+  function rounds(box, s, x) {
+    const R = s.rounds || {}, M = App.data.MASTERY, D = App.data.subjects;
+    const skAvg = (sub, sk) => { const v = []; for (let n = 1; n <= sk.n; n++) v.push((R[sub + '.' + sk.id + '.' + n] || {}).acc || 0); return Math.round(v.reduce((a, b) => a + b, 0) / v.length); };
+    function paint() {
+      const sub = SEL.sub, SK = D[sub].skills;
+      if (!SK.some(k => k.id === SEL.sk[sub])) SEL.sk[sub] = SK[0].id;
+      const sk = SK.find(k => k.id === SEL.sk[sub]);
+      box.querySelector('.sub-tabs').innerHTML = App.tstats.SUBS.map(u => '<button data-u="' + u + '" class="' + (u === sub ? 'on' : '') + '" style="--c:' + SUBC[u] + '"><img alt="" src="' + A()[SUBI[u]] + '"><b dir="ltr">' + (x.bySub[u] == null ? '—' : x.bySub[u] + '%') + '</b></button>').join('');
+      box.querySelector('.sk-chips').innerHTML = SK.length > 1 ? SK.map(k => '<button data-k="' + k.id + '" class="' + (k.id === sk.id ? 'on' : '') + '"><img alt="" src="' + A()[k.img] + '"><span>' + esc(App.data.skillShort ? App.data.skillShort(sub, k) : App.data.skillName(sub, k)) + '</span><b dir="ltr">' + skAvg(sub, k) + '%</b></button>').join('') : '';
+      const cells = []; for (let n = 1; n <= sk.n; n++) { const r = R[sub + '.' + sk.id + '.' + n]; cells.push('<button data-n="' + n + '" class="' + (!r ? '' : r.acc >= M ? 'ok' : 'mid') + '"><b>' + n + (r && r.acc >= M ? ' ⭐' : '') + '</b><small dir="ltr">' + (r ? r.acc + '%' : '—') + '</small></button>'); }
+      box.querySelector('.rd-cells').innerHTML = '<h4>' + esc(App.data.skillName(sub, sk)) + ' · ' + t('tRoundsOf') + '</h4><div class="g">' + cells.join('') + '</div><p class="lg-k"><i class="ok"></i>' + t('tLgOk') + '<i class="mid"></i>' + t('tLgMid') + '<i></i>' + t('tLgNo') + '</p>';
+      box.querySelector('.rd-det').innerHTML = '';
+      box.querySelectorAll('.sub-tabs button').forEach(b => b.onclick = () => { App.sound.sel(); SEL.sub = b.dataset.u; paint(); });
+      box.querySelectorAll('.sk-chips button').forEach(b => b.onclick = () => { App.sound.sel(); SEL.sk[sub] = b.dataset.k; paint(); });
+      box.querySelectorAll('.rd-cells .g button').forEach(b => b.onclick = () => {
+        App.sound.sel(); box.querySelectorAll('.rd-cells .g button').forEach(z => z.classList.toggle('sel', z === b));
+        const key = sub + '.' + sk.id + '.' + b.dataset.n, r = R[key], nm = App.tstats.roundName(key);
+        box.querySelector('.rd-det').innerHTML = '<div class="ri"><b>' + esc(nm ? nm.name : '') + ' · ' + t('round') + ' ' + b.dataset.n + '</b>' + (!r ? '<p class="tc-none">' + t('tNotPlayed') + '</p>' :
+          '<div class="kv">' + [[t('tTimesPlayed'), r.n != null ? fmtN(r.n) : '—'], [t('tBestAcc'), r.acc + '%'], [t('tLastAcc'), r.la != null ? r.la + '%' : '—'],
+            [t('tBestTime'), r.time ? fmtT(r.time) : '—'], [t('tRMin'), r.m != null ? String(r.m).replace('.', ',') + ' ' + t('tMinShort') : '—'], [t('tRErr'), r.e != null ? fmtN(r.e) : '—'],
+            [t('tLastPlay'), r.d ? when(r.d) : '—']].map(k => '<span>' + k[0] + '</span><b>' + k[1] + '</b>').join('') + '</div>') + '</div>';
+      });
+    }
+    paint();
+  }
+  /* آخر الحصص: النهار والساعة، الجولة، المدة، النسبة، الأخطاء ← ملي كتضغط: الأسئلة اللي غلط فيها */
+  function sessions(box, s) {
+    const L = s.log || [], el = box.querySelector('.lg');
+    if (!L.length) { el.innerHTML = '<p class="tc-none">' + t('tNoLog') + '</p>'; return; }
+    el.innerHTML = L.map((o, i) => { const nm = App.tstats.roundName(o.k) || {};
+      return '<button class="ls' + (o.a >= App.data.MASTERY ? ' ok' : '') + '" data-i="' + i + '"><span class="w">' + when(o.d, 1) + '</span><span class="r"><img alt="" src="' + (nm.img || '') + '"><b>' + esc(nm.name || o.k) + ' · ' + (nm.n || '') + '</b></span>' +
+        '<span class="v"><b dir="ltr">' + o.a + '%</b><small dir="ltr">' + fmtT(o.t) + '</small><small class="' + (o.e ? 'e' : '') + '">' + (o.e ? '❌ ' + o.e : '✅') + '</small></span></button><div class="le" hidden></div>'; }).join('');
+    el.querySelectorAll('.ls').forEach(b => b.onclick = () => {
+      const o = L[+b.dataset.i], d = b.nextElementSibling; App.sound.sel();
+      if (!d.hidden) { d.hidden = true; b.classList.remove('on'); return; }
+      d.innerHTML = o.w && o.w.length ? '<div class="eh"><span>' + t('tQ') + '</span><span>' + t('tHisAns') + '</span><span>' + t('tRight') + '</span></div>' + o.w.map(w => '<div class="er"><span>' + esc(w.q) + '</span><s>' + esc(w.w) + '</s><b>' + esc(w.c) + '</b></div>').join('') + (o.e > o.w.length ? '<p class="tc-none">+' + (o.e - o.w.length) + '</p>' : '')
+        : '<p class="tc-none">' + (o.e ? t('tErrNoDetail').replace('%', o.e) : t('rsNoErr')) + '</p>';
+      d.hidden = false; b.classList.add('on');
+    });
+  }
+  const fmtT = sec => { sec = Math.round(sec || 0); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); };
+  function when(ts, full) {
+    const d = new Date(ts), days = Math.floor((new Date().setHours(23, 59, 59) - ts) / 864e5), hm = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    const day = days === 0 ? t('tToday') : days === 1 ? t('tYesterday') : (t('tDaysFull') || [])[d.getDay()] + ' ' + d.getDate() + '/' + (d.getMonth() + 1);
+    return full ? day + ' · <bdi dir="ltr">' + hm + '</bdi>' : day;
+  }
   function done(b) { const o = b.innerHTML; b.classList.add('done'); b.textContent = '✓ ' + t('cxCopied'); setTimeout(() => { b.classList.remove('done'); b.innerHTML = o; }, 1500); }
 
   /* ---------- ورقة التلميذ ---------- */
@@ -8938,12 +9085,15 @@ window.App = (function () {
         body.innerHTML =
           '<div class="tc-who"><span class="a"><img alt="" src="' + avOf(s.av) + '"></span><span class="tx"><b></b><small>' + lvName(s.lvl) + ' · ' + lastTxt(x.lastDays) + '</small><i dir="ltr">' + esc(s.code) + '</i></span>' +
             '<img class="rk" alt="" src="' + A()['rank_' + App.rules.rankFace(x.power)] + '"></div>' +
-          '<div class="tc-k6">' + [[x.played ? P(x.mast) : '—', t('tAvgMastS')], [x.mastered, t('tMastered')], [fmtN(x.weekMin), t('tMinWeekS')],
-            [x.played ? P(x.err) : '—', t('tErr')], [x.resp != null ? App.ui.num(x.resp) + ' ' + t('sec') : '—', t('tResp')], [x.stars + ' ⭐', t('stars')]]
+          '<div class="tc-k6">' + [[x.played ? P(x.mast) : '—', t('tAvgMastS')], [x.mastered, t('tMastered')], [fmtN(x.stars) + ' ⭐', t('stars')],
+            [fmtN(x.points), '🏆 ' + t('tPoints')], [fmtN(x.plays), t('tPlays')], ['<bdi dir="ltr">✅' + x.wins + ' ❌' + x.losses + '</bdi>', t('tDuels')],
+            [fmtN(x.weekMin), t('tMinWeekS')], [x.hasApp ? fmtN(x.appToday) : '—', '⏱ ' + t('tAppToday')], [x.hasApp ? fmtN(x.appWeek) : '—', '⏱ ' + t('tAppWeek')],
+            [x.played ? P(x.err) : '—', t('tErr')], [x.resp != null ? App.ui.num(x.resp) + ' ' + t('sec') : '—', t('tResp')], [x.hasApp ? fmtN(Math.round(x.appTotal)) : '—', '⏱ ' + t('tAppAll')]]
             .map(k => '<div><b dir="auto">' + k[0] + '</b><span>' + k[1] + '</span></div>').join('') + '</div>' +
           '<section class="tc-card"><h3>📈 ' + t('tWeekTitle') + '</h3><div class="tc-wk">' + x.week.map((v, i) =>
             '<div><small>' + (v ? Math.round(v) : '') + '</small><i class="' + (v ? '' : 'z') + '" style="height:' + (v ? Math.max(8, Math.round(v / mxW * 80)) : 4) + 'px"></i><span>' + DN[(today - 6 + i + 7) % 7] + '</span></div>').join('') + '</div></section>' +
-          '<section class="tc-card"><h3>📚 ' + t('tBySub') + '</h3>' + bars(x.bySub) + '</section>' +
+          '<section class="tc-card tc-sub"><h3>📚 ' + t('tRounds') + '</h3><div class="sub-tabs"></div><div class="sk-chips"></div><div class="rd-cells"></div><div class="rd-det"></div></section>' +
+          '<section class="tc-card tc-log"><h3>🕘 ' + t('tLog') + '</h3><div class="lg"></div></section>' +
           '<section class="tc-card"><h3>🔁 ' + t('tReview') + '</h3>' + (x.review.length ? x.review.map(r => '<div class="tc-hard"><img alt="" src="' + r.img + '"><span class="x"><b>' + esc(r.name) + ' · ' + t('round') + ' ' + r.n + '</b><small>' + t('tBest').replace(/% ?%/, App.ui.pct(r.acc)) + '</small></span><b class="p" dir="ltr">' + r.acc + '%</b></div>').join('') : '<p class="tc-none">' + t('tNoReview') + '</p>') + '</section>' +
           '<section class="tc-card"><h3>✉️ ' + t('tReport') + '</h3><div class="tc-rep"></div><button class="tc-btn tc-cp">📋 ' + t('tCopyReport') + '</button></section>' +
           '<button class="tc-btn red tc-rm">🗑 ' + t('tRemove') + '</button>';
@@ -8961,11 +9111,12 @@ window.App = (function () {
           })));
         });
         App.ui.fit2(body.querySelector('.tc-who b'), 20, 14);
+        rounds(body.querySelector('.tc-sub'), s, x); sessions(body.querySelector('.tc-log'), s);
         const rep = App.tstats.report(s); body.querySelector('.tc-rep').textContent = rep;
         const cp = body.querySelector('.tc-cp'); cp.addEventListener('click', () => App.ui.copy(rep, () => done(cp)));
         body.querySelector('.tc-rm').addEventListener('click', () => App.ui.confirm({ title: t('tRemoveQ').replace('%', s.name), text: t('tRemoveSub'), stay: t('cancel'), go: t('tRemoveBtn'),
           onGo: () => App.api.removeStudent(s.code).then(() => { App.tstats.refresh(); App.go('class', { lvl: prm.lvl }); }) }));
-        body.querySelectorAll('.tc-k6 span').forEach(k => App.ui.fit(k, 11.5, 8));
+        body.querySelectorAll('.tc-k6 span').forEach(k => App.ui.fit2 ? App.ui.fit2(k, 11.5, 9) : 0);
       });
     }
   });
