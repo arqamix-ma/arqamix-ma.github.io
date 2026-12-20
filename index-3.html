@@ -1497,7 +1497,7 @@ button.plc{cursor:pointer}
 @keyframes rm-pl{50%{transform:translate(-50%,-50%) scale(1.07)}}
 .rmc.mp-empty .pc-nm b{color:#eef7f8}
 .rmc.pend .pc-bg{filter:grayscale(1) brightness(1.05)}
-.rmc.pend .pc-av,.rmc.pend .pc-avf{opacity:.55;filter:grayscale(.7)}   /* الراس والجسم بنفس الشكل */
+.rmc.pend .pc-av,.rmc.pend .pc-avf{filter:grayscale(.75) brightness(1.12) contrast(.85)}   /* رمادي بلا شفافية: الإطار ما يبانش من ورا الراس */
 .rmc .rm-hg{left:50%;top:82.9%;width:39%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:3;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#e9eef1 70%);font-size:calc(var(--h) * .19);animation:rm-hg 1.4s ease-in-out infinite}   /* فالانتظار: ⏳ فالدائرة */
 @keyframes rm-hg{50%{transform:translate(-50%,-50%) rotate(180deg)}}
 @media (prefers-reduced-motion:reduce){.rmc .rm-plus,.rmc .rm-hg{animation:none}}
@@ -1631,7 +1631,10 @@ button.plc{cursor:pointer}
 @keyframes ab-gl{0%,100%{box-shadow:0 4px 0 #e2700a,0 0 0 0 rgba(253,126,11,0)}50%{box-shadow:0 4px 0 #e2700a,0 0 16px 3px rgba(253,126,11,.45)}}
 .rm-addbot:active{transform:translateY(3px);box-shadow:0 1px 0 #e2700a}
 @media (prefers-reduced-motion:reduce){.rm-addbot{animation:none}}
-.screen-ch-room .mp-slots:has(+ .rm-addbot:not([hidden])){flex:0 0 auto;margin-top:auto}   /* البطاقات والزر مجموعين فالوسط */
+/* البطاقات + Arqamox + «التالي» مجموعين فالوسط، بلا فراغ كبير قبل الزر */
+.screen-ch-room .mp-slots{flex:0 0 auto;margin-top:auto}
+.screen-ch-room .rm-addbot{margin-bottom:0}
+.screen-ch-room .cx-go{margin:calc(var(--h,150px) * .06 + 10px) 0 auto}
 
 /* ===== حساب الأستاذ ===== */
 /* الرئيسية */
@@ -2897,8 +2900,7 @@ window.App = (function () {
     cxPickUpTo: { ar: 'اختر جولة أو أكثر (حتى %)', fr: 'Choisis une manche ou plus (jusqu’à %)', en: 'Pick one round or more (up to %)' },
     cxWaitPlayers: { ar: 'ننتظر اللاعبين…', fr: 'On attend les joueurs…', en: 'Waiting for players…' },
     cxInvRoom: { ar: '% يدعوك إلى غرفة من # لاعبين', fr: '% t’invite dans une salle de # joueurs', en: '% invites you to a #-player room' },
-    cxStarCap: { ar: 'وصلت لنجوم اليوم من Arqamox، عد غدا لتربح المزيد', fr: 'Tu as eu toutes tes étoiles Arqamox du jour, reviens demain', en: 'You got all today\u2019s Arqamox stars, come back tomorrow' },
-    cxStarDone: { ar: 'ربحت نجوم هذه الجولة من قبل، جرّب جولة أخرى أو مستوى أصعب', fr: 'Étoiles déjà gagnées sur cette manche : essaie une autre manche ou un niveau plus dur', en: 'Stars already won on this round: try another round or a harder level' },
+    cxStarCap: { ar: 'بلغتَ الحد اليومي للنجوم ضد Arqamox وهو 10 نجوم. يمكنك ربح المزيد غدا، ولكن يمكنك اللعب مع Arqamox متى شئت', fr: 'Tu as atteint la limite du jour contre Arqamox : 10 étoiles. Tu pourras en gagner d\u2019autres demain, mais tu peux jouer contre Arqamox quand tu veux', en: 'You reached today\u2019s limit against Arqamox: 10 stars. You can win more tomorrow, but you can play Arqamox whenever you like' },
     cxBusy: { ar: '% يلعب الآن مع لاعبين آخرين', fr: '% joue déjà avec d’autres joueurs', en: '% is already playing with others' },
     cxRoomFull: { ar: 'الغرفة امتلأت أو بدأت المباراة', fr: 'La salle est pleine ou le match a commencé', en: 'The room is full or the match started' },
     cxQCount: { ar: 'عدد الأسئلة: %', fr: 'Questions : %', en: 'Questions: %' },
@@ -3043,7 +3045,7 @@ window.App = (function () {
     wlOk: { ar: 'رائع! 👍', fr: 'Super ! 👍', en: 'Great! 👍' },
   };
   App.lang = 'ar';
-  App.VERSION = '2.6.0';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
+  App.VERSION = '2.6.4';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
   App.t = function (key, lang) { const e = T[key]; return e ? (e[lang || App.lang] || e.ar) : key; };   // lang: لغة ثابتة (مادة بلغتها)
   /* لغة الواجهة التي اختارها اللاعب. App.lang قد تختلف عنها مؤقتا داخل شاشات مادة لغتها ثابتة (العربية، الفرنسية) */
   App.uiLang = 'ar';
@@ -5053,25 +5055,21 @@ window.App = (function () {
     },
     /* الترتيب: أعلى نقط، وعند التعادل الأسرع. اللي خرجو كيجيو فالآخر */
     rank(list) { return list.slice().sort((x, y) => (!!x.left - !!y.left) || (y.res ? y.res.pts : -1) - (x.res ? x.res.pts : -1) || (x.res ? x.res.time : 1e9) - (y.res ? y.res.time : 1e9)); },
-    /* نجوم الروبو ونفس التيليفون (باش ما تتجمعش النجوم بلا تعلم):
-       - مرة وحدة لكل جولة (وللروبو: لكل مستوى) — p.bsw[نوع|جولة] = 1
-       - سقف STAR_CAP نجمة فالنهار من هاد الجوج — p.bsd (النهار) و p.bsn (شحال تربح)
-       كترجع { stars, note }: note = 'done' (ديجا تربحات هاد الجولة) ولا 'cap' (وصل السقف ديال اليوم) */
+    /* نجوم الروبو (نفس التيليفون ما فيه نجوم):
+       - سقف STAR_CAP نجمة فالنهار ضد Arqamox — p.bsd (النهار) و p.bsn (شحال تربح)
+       كترجع { stars, note }: note = 'cap' (وصل السقف ديال اليوم) */
     STAR_CAP: 10,
     award(kind, key, n) {
       const p = App.duel.prof(); if (App.duel.isTeacher(p)) return { stars: 0 };
       const d = new Date(), day = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
       if (p.bsd !== day) { p.bsd = day; p.bsn = 0; }
-      const id = kind + '|' + key; p.bsw = p.bsw || {};
-      if (p.bsw[id]) return { stars: 0, note: 'done' };
+      delete p.bsw;   // القاعدة القديمة «مرة لكل تشكيلة» تحيدات: غير سقف النهار
       const left = App.duel.STAR_CAP - (p.bsn || 0); if (left <= 0) return { stars: 0, note: 'cap' };
-      const s = Math.min(n, left); p.bsw[id] = 1; p.bsn = (p.bsn || 0) + s; p.stars = (p.stars || 0) + s;
+      const s = Math.min(n, left); p.bsn = (p.bsn || 0) + s; p.stars = (p.stars || 0) + s;
       App.store.set('profile', p); return { stars: s, note: s < n ? 'cap' : null };
     },
     /* ضد Arqamox: الفوز = نجمة (سهل) · 2 (Plus) · 3 (Max) */
     applyBot(won, lv, key) { return won ? App.duel.award('b' + lv, key, { easy: 1, mid: 2, hard: 3 }[lv] || 1) : { stars: 0 }; },
-    /* نفس الهاتف: اللاعب الأول يحصل على نجمة إذا فاز (لا تتغير القوة) */
-    applyLocal(won, key) { return won ? App.duel.award('l', key, 1).stars : 0; }
   };
 })();
 
@@ -7718,8 +7716,8 @@ window.App = (function () {
   function results() {
     D.over = true; clearTimeout(D.timer); clearTimeout(D.bt); App.guard = null;
     const R = D.res.slice(), prm = D.prm, w = App.duel.winner(R[0], R[1]);
-    const bs = prm.bot ? App.duel.applyBot(w === 0, prm.bot, [].concat(prm.a).slice().sort().join('+')) : null;   // الروبو: 1 · 2 · 3 نجمات، مرة لكل تشكيلة جولات ولكل مستوى، وسقف فالنهار
-    const stars = prm.bot ? bs.stars : App.duel.applyLocal(w === 0, prm.a), starNote = bs && bs.note;
+    const bs = prm.bot ? App.duel.applyBot(w === 0, prm.bot, [].concat(prm.a).slice().sort().join('+')) : null;   // الروبو: 1 · 2 · 3 نجمات، وسقف 10 فالنهار
+    const stars = bs ? bs.stars : 0, starNote = bs && bs.note;   // نفس الهاتف: بلا نجوم
     let n = 3;   // عداد واحد على الشاشة كاملة: 3 2 1 ثم النتيجة
     D.el.querySelectorAll('.dl-over').forEach(o => { o.hidden = true; });
     document.querySelectorAll('.fx-combo').forEach(e => e.remove());   // ما يبقاش كومبو فوق العداد
@@ -7889,7 +7887,7 @@ window.App = (function () {
         el.innerHTML = '<div class="form-body">' + App.ui.head(t('cxResult'), false) +
           '<div class="rs-cw">' + card(prm, 0, won, F[0]) + line(0) + '</div>' +
           (!ranks && quit ? '<p class="cx-tie">🏆 ' + t('cxQuitWin').replace('%', esc(quit.n)) + '</p>' : !ranks && R[0].pts === R[1].pts ? '<p class="cx-tie">' + t('cxTieWon') + '</p>' : '') + ranks +
-          (bot && won && prm.starNote ? '<p class="cx-tie">' + t(prm.starNote === 'cap' ? 'cxStarCap' : 'cxStarDone') + '</p>' : '') +
+          (bot && won && prm.starNote ? '<p class="cx-tie">' + t('cxStarCap') + '</p>' : '') +
           (gain ? '<div class="cx-gain">' + (gain.stars ? '<span><img alt="" src="' + window.ASSETS.icStar + '">' + (gain.stars > 0 ? '+' : '') + gain.stars + '</span>' : '') +
             (gain.power != null ? '<span><img alt="" src="' + window.ASSETS['rank_' + App.rules.rankFace(gain.power)] + '">' + t('cxPower') + ' ' + gain.power + '</span>' : '') + '</div>' : '') +
           emoBar() + '<div class="cx-2 rs-acts"><button class="ui-btn rs-again">' + t('cxAgain') + '</button><button class="ui-btn2 cx-other">' + t(bot ? 'cxArena' : 'cxOther') + '</button>' +
