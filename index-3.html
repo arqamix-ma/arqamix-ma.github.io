@@ -3045,7 +3045,7 @@ window.App = (function () {
     wlOk: { ar: 'رائع! 👍', fr: 'Super ! 👍', en: 'Great! 👍' },
   };
   App.lang = 'ar';
-  App.VERSION = '2.6.4';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
+  App.VERSION = '2.6.5';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
   App.t = function (key, lang) { const e = T[key]; return e ? (e[lang || App.lang] || e.ar) : key; };   // lang: لغة ثابتة (مادة بلغتها)
   /* لغة الواجهة التي اختارها اللاعب. App.lang قد تختلف عنها مؤقتا داخل شاشات مادة لغتها ثابتة (العربية، الفرنسية) */
   App.uiLang = 'ar';
@@ -7872,7 +7872,9 @@ window.App = (function () {
         el.classList.add('rs-local');
         const half = k => '<div class="rs-half' + (k === 1 ? ' rot' : '') + '" data-p="' + k + '"><div class="rs-cw">' + card(prm, k, k === w, F[k]) + line(k) + '</div>' + emoBar('col') + '</div>';
         el.innerHTML = half(1) + '<div class="rs-mid"><button class="ui-btn2 rs-det-b">📋 ' + t('rsDetails') + '</button><button class="ui-btn rs-again">' + t('cxAgain') + '</button></div>' + half(0);
-        [0, 1].forEach(k => { const h = el.querySelector('.rs-half[data-p="' + k + '"]'); wireEmo(h.querySelector('.rs-emo'), e => bubble(h.querySelector('.rs-cw'), e)); });
+        /* الإيموجي كيمشي للاعب الآخر: كيطلع فوق البطاقة ديالو، مقلوب على حسابو */
+        const half_ = k => el.querySelector('.rs-half[data-p="' + k + '"]');
+        [0, 1].forEach(k => wireEmo(half_(k).querySelector('.rs-emo'), e => bubble(half_(1 - k).querySelector('.rs-cw'), e)));
         [0, 1].forEach(k => animate(el.querySelector('.rs-half[data-p="' + k + '"] .rs-card'), k === w));
         App.sound.win();
       } else {
