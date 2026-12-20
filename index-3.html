@@ -665,6 +665,8 @@ html[dir=rtl] .hm-subs .hm-sub:not(.brain) .hm-go::after{left:7px}
 .pl-c.ml-c.pk{background:#2fbf6b;box-shadow:0 0 0 3px #fff,0 0 0 6px #7fdca4,0 4px 0 #1d8a4a;pointer-events:none}
 .pl-c.ml-c.pk::after{content:'✔';position:absolute;top:4px;inset-inline-end:8px;font:900 16px/1 var(--font);color:#fff}
 .pl-c.ml-c{position:relative}
+/* ترتيب الأعداد: المضوية كتبقى خضرا، والرقم ديالها فالترتيب فالركن */
+.pl-c.od-c.pk::after{content:attr(data-n);top:4px;inset-inline-end:6px;min-width:20px;height:20px;border-radius:10px;background:#fff;color:#1d8a4a;font:900 13px/20px var(--font);text-align:center}
 .ml-rule{margin:6px auto 0;max-width:560px;padding:7px 12px;border-radius:14px;background:#fffbe8;border:2px solid #ffd23f;font:700 13.5px/1.5 var(--font);color:#5b4a12;text-align:center}
 .ml-rule b{color:#b36200}
 /* قطع الشعار في الخانات الفارغة + تجميعها آخر الجولة */
@@ -701,50 +703,11 @@ html[dir=rtl] .hm-subs .hm-sub:not(.brain) .hm-go::after{left:7px}
 @keyframes sn-shake{20%{translate:-7px 0}40%{translate:7px 0}60%{translate:-5px 0}80%{translate:5px 0}}
 
 /* ===== ترتيب الأعداد ===== */
-.pl-grid.od{display:flex;flex-direction:column;gap:12px;flex:1;min-height:0;justify-content:flex-start;padding-top:6px}
-.od-rows{display:flex;flex-direction:column;gap:8px}
-.od-row{padding:8px;border-radius:18px;background:#fff;box-shadow:0 3px 10px rgba(15,63,79,.08);border:3px solid var(--card-q)}
-.od-row.gb{border-color:#f7931e}
-.od-ask{display:block;text-align:center;font:800 16px var(--font);color:color-mix(in srgb,var(--card-q) 75%,#000);margin-bottom:6px;white-space:nowrap;overflow:hidden}
-.od-row.gb .od-ask{color:#d4700a}
-.od-slots{display:flex;align-items:center;justify-content:center;gap:3px}
-.od-slots em{font:800 18px var(--font);font-style:normal;color:#7a8e96;flex:none}
-.od-s{flex:1;min-width:0;height:46px;border-radius:12px;background:#eef5f8;border:2px dashed #b9d3dc;display:flex;align-items:center;justify-content:center;font:800 clamp(12px,3.6vw,17px)/1 var(--font);color:var(--ink);overflow:hidden}
-.od-s.on{background:#e3f6e8;border:2px solid #4cc75a;animation:od-in .35s cubic-bezier(.3,1.6,.5,1)}
-@keyframes od-in{from{transform:scale(.4)}}
-.od-cards{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:minmax(64px,110px);align-content:start;gap:12px;min-height:0;padding-top:8px}
-.pl-grid.od.dual .od-cards{grid-auto-rows:minmax(0,84px);grid-template-rows:repeat(4,minmax(0,84px));gap:10px;flex:1}
-.pl-grid.od.dual{gap:8px}
-.dual .od-row{padding:6px 6px 8px}
-.dual .od-ask{font-size:15px;margin-bottom:4px}
-.dual .od-c span{font-size:clamp(13px,4vw,22px)}
-.dual .od-c .of i:first-child{padding-bottom:1px;margin-bottom:1px}
-.dual .od-s{font-size:clamp(10px,3vw,15px)}
-.dual .od-slots em{font-size:14px}
-.od-c span{font-size:clamp(17px,5.4vw,30px)}
-.dual .od-c span{font-size:clamp(14px,4.4vw,24px)}
-.od-c.gb{background:linear-gradient(180deg,#ffb04d,#f7931e);box-shadow:0 5px 0 #c96f0c}
-.od-c.good{visibility:hidden}
-.od-c:disabled{cursor:default}
-.od-c span.of,.od-s span.of,.of{display:inline-flex;flex-direction:column;align-items:center;line-height:1;overflow:visible}
+.pl-c span.of,.of{display:inline-flex;flex-direction:column;align-items:center;line-height:1;overflow:visible}
 .of i{font-style:normal;padding:0 3px}
 .of i:first-child{border-bottom:2.5px solid currentColor;padding-bottom:2px;margin-bottom:2px}
-.od-s .of i:first-child{border-bottom-width:2px}
-.dual .od-s{height:40px}
 .pl-cls.two .cl-bks{grid-template-columns:repeat(2,1fr)}
 .pl-cls.two .cl-bk b{font-size:clamp(26px,8vw,36px)}
-.pl-grid.od .od-c{aspect-ratio:auto;height:100%;min-height:0}
-.pl-grid.od .od-cards{grid-auto-rows:var(--odh,clamp(52px,11vh,100px))}
-/* ترتيب الأعداد: بلا سطر الرسائل، الرسالة كتبان فإطار المطلوب */
-.pl.odm .pl-msg{display:none}
-.od-ask.bad{color:#d62f35!important}.od-ask.ok{color:#1f9e55!important}
-.od-slots.two{flex-direction:column;gap:6px}
-.od-line{display:flex;align-items:center;gap:3px;width:100%}
-.od-line em.gh{visibility:hidden}
-.od-s span{display:block;max-width:100%;overflow:hidden;white-space:nowrap}
-.od-slots.two .od-s{height:44px;font-size:19px}
-.pl-grid.od.dual .od-cards{grid-template-rows:repeat(4,var(--odh,clamp(40px,8vh,80px)));grid-auto-rows:auto}
-@media (max-height:700px){.pl-grid.od.dual .od-cards{gap:7px}.dual .od-s{height:32px}.dual .od-row{padding:4px 5px 6px}.dual .od-ask{font-size:13px;margin-bottom:2px}.pl-grid.od.dual{gap:5px}}
 /* سهم المطلوب: نفس الشكل، مايل بـ 45 درجة (من اليسار لليمين بحال الترتيب) */
 .od-ar{display:inline-block;width:.9em;height:1em;margin-inline-end:6px;vertical-align:-.12em;background:currentColor;
   clip-path:polygon(50% 0,100% 50%,68% 50%,68% 100%,32% 100%,32% 50%,0 50%)}
@@ -772,8 +735,8 @@ html[dir=rtl] .hm-subs .hm-sub:not(.brain) .hm-go::after{left:7px}
 /* الهواتف القصيرة: إطار السؤال أصغر */
 @media (max-height:640px){.pl-info{margin:0 0 6px;padding:4px 10px 6px;gap:3px}.pl-rd{font-size:11px;padding:1px 8px}.pl-full{font-size:15px;line-height:1.25}.pl-msg{min-height:18px;margin:4px 0 2px;font-size:14px}}
 @media (max-height:640px){.cl-bk small{display:none}.pl-cls{gap:6px;margin-top:0}.cl-deck{gap:5px}.cl-v{aspect-ratio:8/3}.cl-bk{padding:4px 6px 6px;gap:0}.cl-bk span{font-size:12px}.pl-cls.two .cl-bk b{font-size:22px;line-height:1.1}}
-.pl-c .un{font-size:1.3em;letter-spacing:.01em}
-.od-c .un,.od-s .un{font-size:1.25em}
+.pl-c .un{font-size:1.3em;letter-spacing:.02em;font-weight:500;text-shadow:none}   /* رموز الوحدات: خط رقيق، ماشي غليظ */
+.od-c .un{font-size:1.25em}
 .pl-c span sup{font-size:.62em;vertical-align:.75em;line-height:0;margin-inline-start:.04em}
 
 /* السلات من البنك: جمل طويلة ولا صور كيجيو 6 بطاقات كبار (2 فكل سطر) */
@@ -1635,6 +1598,26 @@ button.plc{cursor:pointer}
 .screen-ch-room .mp-slots{flex:0 0 auto;margin-top:auto}
 .screen-ch-room .rm-addbot{margin-bottom:0}
 .screen-ch-room .cx-go{margin:calc(var(--h,150px) * .06 + 10px) 0 auto}
+
+/* ===== الجولات الخاصة فالتحدي (اختر الأعداد · الترتيب · بناء الجمل): كيتلعبو بالطريقة ديالهم داخل اللوحة =====
+   نفس الشبكة ديال الجولات العادية (3 × 4)، السؤال برا اللوحة فوقها، والخانات الخاوية قطع الشعار */
+.sp-q{flex:none;display:flex;align-items:center;justify-content:center;min-height:36px;margin:0 4px 6px;padding:5px 12px;border-radius:14px;background:#fff;box-shadow:0 0 0 2.5px var(--c,#1FA3B3),0 3px 8px rgba(15,63,79,.12);box-sizing:border-box}
+.sp-q[hidden]{display:none}
+.sp-q span{display:flex;align-items:center;gap:6px;font:800 16px/1.25 var(--font);color:var(--ink);text-align:center}
+.dl-half .sp-q{margin:0 0 5px;min-height:32px}
+.dl-sp .sp-c{position:relative}
+.dl-sp .sp-c.good{background:linear-gradient(180deg,#7be3a0,#22B573);color:#fff;box-shadow:0 4px 0 #178a4a}
+.dl-sp .sp-c.good::after{content:'✔';position:absolute;top:3px;right:6px;font:900 13px var(--font);color:#fff}
+/* الترتيب: المضوية كتبقى خضرا بالرقم ديالها فالترتيب */
+.dl-sp .sp-c.on{background:linear-gradient(180deg,#7be3a0,#22B573);color:#fff;box-shadow:0 0 0 3px #fff,0 0 0 5px #7fdca4,0 4px 0 #178a4a}
+.dl-sp .sp-c.on::after{content:attr(data-n);position:absolute;top:3px;inset-inline-end:5px;min-width:18px;height:18px;border-radius:9px;background:#fff;color:#178a4a;font:900 12px/18px var(--font);text-align:center}
+.dl-sp .sp-c.bad{animation:sp-shk .4s}
+@keyframes sp-shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.dl-sp .sp-sn{grid-column:1/-1;align-self:center;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:4px 6px}
+.dl-sp .sp-sn i{min-width:42px;height:30px;padding:0 5px;border-bottom:3px solid #b9c9cd;font:800 16px/30px var(--font);font-style:normal;text-align:center;color:var(--ink)}
+.dl-sp .sp-sn i.f{border-color:#22B573}
+.dl-sp .sp-sn.ok i{color:#178a4a}
+@media (prefers-reduced-motion:reduce){.dl-sp .sp-c.bad{animation:none}}
 
 /* ===== حساب الأستاذ ===== */
 /* الرئيسية */
@@ -3045,7 +3028,7 @@ window.App = (function () {
     wlOk: { ar: 'رائع! 👍', fr: 'Super ! 👍', en: 'Great! 👍' },
   };
   App.lang = 'ar';
-  App.VERSION = '2.6.5';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
+  App.VERSION = '2.6.6';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
   App.t = function (key, lang) { const e = T[key]; return e ? (e[lang || App.lang] || e.ar) : key; };   // lang: لغة ثابتة (مادة بلغتها)
   /* لغة الواجهة التي اختارها اللاعب. App.lang قد تختلف عنها مؤقتا داخل شاشات مادة لغتها ثابتة (العربية، الفرنسية) */
   App.uiLang = 'ar';
@@ -4481,6 +4464,23 @@ window.App = (function () {
       ok: n => L(B(n) + ': رقم وحداته 0 ✔', B(n) + ' : unités 0 ✔', B(n) + ': units 0 ✔') }
   ];
   App.data.MLT_GOAL = 20;   // الجولة تنتهي بعد 20 إجابة صحيحة
+  /* لوحة «اختر الأعداد» ديال 12 عدد (مشتركة بين شاشة اللعب والتحدي): {cells, test, ask, ok, why, N?}
+     المضاعفات: القاعدة ثابتة (MLT) · القواسم: كل لوحة عندها عدد جديد (dvs) */
+  function mltNum(R, want, used) {
+    for (let k = 0; k < 5000; k++) {
+      const u = Math.random(), d = u < .42 ? 2 : u < .84 ? 3 : 4, n = Math.floor(Math.pow(10, d - 1) + Math.random() * (Math.pow(10, d) - Math.pow(10, d - 1)));
+      if (used.has(n) || R.test(n) !== want) continue;
+      if (!want && R.near && Math.random() < .55 && !R.near(n)) continue;
+      return n;
+    }
+    return want ? (R.test(12) ? 12 : 10) : 11;
+  }
+  App.data.setBoard = (sk, n, prev) => {
+    if (sk === 'dvs') return App.data.dvs.board(n, prev && prev.N);
+    const R = App.data.MLT[n - 1], used = new Set(), cells = [], nT = 4 + (Math.random() * 3 | 0);
+    for (let i = 0; i < 12; i++) { const x = mltNum(R, i < nT, used); used.add(x); cells.push(x); }
+    return { cells: App.rounds.shuffle(cells), test: R.test, ask: R.ask, ok: R.ok, why: R.why };
+  };
 })();
 
 /* ===== القواسم =====
@@ -4541,8 +4541,8 @@ window.App = (function () {
 })();
 
 /* ===== ترتيب الأعداد (math.ord) — 12 جولة من الأسهل إلى الأصعب =====
-   كل جولة: 5 لوحات. اللوحة: 6 بطاقات (أو 4+4 في الترتيب المزدوج) يرتبها التلميذ بالضغط.
-   داخل الجولة تتدرج اللوحات (k = 0…4): أعداد صغيرة ومتباعدة أولا، ثم أكبر وأقرب، والأخيرة فخاخ (أعداد متشابهة) لقياس الإتقان.
+   كل جولة: 3 لوحات (ORD_K = مستويات 0، 2، 4). اللوحة: 12 عددا يرتبها التلميذ بالضغط.
+   المستويات (k = 0…4): أعداد صغيرة ومتباعدة أولا، ثم أكبر وأقرب، والأخيرة فخاخ (أعداد متشابهة) لقياس الإتقان.
    المطلوب يتناوب بين التصاعدي والتنازلي، وتتناوب صيغه حتى يتعرف التلميذ على كل المصطلحات المدرسية. */
 (function () {
   const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
@@ -4590,7 +4590,7 @@ window.App = (function () {
     if (k === 1) return distinct(n, () => N(R(10000, 99999)));
     if (k === 2) return distinct(n, () => N(R(100000, 999999)));
     if (k === 3) { const P = R(100, 999) * 1000; return distinct(n, () => N(P + R(0, 999))); }
-    const digs = [R(1, 9)]; while (digs.length < 6) digs.push(R(0, 9));
+    const digs = [R(1, 9)]; while (digs.length < 6) { const d = R(0, 9); if (digs.indexOf(d) === -1) digs.push(d); }   // أرقام مختلفة: 12 عدد مختلف
     return distinct(n, () => { const d = shuf(digs.slice(1)); return N(+[digs[0]].concat(d).join('')); });
   }
   /* عشرية حول الجزء الصحيح c:
@@ -4611,14 +4611,14 @@ window.App = (function () {
   const decs = (k, n) => decSet(k, n, R(1, 9));
   // الكسور بنفس المقام: مقام صغير وبسوط متباعدة ← مقام أكبر ← كسور أكبر من 1 ← بسوط متتالية (قريبة جدا)
   function fracSameDen(k, n) {
-    const d = [R(7, 9), R(9, 12), R(10, 15), R(8, 12), R(15, 20)][k];
+    const d = [R(13, 15), R(14, 18), R(14, 20), R(13, 16), R(15, 20)][k];   // المقام كبير باش يكونو 12 كسر مختلف
     if (k === 3) return distinct(n, () => F(R(1, d + 6), d));
     if (k === 4) { const a = R(2, Math.max(2, d - n - 1)); return distinct(n, i => F(a + i, d)); }
     return distinct(n, () => F(R(1, d - 1), d));
   }
   // الكسور بنفس البسط: بسط 1 ← بسط 2 أو 3 ← مقامات متتالية (قريبة) ← مقام أصغر من البسط (أكبر من 1)
   function fracSameNum(k, n) {
-    if (k <= 1) return distinct(n, () => F(1, R(2, k ? 15 : 10)));
+    if (k <= 1) return distinct(n, () => F(1, R(2, k ? 20 : 15)));
     if (k === 2) { const a = R(2, 3); return distinct(n, () => F(a, R(a + 1, a + 12))); }
     const a = R(3, 6), d0 = k === 3 ? a + R(1, 4) : Math.max(2, a - 3);
     return distinct(n, i => F(a, d0 + i));
@@ -4631,7 +4631,7 @@ window.App = (function () {
   }
   // عشرية وكسور: متباعدة ← الفخاخ: عشري قريب جدا من كسر معروف (1/2 · 0,49 · 0,51 · 3/4 · 0,7 · 0,8)
   function mixDecFrac(k, n) {
-    if (k < 3) return distinct(n, i => { if (i % 2) { const f = pick(KNOWN.slice(0, 11)); return F(f[0], f[1]); } return Dv(frac(k < 2 ? 1 : 2)); });
+    if (k < 3) return distinct(n, i => { if (i % 2) { const f = pick(KNOWN.slice(0, 11)); return F(f[0], f[1]); } return Dv(frac(k < 2 && i < 6 ? 1 : 2)); });   // 12 عدد: من بعد 6 كتولي العشرية برقمين باش ما تتعاودش مع الكسور
     const fs = shuf(KNOWN.slice(0, 11)).slice(0, 3), L = [];
     fs.forEach(f => { const v = f[0] / f[1]; L.push(F(f[0], f[1]), Dv(v + (k === 3 ? .1 : .01)), Dv(Math.max(.001, v - (k === 3 ? .1 : .01)))); });
     return traps(n, L, () => Dv(frac(2)));
@@ -4649,7 +4649,7 @@ window.App = (function () {
     return traps(n, L, () => Dv(R(0, 2) + frac(2)));
   }
   const T3 = (ar, fr, en) => ({ ar, fr, en });
-  // gen(k, n) يرجع n عددا؛ dual: مجموعتان (تصاعدي وتنازلي) في نفس اللوحة
+  // gen(k, n) يرجع n عددا مختلفا
   App.data.ORD = [
     { name: T3('الأعداد حتى 100', 'Les nombres jusqu’à 100', 'Numbers up to 100'), gen: ints100 },
     { name: T3('الأعداد حتى 1000', 'Les nombres jusqu’à 1 000', 'Numbers up to 1,000'), gen: ints1000 },
@@ -4660,11 +4660,11 @@ window.App = (function () {
     { name: T3('أعداد صحيحة وعشرية', 'Entiers et décimaux', 'Whole and decimal numbers'), gen: mixIntDec },
     { name: T3('أعداد عشرية وكسور', 'Décimaux et fractions', 'Decimals and fractions'), gen: mixDecFrac },
     { name: T3('صحيحة وعشرية وكسور', 'Entiers, décimaux et fractions', 'Whole numbers, decimals and fractions'), gen: mixAll },
-    { name: T3('الترتيب المزدوج: أعداد صحيحة', 'Double rangement : entiers', 'Double ordering: whole numbers'), gen: ints1000, dual: true },
-    { name: T3('الترتيب المزدوج: أعداد عشرية', 'Double rangement : décimaux', 'Double ordering: decimals'), gen: decs, dual: true },
-    { name: T3('الترتيب المزدوج: مخلطة', 'Double rangement : mélangés', 'Double ordering: mixed'), gen: mixAll, dual: true }
+    { name: T3('مراجعة: الأعداد الصحيحة', 'Révision : entiers', 'Review: whole numbers'), gen: ints1000 },
+    { name: T3('مراجعة: الأعداد العشرية', 'Révision : décimaux', 'Review: decimals'), gen: decs },
+    { name: T3('مراجعة: أعداد مختلطة', 'Révision : nombres mélangés', 'Review: mixed numbers'), gen: mixAll }
   ];
-  App.data.ORD_BOARDS = 5;
+  App.data.ORD_K = [0, 2, 4];   // اللوحات الثلاث: سهلة، متوسطة، فخاخ
   /* صيغ المطلوب: تتناوب حتى يعرف التلميذ كل المصطلحات (asc = من الأصغر إلى الأكبر) */
   App.data.ORD_ASK = {
     asc: [T3('رتّب تصاعديا', 'Range dans l’ordre croissant', 'Put in ascending order'),
@@ -4691,6 +4691,9 @@ window.App = (function () {
        { ar: 'سنة', fr: 'année', en: 'year' }, { ar: 'عقد', fr: 'décennie', en: 'decade' }, { ar: 'قرن', fr: 'siècle', en: 'century' }].reverse()),
     TBL({ ar: 'رتّب وحدات قياس السعة', fr: 'Range les unités de capacité', en: 'Order the units of capacity' }, ['hL', 'daL', 'L', 'dL', 'cL', 'mL'])
   ];
+  /* مصدر جولة الترتيب: ترتيب الأعداد، ولا وحدات القياس 7–11 و17 (جداول UNT_ORD) */
+  const UNT_UO = { 7: 0, 8: 1, 9: 2, 10: 3, 17: 4, 11: 5 };
+  App.data.ordSrc = (sk, n) => sk === 'ord' ? App.data.ORD[n - 1] : sk === 'unt' && n in UNT_UO ? App.data.UNT_ORD[UNT_UO[n]] : null;
   App.data.ordHtml = (x, L) => {
     if (x.t === 'u') return '<b class="un">' + (typeof x.s === 'object' ? x.s[L] : x.s) + '</b>';
     if (x.t === 'f') return '<span class="of"><i>' + x.a + '</i><i>' + x.b + '</i></span>';
@@ -4757,7 +4760,65 @@ window.App = (function () {
     return false;
   }
   const parse = key => { const [sub, sk, n] = String(key || '').split('.'); return { sub, sk, n: +n }; };
-  const usable = key => { const k = parse(key); if (!App.data.subjects[k.sub]) return false; if (k.sub === 'fr' && k.sk === 'con' && k.n === 1) return false; if (['fsc', 'asc', 'mlt', 'dvs', 'ord'].indexOf(k.sk) !== -1) return false; return !!App.rounds.pairs(k.sub, k.sk, k.n); };
+  /* الجولات اللي عندها طريقة خاصة: كتتلعب فالتحدي بالطريقة ديالها (جولة بجولة)
+     set = اختر الأعداد (المضاعفات/القواسم) · ord = الترتيب · sn = بناء الجمل · cls = التصنيف فسلات (كيولي أزواج بالسلات) */
+  const BKL = { fgn: 'fgnc', fsp: 'fspc' }, CON_G = ['1er groupe', '2e groupe', '3e groupe'];
+  function kindOf(key) {
+    const k = parse(key);
+    if (k.sub === 'math' && (k.sk === 'mlt' || k.sk === 'dvs')) return 'set';
+    if (k.sub === 'math' && App.data.ordSrc(k.sk, k.n)) return 'ord';
+    if ((k.sub === 'fr' && k.sk === 'fsc') || (k.sub === 'ar' && k.sk === 'asc') || window.BANK[key + '.snt']) return 'sn';
+    if ((k.sub === 'fr' && BKL[k.sk] && window.BANK['fr.' + BKL[k.sk] + '.' + k.n]) || (k.sub === 'fr' && k.sk === 'con' && k.n === 1)) return 'cls';
+    return null;
+  }
+  /* أزواج الجولة: العادية من البنك، والتصنيف (le/la، un/des، مجموعات الأفعال) كيولي أزواج كيتلعبو بالسلات */
+  function pairsOf(key) {
+    const k = parse(key);
+    if (kindOf(key) === 'cls') {
+      if (k.sk === 'con') return (App.rounds.pairs('fr', 'con', 1) || []).map(o => Object.assign({}, o, { a: CON_G[o.a - 1] || String(o.a) }));
+      return window.BANK['fr.' + BKL[k.sk] + '.' + k.n].map((v, i) => ({ id: i, q: v[0], a: v[1], html: false, img: v[2] || null }));
+    }
+    return App.rounds.pairs(k.sub, k.sk, k.n);
+  }
+  const usable = key => { const k = parse(key); if (!App.data.subjects[k.sub]) return false; if (kindOf(key)) return true; return !!App.rounds.pairs(k.sub, k.sk, k.n); };
+  /* الجولات الخاصة: العناصر (كل عنصر = ضغطة صحيحة وحدة، كتتحسب بحال زوج). كيتولدو بالبذرة: نفس اللوحة عند الكل.
+     rd = معطيات الجولة (مشتركة بين العناصر ديالها) */
+  const SET_B = 2, ORD_B = 1, SN_N = 3;
+  const tx = v => v && typeof v === 'object' ? (v[App.lang] || v.ar || '') : String(v == null ? '' : v);
+  const ordTx = x => String(App.data.ordHtml(x, App.lang)).replace(/<\/i><i>/g, '/').replace(/<[^>]*>/g, '');
+  function special(key, t, r) {
+    const k = parse(key), kind = kindOf(key), R0 = Math.random; Math.random = r;   // المولدات كيخدمو بـ Math.random: كنبدلوه بالبذرة
+    try {
+      const out = [], rd = { kind, key, boards: [] };
+      if (kind === 'set') {
+        let prev = null;
+        for (let b = 0; b < SET_B; b++) {
+          const B = App.data.setBoard(k.sk, k.n, prev); prev = B;
+          rd.boards.push({ cells: B.cells, ok: B.cells.map(n => !!B.test(n)), ask: B.ask, why: B.why });
+          B.cells.forEach((n, i) => { if (B.test(n)) out.push({ t, sp: kind, rd, b, i, q: tx(B.ask), a: String(n) }); });
+        }
+      } else if (kind === 'ord') {
+        const R = App.data.ordSrc(k.sk, k.n), A = App.data.ORD_ASK;
+        for (let b = 0; b < ORD_B; b++) {
+          const dir = (b + (r() * 2 | 0)) % 2 ? 'desc' : 'asc', xs = R.gen(2, 12).slice(0, 12), term = A[dir][(r() * A[dir].length) | 0];
+          const want = xs.slice().sort((p, q) => dir === 'asc' ? p.v - q.v : q.v - p.v);
+          // 12 عدد (وحدات القياس: 6، والباقي قطع الشعار)
+          rd.boards.push({ dir, term, cards: xs, want, lay: App.rounds.shuffle(xs.map((_, i) => i).concat(Array(Math.max(0, 12 - xs.length)).fill(-1))) });
+          want.forEach((x, i) => out.push({ t, sp: kind, rd, b, i, q: tx(term), a: ordTx(x) }));
+        }
+      } else if (kind === 'sn') {
+        const AR = k.sub !== 'fr', P = App.data.SENT_PROPER, SRC = window.BANK[key + '.snt'];
+        const low = (w, i) => !AR && i === 0 && P.indexOf(w) === -1 ? w.charAt(0).toLowerCase() + w.slice(1) : w;
+        const L0 = (SRC || (AR ? App.data.SENT_AR : App.data.SENT)[k.n - 1]).map(([f, a], i) => ({ id: i, w: f.split(' ').map(low), a }));
+        // المحتوى الجديد: الجملة وأختها (بنفس الكلمات وحركات أخرى) كيبقاو مع بعض
+        const S = SRC ? App.rounds.shuffle(Array.from({ length: Math.ceil(L0.length / 2) }, (_, j) => L0.slice(j * 2, j * 2 + 2))).slice(0, 2).flat() : App.rounds.shuffle(L0).slice(0, SN_N);
+        rd.ar = AR; rd.src = !!SRC; rd.S = S;
+        S.forEach((x, si) => x.w.forEach((w, i) => out.push({ t, sp: kind, rd, b: si, i, q: x.a, a: w })));
+      }
+      out.forEach((o, ix) => { o.ix = ix; });
+      return out;
+    } finally { Math.random = R0; }
+  }
   const SUBIMG = { math: 'subMath', fr: 'subFr', ar: 'subAr', sci: 'subSci', soc: 'subSoc', isl: 'subIsl' };
   const CODE_CH = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
@@ -4770,7 +4831,7 @@ window.App = (function () {
     clearTimeout(box._nr); box._nr = setTimeout(() => box.classList.remove('nr'), 700 + K.length * 55);
   }
   App.duel = {
-    drop, hit,
+    drop, hit, kindOf,
     CARDS, parse, rng,
     prof() { return App.store.get('profile') || {}; },
     isTeacher(p) { return (p || App.duel.prof()).role === 'teacher'; },
@@ -4831,14 +4892,21 @@ window.App = (function () {
       const lists = keys.map((k, t) => {
         const x = parse(k), L = [];
         // المطابقة كتكون بنص الجواب، فجوج أسئلة بنفس الجواب (3+4 و5+2) كيتلعبو بجوج. كنحيدو غير السؤال المكرر بالضبط
-        (App.rounds.pairs(x.sub, x.sk, x.n) || []).forEach(o => { const id = (o.img || o.q) + '|' + o.a; if (!seen.has(id)) { seen.add(id); L.push(Object.assign({}, o, { t })); } });
+        if (kindOf(k) && kindOf(k) !== 'cls') { const S = special(k, t, r); S.fixed = 1; return S; }   // جولة خاصة: كتتلعب كاملة
+        (pairsOf(k) || []).forEach(o => { const id = (o.img || o.q) + '|' + o.a; if (!seen.has(id)) { seen.add(id); L.push(Object.assign({}, o, { t })); } });
+        if (kindOf(k) === 'cls') {   // التصنيف: كنتناوبو بين السلات، باش ملي كيتقطع النصيب تبقى كاع السلات (le/la، 1er/2e/3e groupe)
+          const G = {}; shuf(L, r).forEach(o => { (G[o.a] = G[o.a] || []).push(o); delete o.f; });
+          const gs = Object.values(G), out = []; for (let i = 0; out.length < L.length; i++) gs.forEach(g => { if (g[i]) out.push(g[i]); });
+          return out;
+        }
         return App.rounds.famShuffle(L, r);
       });
-      const q = lists.map(() => 0), MAX = Array.isArray(a) && seed ? seed : App.duel.maxQ(keys.length);
-      for (let n = 0, more = true; n < MAX && more;) {
+      const q = lists.map(L => L.fixed ? L.length : 0), MAX = Array.isArray(a) && seed ? seed : App.duel.maxQ(keys.length);
+      for (let n = q.reduce((x, y) => x + y, 0), more = true; n < MAX && more;) {
         more = false;
-        lists.forEach((L, i) => { if (n < MAX && q[i] < L.length) { q[i]++; n++; more = true; } });
+        lists.forEach((L, i) => { if (!L.fixed && n < MAX && q[i] < L.length) { q[i]++; n++; more = true; } });
       }
+      lists.forEach((L, i) => { if (!L.fixed && !q[i] && L.length) q[i] = Math.min(L.length, 6); });   // كل موضوع عندو نصيب
       lists.forEach((L, i) => L.slice(0, q[i]).forEach(o => all.push(o)));
       return App.rounds.famShuffle(all, r).map((o, i) => Object.assign(o, { id: i }));   // العائلات كيبقاو مجموعين
     },
@@ -4871,7 +4939,10 @@ window.App = (function () {
     /* opt.seq = [t، t، ...]: «جولة بجولة» (التحدي): اللوحة فيها غير جولة وحدة، وملي كتسالي كتجي اللي موراها
        (opt.onRound(t, i) كيبدل السؤال فوق). بلا seq: المواضيع مخلطين فنفس اللوحة (نفس التيليفون) */
     Board(box, pairs, opt) {
-      const SEQ = opt.seq && opt.seq.length ? opt.seq.filter(t => pairs.some(o => (o.t || 0) === t)) : null;
+      const SPK = {}; pairs.forEach(o => { if (o.sp) SPK[o.t || 0] = o.sp; });
+      // جولة خاصة فالماتش (حتى فنفس التيليفون): اللعب جولة بجولة، والجولة الخاصة كتتلعب بالطريقة ديالها
+      const SEQ0 = opt.seq && opt.seq.length ? opt.seq : Object.keys(SPK).length ? [...new Set(pairs.map(o => o.t || 0))].sort((x, y) => x - y) : null;
+      const SEQ = SEQ0 ? SEQ0.filter(t => pairs.some(o => (o.t || 0) === t)) : null;
       const K = Math.max(1, ...pairs.map(o => (o.t || 0) + 1)), NP = !SEQ && K >= 4 ? 8 : PAIRS, COLS = NP === 8 ? 4 : 3;
       // الجولات ديال السلات
       const byT = {}; pairs.forEach(o => { (byT[o.t || 0] = byT[o.t || 0] || []).push(String(o.a)); });
@@ -4915,17 +4986,139 @@ window.App = (function () {
         }
       }
       const grid = () => { box.classList.add('dl-grid'); box.classList.toggle('g4', NP === 8); box.classList.toggle('bk', BK.length > 0); box.style.gridTemplateRows = 'repeat(' + rows() + ',minmax(0,1fr))'; };
-      fill(null); grid();
+      // الدخول لجولة: العادية كتعمر البطاقات، والخاصة كتبدا المحرك ديالها
+      function enter() { if (SEQ && SPK[curT()]) spEnter(); else { s.sp = null; spQ(null); box.classList.remove('dl-sp', 'sp-set', 'sp-ord', 'sp-sn'); baskets(); fill(null); grid(); } }
+      if (SEQ) enter(); else { fill(null); grid(); }
       if (SEQ && opt.onRound) opt.onRound(curT(), 0);
       /* جولة بجولة: ملي تخوا اللوحة والجولة سالات، كتجي الجولة الجاية (السؤال كيتبدل والبطاقات كيطيحو) */
-      function nextRound() {
+      function nextRound(live) {
         if (!SEQ || s.C.some(Boolean)) return false;
         while (ri < SEQ.length - 1) { ri++; if (s.pool.some(o => o.t === curT())) break; }
         if (!s.pool.some(o => o.t === curT())) return false;
-        baskets(); fill(null); grid(); if (opt.onRound) opt.onRound(curT(), ri);
+        enter(); if (opt.onRound) opt.onRound(curT(), ri);
+        if (live) render();
         App.duel.drop(box);
         return true;
       }
+      /* ===== الجولات الخاصة (بالطريقة ديالها) =====
+         كل ضغطة صحيحة = عنصر (بحال زوج): نفس النقط (السرعة، 3 متتابعين +3، الخطأ −2) ونفس العداد */
+      const L_ = () => App.lang, tx_ = v => v && typeof v === 'object' ? (v[App.lang] || v.ar || '') : String(v == null ? '' : v);
+      function spEnter() {
+        const t = curT(), items = s.pool.filter(o => o.t === t).sort((x, y) => x.ix - y.ix);
+        s.pool = s.pool.filter(o => o.t !== t);
+        const R = items[0].rd, rd = Object.assign({}, R, { boards: R.boards.map(B => Object.assign({}, B, { cells: B.cells && B.cells.slice(), ok: B.ok && B.ok.slice(), lay: B.lay && B.lay.slice() })) });   // نسخة لكل لوحة (العاصفة كتبدل الأماكن)
+        s.sp = { kind: rd.kind, rd, items, b: 0, pk: {}, pos: 0, cells: null, cur: 0 };
+        s.C = Array(NC).fill(null);
+        // نفس الشبكة ديال الجولات العادية (3 × 4): البطاقات بنفس القد، والخانات الخاوية قطع الشعار
+        box.classList.remove('g4', 'bk'); box.classList.add('dl-grid'); box.style.gridTemplateRows = 'repeat(4,minmax(0,1fr))';
+        box.className = box.className.replace(/\bsp-\w+/g, '').trim(); box.classList.add('dl-sp', 'sp-' + rd.kind);
+        if (rd.kind === 'sn') snLoad(true);
+      }
+      /* السؤال ديال الجولة الخاصة: برا اللوحة، فوقها */
+      function qHost() { return box.closest('.brd, .dl-frame'); }
+      function spQ(html, big) {
+        const h = qHost(); if (!h || !h.parentNode) return;
+        let q = h.previousElementSibling; if (!q || !q.classList.contains('sp-q')) { q = document.createElement('div'); q.className = 'sp-q'; h.parentNode.insertBefore(q, h); }
+        q.hidden = html == null; if (html != null && q._h !== html) { q._h = html; q.innerHTML = '<span>' + html + '</span>'; App.ui.fit(q.firstChild, big ? 30 : 17, 10); }
+      }
+      const empty = '<div class="pl-c empty"></div>';
+      const ck = i => ((((i / 3) | 0) + i % 3) % 2 ? 'a' : 'q');   // الداما
+      const spErr = (q, w, c) => { if (s.errs.length < 40) s.errs.push({ q: tx_(q), w: String(w).slice(0, 120), c: String(c) }); };
+      function spGood(btns, after) {
+        s.ok++; s.done++;
+        if (hit(s, Date.now() - s.lt)) App.sound.combo(); else App.sound.ok();
+        s.lt = Date.now(); if (opt.onPair) opt.onPair(s);
+        App.fx.good(btns, box, 0, s.run, true);
+        if (after) after();
+      }
+      function spBad(btn, q, w, c) {
+        s.bad++; s.run = 0; s.pts = Math.max(0, s.pts - 2); App.sound.bad(); spErr(q, w, c);
+        if (opt.onPair) opt.onPair(s);
+        btn.classList.remove('bad'); void btn.offsetWidth; btn.classList.add('bad'); App.fx.bad([btn], box, true);
+        setTimeout(() => btn.classList.remove('bad'), 420);
+      }
+      // اللوحة الجاية فنفس الجولة، ولا الجولة الجاية، ولا النهاية
+      function spNext(moreBoard) {
+        s.lock = true;
+        setTimeout(() => {
+          if (s.fin) return;
+          if (s.done >= s.total) return end();
+          if (moreBoard()) { render(); App.duel.drop(box); }
+          else { s.sp = null; if (!nextRound(true)) return end(); }
+          s.lock = false; s.lt = Date.now();
+        }, 520);
+      }
+      // اختر الأعداد: 12 عدد، كتضغط على كاع اللي كيحققو المطلوب
+      function setRender() {
+        const P = s.sp, B = P.rd.boards[P.b];
+        spQ(esc(tx_(B.ask)));
+        box.innerHTML = B.cells.map((n, i) => '<button class="pl-c ' + ck(i) + ' sp-c' + (P.pk[i] ? ' good' : '') + '" data-i="' + i + '"' + (P.pk[i] ? ' disabled' : '') + '><span dir="ltr">' + n + '</span></button>').join('');
+        box.querySelectorAll('.sp-c').forEach(b => { b.addEventListener('pointerdown', e => { e.preventDefault(); setTap(+b.dataset.i, b); }); App.ui.fit(b.firstChild, Math.min(31, Math.max(15, Math.round(b.clientHeight * .36))), 10); });
+      }
+      function setTap(i, b) {
+        if (s.lock || s.frozen || s.fin) return; const P = s.sp, B = P.rd.boards[P.b]; if (P.pk[i]) return;
+        if (B.ok[i]) {
+          P.pk[i] = 1; b.classList.add('good'); b.disabled = true;
+          spGood([b], () => { if (B.ok.every((v, j) => !v || P.pk[j])) spNext(() => { if (P.b + 1 >= P.rd.boards.length) return false; P.b++; P.pk = {}; return true; }); });
+        } else spBad(b, B.ask, B.cells[i], B.cells.filter((n, j) => B.ok[j] && !P.pk[j]).join(' · '));
+      }
+      // الترتيب: 6 بطاقات، كتضغط على الموالي، وكيدخل لخانتو
+      /* الترتيب: 12 بطاقة. كيضغط بالترتيب، والصحيحة كتبقى مضوية بالرقم ديالها. الغلط: كاع الضو كيتطفا وكيعاود من اللول.
+         النقط غير على العدد الجديد (max): اللي سبق ضوّاهم قبل الغلط ما كيتحسبوش مرة أخرى */
+      function ordRender() {
+        const P = s.sp, B = P.rd.boards[P.b];
+        spQ('<i class="od-ar ' + B.dir + '"></i>' + esc(tx_(B.term)));
+        box.innerHTML = B.lay.map((ci, i) => ci < 0 ? empty : '<button class="pl-c ' + ck(i) + ' sp-c' + (P.pk[ci] ? ' on' : '') + '" data-i="' + ci + '"' + (P.pk[ci] ? ' data-n="' + P.pk[ci] + '"' : '') + '><span dir="ltr">' + App.data.ordHtml(B.cards[ci], L_()) + '</span></button>').join('');
+        box.querySelectorAll('.sp-c').forEach(b => { b.addEventListener('pointerdown', e => { e.preventDefault(); ordTap(+b.dataset.i, b); }); App.ui.fit(b.firstChild, Math.min(31, Math.max(15, Math.round(b.clientHeight * .36))), 10); });
+        App.mosaic.paint(box);
+      }
+      function ordTap(i, b) {
+        if (s.lock || s.frozen || s.fin) return; const P = s.sp, B = P.rd.boards[P.b]; if (P.pk[i]) return;
+        const x = B.cards[i], want = B.want[P.pos];
+        if (Math.abs(x.v - want.v) < 1e-9) {
+          P.pk[i] = ++P.pos; b.classList.add('on'); b.dataset.n = P.pos;
+          const fin = () => { if (P.pos >= B.want.length) spNext(() => { if (P.b + 1 >= P.rd.boards.length) return false; P.b++; P.pk = {}; P.pos = 0; P.max = 0; return true; }); };
+          if (P.pos > (P.max || 0)) { P.max = P.pos; spGood([b], fin); }   // عدد جديد
+          else { App.sound.sel(); s.lt = Date.now(); fin(); }   // كيعاود من بعد الغلط: بلا نقط
+        } else {
+          spBad(b, B.term, ordTx(x), ordTx(want));
+          s.lock = true; setTimeout(() => { if (s.fin || !s.sp) return; P.pk = {}; P.pos = 0; s.lock = false; render(); }, 450);   // كاع الضو كيتطفا
+        }
+      }
+      // بناء الجمل: معنى الجملة وخانات الكلمات فوق، والكلمات مخلطة تحت (كلمات جمل أخرى معاها)
+      const capW = w => s.sp.rd.ar ? w : w.charAt(0).toUpperCase() + w.slice(1);
+      function snLoad(first) {   // الكلمات: الجملة الحالية + اللي موراها حتى 9 خانات
+        const P = s.sp, S = P.rd.S, words = [];
+        for (let k = P.cur; k < S.length && words.length + S[k].w.length <= 9; k++) S[k].w.forEach((w, j) => words.push({ w, s: k, j }));
+        if (!words.length || words[0].s !== P.cur) S[P.cur].w.forEach((w, j) => words.push({ w, s: P.cur, j }));
+        // نفس الترتيب عند الكل: الخلط بالرقم ديال الجملة (ماشي عشوائي)، و9 خانات: الكلمات والباقي قطع الشعار
+        const W = words.map((o, k) => Object.assign(o, { o: ((k * 7 + P.cur * 3) % 11) + k / 100 })).sort((x, y) => x.o - y.o);
+        const pos = [...Array(9).keys()].sort((x, y) => ((x * 5 + P.cur) % 9) - ((y * 5 + P.cur) % 9));
+        P.cells = Array(9).fill(null); W.slice(0, 9).forEach((o, k) => { P.cells[pos[k]] = o; });
+        P.pos = 0;
+      }
+      function snRender() {
+        const P = s.sp, c = P.rd.S[P.cur], AR = P.rd.ar;
+        spQ(esc(c.a), [...c.a].length <= 4);   // المعنى إيموجي (بناء الجمل بالعربية): كبير
+        box.innerHTML = '<div class="sp-sn" dir="' + (AR ? 'rtl' : 'ltr') + '">' + c.w.map((w, k) => '<i class="' + (k < P.pos ? 'f' : '') + '">' + (k < P.pos ? esc((k === 0 ? capW(w) : w) + (k === c.w.length - 1 && !AR ? '.' : '')) : '') + '</i>').join('') + '</div>' +
+          P.cells.map((o, i) => !o || o.u ? empty : '<button class="pl-c ' + ck(i) + ' sp-c" data-i="' + i + '"><span dir="' + (AR ? 'rtl' : 'ltr') + '">' + esc(o.w) + '</span></button>').join('');
+        box.querySelectorAll('.sp-c').forEach(b => { b.addEventListener('pointerdown', e => { e.preventDefault(); snTap(+b.dataset.i, b); }); App.ui.fit(b.firstChild, Math.min(24, Math.max(12, Math.round(b.clientHeight * .3))), 10); });
+        App.mosaic.paint(box);
+      }
+      function snTap(i, b) {
+        if (s.lock || s.frozen || s.fin) return; const P = s.sp, c = P.rd.S[P.cur], o = P.cells[i]; if (!o || o.u) return;
+        if (o.w === c.w[P.pos]) {
+          o.u = 1; P.pos++;
+          spGood([b], () => {
+            render();
+            if (P.pos >= c.w.length) {
+              box.querySelector('.sp-sn').classList.add('ok');
+              spNext(() => { if (P.cur + 1 >= P.rd.S.length) return false; P.cur++; snLoad(); return true; });
+            }
+          });
+        } else spBad(b, c.a, o.w, c.w[P.pos]);
+      }
+      const spRender = () => ({ set: setRender, ord: ordRender, sn: snRender })[s.sp.kind]();
       function card(i, c) {
         if (!c) return '<div class="pl-c empty"></div>';
         const k = c.k, o = c.o;
@@ -4948,6 +5141,7 @@ window.App = (function () {
         return '<button class="' + cl + '" data-k="b" data-i="' + i + '"><span' + dir + '>' + esc(raw) + '</span></button>';
       }
       function render() {
+        if (s.sp) return spRender();
         box.innerHTML = s.C.map((c, i) => card(i, c)).join('') + (BK.length ? '<div class="dl-bkrow n' + BK.length + '">' + BK.map((_, j) => bkCard(j)).join('') + '</div>' : '');
         App.mosaic.paint(box);   // الخانات الفارغة: قطع من شعار اللعبة
         box.querySelectorAll('.pl-c[data-k]').forEach(b => {
@@ -5020,6 +5214,7 @@ window.App = (function () {
       }
       function end() {
         s.fin = true;
+        if (s.sp) { s.sp = null; spQ(null); s.C = Array(NC).fill(null); box.classList.remove('dl-sp', 'sp-set', 'sp-ord', 'sp-sn'); grid(); render(); }   // الجولة الخاصة: الخانات كيوليو قطع الشعار
         const r = { pts: s.pts, ok: s.ok, bad: s.bad, sp: s.sp || [0, 0, 0, 0], cb: s.cb || 0, total: s.total, time: Math.max(1, Math.round((Date.now() - s.t0) / 1000)), at: Date.now(), errs: s.errs };
         const row = box.querySelector('.dl-bkrow'); if (row) row.remove();   // السلات كيمشيو، والقطع كتجمع الشعار
         App.mosaic.assemble(box, () => { if (box.isConnected) opt.onDone(r); });   // الاحتفال داخل اللوحة، والنتيجة (الوقت محسوب ديجا) من بعد
@@ -5036,7 +5231,17 @@ window.App = (function () {
         /* النتيجة ديال دابا (ملي الخصم كيخرج وسط الماتش) */
         result() { return { pts: s.pts, ok: s.ok, bad: s.bad, sp: s.sp || [0, 0, 0, 0], cb: s.cb || 0, total: s.total, time: Math.max(1, Math.round((Date.now() - (s.t0 || Date.now())) / 1000)), at: Date.now(), errs: s.errs }; },
         /* العاصفة: كل البطاقات تتبدل أماكنها مع حركة (لا يغير الأزواج ولا النقط) */
-        shuffle() { if (s.fin || s.mark) return; const old = snap(); s.sel = null; mix(); render(); flip(old); }
+        shuffle() {
+          if (s.fin || s.mark) return;
+          if (s.sp) {   // الجولة الخاصة: البطاقات اللي باقيين كيتبدلو أماكنهم
+            const P = s.sp, B = P.rd.boards[P.b], perm = arr => { const ix = arr.map((_, i) => i), sh = App.rounds.shuffle(ix.slice()); return sh; };
+            if (P.kind === 'sn') P.cells = App.rounds.shuffle(P.cells.slice());
+            else if (P.kind === 'ord') B.lay = App.rounds.shuffle(B.lay.slice());
+            else { const sh = perm(B.cells), np = {}; B.cells = sh.map(i => B.cells[i]); B.ok = sh.map(i => B.ok[i]); sh.forEach((i, k) => { if (P.pk[i]) np[k] = 1; }); P.pk = np; }
+            render(); return;
+          }
+          const old = snap(); s.sel = null; mix(); render(); flip(old);
+        }
       };
     },
     /* النجوم والقوة فكل غرفة (2 حتى 4): الأول كياخد نجمة من عند كل واحد عندو نجوم، والآخرين كينقص ليهم نجمة
@@ -5134,9 +5339,10 @@ window.App = (function () {
     if (!room || !room.p || !room.p[S.uid]) { if (App.net.onRoom) App.net.onRoom(null); if (App.net.onOpp) App.net.onOpp({ left: true, all: true }); return; }
     const live = room.start && room.start.live;
     // شاشة المواضيع: اللي ما اختارش فـ 60 ثانية + 10 (سد التطبيق ولا طاح الإنترنت) كيتحسب خارج، باش الماتش ما يبقاش واقف
-    if (S.uid === leader(room) && room.phase === 'pick' && !live) {
-      clearTimeout(S.pkT); const late = (room.pickAt || 0) + 70000 - Date.now();
-      S.pkT = setTimeout(() => { const r = S.room; if (!r || r.phase !== 'pick' || S.uid !== leader(r)) return; const o = {}; present(r).forEach(u => { if (!r.p[u].pick) o['p.' + u + '.on'] = false; }); if (Object.keys(o).length) write(o).catch(() => {}); }, Math.max(0, late));
+    // صاحب الغرفة فـ 70 ثانية، والآخرين فـ 80 (إلا تيليفون صاحب الغرفة فالخلفية)
+    if (room.phase === 'pick' && !live && room.p[S.uid].on !== false) {
+      clearTimeout(S.pkT); const late = (room.pickAt || 0) + (S.uid === leader(room) ? 70000 : 80000) - Date.now();
+      S.pkT = setTimeout(() => { const r = S.room; if (!r || r.phase !== 'pick' || (r.start && r.start.live)) return; const o = {}; present(r).forEach(u => { if (!r.p[u].pick) o['p.' + u + '.on'] = false; }); if (Object.keys(o).length) write(o).catch(() => {}); }, Math.max(0, late));
     }
     if (live && room.start.id !== S.lastStart) { S.lastStart = room.start.id; App.go('duel-online', { start: room.start }); return; }
     if (App.net.onOpp) present(room).concat((room.uids || []).filter(u => room.p[u] && room.p[u].on === false)).forEach(u => {
@@ -5166,7 +5372,19 @@ window.App = (function () {
     opp() { return App.net.others()[0] || null; },
     isLeader() { return !!S.room && leader(S.room) === S.uid; },
     canStart() { return !!S.room && canStart(S.room); },
-    startNow() { if (S.room && App.net.isLeader() && canStart(S.room)) return launch(S.room); return Promise.resolve(); },
+    /* إطلاق الماتش: صاحب الغرفة ديريكت، والآخرين من بعد شوية (force) إلا التيليفون ديالو مسدود ولا فالخلفية.
+       فـ transaction: غير مرة وحدة، وغير إلا الكل مازال مستعدين فالسيرفر */
+    async startNow(force) {
+      if (!S.room || !canStart(S.room) || !(force || App.net.isLeader())) return false;
+      const { db } = await fb(), rr = db.collection(ROOMS).doc(S.code);
+      return db.runTransaction(async tx => {
+        const d = await tx.get(rr); if (!d.exists) return false;
+        const r = d.data(); if (r.phase !== 'pick' || (r.start && r.start.live) || !canStart(r)) return false;
+        const order = present(r);
+        tx.update(rr, { phase: 'play', start: { id: Date.now(), seed: Math.random() * 2147483647 | 0, r: Math.random(), keys: order.map(u => r.p[u].pick), order, live: true } });
+        return true;
+      }).catch(() => false);
+    },
     /* متصل: يظهر لزملاء قسمه ويستقبل الدعوات */
     async online(on) {
       if (on === S.on) return; S.on = on;
@@ -6582,10 +6800,9 @@ window.App = (function () {
       const BK = window.BANK['fr.' + prm.sk + 'c.' + prm.n];
       if (prm.sub === 'fr' && BK) { App.guard = leave => confirmLeave(leave); return startClassify(el, prm, null, BK); }
       if (prm.sub === 'math' && (prm.sk === 'mlt' || prm.sk === 'dvs')) { App.guard = leave => confirmLeave(leave); return startMultiples(el, prm); }
-      if (prm.sub === 'math' && prm.sk === 'ord') { App.guard = leave => confirmLeave(leave); return startOrder(el, prm); }
-      // وحدات القياس 7–11: ترتيب الجداول بنفس محرك الترتيب
-      const UO = { 7: 0, 8: 1, 9: 2, 10: 3, 17: 4, 11: 5 };   // أرقام جولات الترتيب ← جداول UNT_ORD
-      if (prm.sub === 'math' && prm.sk === 'unt' && prm.n in UO) { App.guard = leave => confirmLeave(leave); return startOrder(el, prm, App.data.UNT_ORD[UO[prm.n]]); }
+      // ترتيب الأعداد، ووحدات القياس 7–11 و17 (ترتيب الجداول بنفس المحرك)
+      const OS = prm.sub === 'math' && App.data.ordSrc(prm.sk, prm.n);
+      if (OS) { App.guard = leave => confirmLeave(leave); return startOrder(el, prm, OS); }
       if (!all) { $('.pl-msg').textContent = t('playSoon'); $('.pl-bar').hidden = true; return; }
 
       // قبل مغادرة جولة لم تنته: نافذة «هل أنت متأكد؟» (تابع اللعب / خروج)
@@ -6611,15 +6828,10 @@ window.App = (function () {
   // نضع اللوحة في وسط الشاشة إن لم تغطِّ الرأس، وإلا تبقى تحته
   // اللوحة في وسط المساحة بين الرأس وشريط الأزرار السفلي
   function center() {
-    // ترتيب الأعداد: سطر الرسائل مخفي (الرسالة كتبان فإطار المطلوب)، فاللوحة كتبدا مباشرة تحت العداد
     // البطاقات كتبدا تحت العداد مباشرة (العداد لاصق بيها)
     const m = st.el.querySelector('.pl-bar'), g = st.el.querySelector('.pl-grid'), top = (m.offsetParent ? m : st.el.querySelector('.pl-top')).getBoundingClientRect().bottom + 6;
     const bar = document.getElementById('abar'), bottom = bar ? bar.getBoundingClientRect().top - 8 : innerHeight - 10;
     g.style.width = ''; g.style.removeProperty('--car');
-    if (g.classList.contains('od')) {   // ترتيب الأعداد: اللوحة كتعمر المساحة حتى للشريط، والبطاقات كتاخد العلو اللي بقا (بلا ما تفوت 80)
-      g.classList.add('mid'); g.style.top = top + 'px'; g.style.height = Math.max(200, bottom - top) + 'px';
-      odSize(); return;
-    }
     let h = g.getBoundingClientRect().height;
     // الشاشات الطويلة: البطاقات تطول (حتى 0.9 من عرضها) لتملأ المساحة بدل فراغ كبير تحت اللوحة
     const cs = g.querySelectorAll(':scope > .pl-c'), rows = Math.ceil(cs.length / 3), gap = parseFloat(getComputedStyle(g).rowGap) || 10;
@@ -6918,22 +7130,7 @@ window.App = (function () {
      ملي يلقى جميع الصحاح: اللوحة كاملة كتمشي وكتجي لوحة جديدة (+5 إلا كملها بلا غلط). الجولة = 4 لوحات.
      المضاعفات: القاعدة ثابتة (App.data.MLT) · القواسم: كل لوحة عندها عدد جديد (App.data.dvs) */
   const SET_BOARDS = 4;
-  function mltNum(R, want, used) {
-    for (let k = 0; k < 5000; k++) {
-      const u = Math.random(), d = u < .42 ? 2 : u < .84 ? 3 : 4, n = Math.floor(Math.pow(10, d - 1) + Math.random() * (Math.pow(10, d) - Math.pow(10, d - 1)));
-      if (used.has(n) || R.test(n) !== want) continue;
-      if (!want && R.near && Math.random() < .55 && !R.near(n)) continue;
-      return n;
-    }
-    return want ? (R.test(12) ? 12 : 10) : 11;
-  }
-  /* لوحة جديدة: {cells, test, ask, ok, why, N?} */
-  function setBoard(prm, prev) {
-    if (prm.sk === 'dvs') return App.data.dvs.board(prm.n, prev && prev.N);
-    const R = App.data.MLT[prm.n - 1], used = new Set(), cells = [], nT = 4 + (Math.random() * 3 | 0);
-    for (let i = 0; i < 12; i++) { const n = mltNum(R, i < nT, used); used.add(n); cells.push(n); }
-    return { cells: App.rounds.shuffle(cells), test: R.test, ask: R.ask, ok: R.ok, why: R.why };
-  }
+  const setBoard = (prm, prev) => App.data.setBoard(prm.sk, prm.n, prev);
   function startMultiples(el, prm) {
     const L = App.lang, t = App.t, dv = prm.sk === 'dvs', B = setBoard(prm);
     st = { prm, el, mlt: true, bd: B, picked: {}, clean: true, total: dv ? App.data.DVS_BOARDS : SET_BOARDS, done: 0, ok: 0, bad: 0, pts: 0, run: 0, lock: true, t0: 0, lt: 0, timer: 0, fin: false };
@@ -6995,98 +7192,74 @@ window.App = (function () {
   }
 
   /* ===== ترتيب الأعداد =====
-     5 لوحات في الجولة. فوق: المطلوب (بصيغة تتناوب: تصاعديا، من الأصغر إلى الأكبر، تزايديا…) وخانات الترتيب بينها < أو >.
-     تحت: البطاقات مخلوطة؛ يضغط التلميذ العدد الموالي: الصحيح يدخل خانته، الخطأ يهتز (−2).
-     الترتيب المزدوج: مجموعتان بلونين في نفس اللوحة، لكل واحدة مطلوبها وسطرها (الزرقاء تصاعديا والبرتقالية تنازليا).
-     النقاط: السرعة لكل عدد (10/7/5/3)، +3 كل 3 متتالية، −2 للخطأ. */
-  /* علو البطاقات فترتيب الأعداد: كيتحسب من المساحة الحقيقية بين البطاقات والشريط (بعد كل لوحة) */
-  function odSize() {
-    if (!st) return;
-    const g = st.el.querySelector('.pl-grid.od'), cd = g && g.querySelector('.od-cards'), bar = document.getElementById('abar');
-    if (!cd) return;
-    const bottom = bar ? bar.getBoundingClientRect().top - 10 : innerHeight - 12;
-    const n = cd.querySelectorAll('.od-c').length, rows = Math.ceil(n / 3) || 1, gap = parseFloat(getComputedStyle(cd).rowGap) || 10;
-    const pad = parseFloat(getComputedStyle(cd).paddingTop) || 0, room = bottom - cd.getBoundingClientRect().top - pad - 6;   // 6: الظل تحت البطاقة
-    g.style.setProperty('--odh', Math.max(34, Math.min(80, (room - gap * (rows - 1)) / rows)).toFixed(1) + 'px');
-  }
-  /* الخانات: سطر واحد، ولا جوج سطور ديال 3 (two) باش العدد الكبير يبان كامل. العلامة كتبقى فآخر السطر الأول باش يبان أن الترتيب كيكمل */
-  function slots(G, two) {
-    const sg = '<em>' + (G.dir === 'asc' ? '&lt;' : '&gt;') + '</em>', s = '<span class="od-s"></span>', n = G.want.length;
-    if (!two) return '<div class="od-slots" dir="ltr">' + G.want.map((x, i) => (i ? sg : '') + s).join('') + '</div>';
-    const h = Math.ceil(n / 2), line = (a, b, last) => '<div class="od-line">' + [...Array(b - a)].map((_, j) => s + (a + j < n - 1 ? sg : '<em class="gh">&gt;</em>')).join('') + '</div>';
-    return '<div class="od-slots two" dir="ltr">' + line(0, h) + line(h, n) + '</div>';
-  }
-  /* الرسالة (خطأ ولا تم) كتبان فبلاصة المطلوب فالإطار، ومن بعد كيرجع المطلوب */
-  function say(rows, txt, cls, ms) {
-    rows.forEach(r => {
-      const a = r.querySelector('.od-ask'); clearTimeout(a._t);
-      a.textContent = txt; a.className = 'od-ask ' + cls; App.ui.fit(a, 16, 10);
-      if (ms) a._t = setTimeout(() => { a.innerHTML = a.dataset.h; a.className = 'od-ask'; App.ui.fit(a, 16, 10); }, ms);
-    });
-  }
+     3 لوحات فالجولة. المطلوب فوق (بصيغة كتتبدل: تصاعديا، من الأصغر إلى الأكبر، تزايديا…)، و12 بطاقة بالداما بحال باقي الجولات.
+     التلميذ كيضغط بالترتيب: الصحيحة كتبقى مضوية بالرقم ديالها فالترتيب. الغلط: كيتطفا كاع الضو وكيعاود من اللول فنفس اللوحة (−2).
+     النقط (السرعة 10/7/5/3، +3 كل 3 متتالية) غير على العدد الجديد: ملي كيعاود من بعد الغلط، اللي سبق ضوّاهم ما كيتحسبوش مرة أخرى.
+     وحدات القياس: الجدول فيه غير 6 وحدات، والخانات الباقية قطع الشعار */
   function startOrder(el, prm, src) {
-    const R = src || App.data.ORD[prm.n - 1], L = App.lang, t = App.t, per = R.dual ? 12 : 6;
-    st = { prm, el, ord: R, board: -1, total: per * App.data.ORD_BOARDS, done: 0, ok: 0, bad: 0, pts: 0, run: 0, lock: true, t0: 0, lt: 0, timer: 0, fin: false, mlt: false };
+    const R = src, t = App.t, KS = App.data.ORD_K;
+    st = { prm, el, ord: R, board: -1, total: 0, done: 0, ok: 0, bad: 0, pts: 0, run: 0, lock: true, t0: 0, lt: 0, timer: 0, fin: false, mlt: false };
+    st.boards = KS.map(k => R.gen(k, 12)); st.total = st.boards.reduce((a, b) => a + b.length, 0);
     const pf = el.querySelector('.pl-info');
-    pf.innerHTML = '<b class="pl-rd">' + t('round') + ' ' + prm.n + '</b><span class="pl-full">' + R.name[L] + '</span>';
-    el.querySelector('.pl-grid').className = 'pl-grid od' + (R.dual ? ' dual' : ''); el.classList.add('odm');
-    nextOrd();
-    countdown(() => { st.lock = false; st.t0 = st.lt = Date.now(); tick(); msg(''); });   // المطلوب مكتوب في إطار كل سلسلة
+    pf.innerHTML = '<b class="pl-rd">' + t('round') + ' ' + prm.n + '</b><span class="pl-full"></span>';
+    el.querySelector('.pl-grid').classList.add('ml', 'ordg');
+    nextOrd(); requestAnimationFrame(center);
+    countdown(() => { st.lock = false; st.t0 = st.lt = Date.now(); tick(); msg(''); });   // المطلوب فالإطار فوق
   }
   function nextOrd() {
-    const R = st.ord, L = App.lang, k = ++st.board, A = App.data.ORD_ASK;
-    const term = d => A[d][(k + (d === 'desc' ? 1 : 0)) % A[d].length][L];
-    let groups;
-    if (R.dual) {
-      const all = R.gen(k, 12);   // 12 عددا مختلفا: 6 للتصاعدي و6 للتنازلي
-      groups = [{ g: 'a', dir: 'asc', xs: all.slice(0, 6) }, { g: 'b', dir: 'desc', xs: all.slice(6) }];
-    } else groups = [{ g: 'a', dir: k % 2 ? 'desc' : 'asc', xs: R.gen(k, 6) }];
-    groups.forEach(G => { G.want = G.xs.slice().sort((p, q) => G.dir === 'asc' ? p.v - q.v : q.v - p.v); G.pos = 0; G.term = term(G.dir); });
-    st.groups = groups;
-    // البطاقات مخلوطة مثل باقي الجولات: في المزدوج يتناوب اللونان كرقعة الشطرنج (3 أعمدة × 4 صفوف)
-    if (R.dual) {
-      const A = App.rounds.shuffle(groups[0].xs.slice()), B = App.rounds.shuffle(groups[1].xs.slice());
-      st.cards = [...Array(12).keys()].map(i => (((i / 3 | 0) + i % 3) % 2 === 0) ? { x: A.pop(), g: 'a', used: false } : { x: B.pop(), g: 'b', used: false });
-    } else st.cards = App.rounds.shuffle(groups[0].xs.map(x => ({ x, g: 'a', used: false })));
-    st.askTxt = groups.map(G => (G.dir === 'asc' ? '↗️ ' : '↘️ ') + G.term).join(' · ');
-    const grid = st.el.querySelector('.pl-grid');
-    grid.innerHTML = '<div class="od-rows">' + groups.map(G =>
-      '<div class="od-row g' + G.g + '"><b class="od-ask"><i class="od-ar ' + G.dir + '"></i>' + G.term + '</b>' + slots(G, !R.dual) + '</div>').join('') +
-      '</div><div class="od-cards">' + st.cards.map((c, i) => '<button class="pl-c q od-c g' + c.g + ' pop" data-i="' + i + '"><span dir="ltr">' + App.data.ordHtml(c.x, L) + '</span></button>').join('') + '</div>';
-    grid.querySelectorAll('.od-c').forEach(b => b.addEventListener('pointerdown', e => { e.preventDefault(); tapOrd(+b.dataset.i, b); }));
-    grid.querySelectorAll('.od-row').forEach(r => { const a = r.querySelector('.od-ask'); a.dataset.h = a.innerHTML; App.ui.fit(a, 16, 10); });
-    if (st.t0) msg('');
-    requestAnimationFrame(odSize); if (document.fonts) document.fonts.ready.then(odSize);
+    const k = ++st.board, A = App.data.ORD_ASK, L = App.lang, xs = st.boards[k];
+    const dir = (k + (Math.random() * 2 | 0)) % 2 ? 'desc' : 'asc';
+    st.dir = dir; st.want = xs.slice().sort((p, q) => dir === 'asc' ? p.v - q.v : q.v - p.v); st.pos = 0; st.max = 0;
+    const cells = App.rounds.shuffle(xs.map(x => ({ x, on: 0 })).concat(Array(Math.max(0, 12 - xs.length)).fill(null)));
+    st.cells = cells;
+    st.askTxt = A[dir][(Math.random() * A[dir].length) | 0][L];
+    st.el.querySelector('.pl-full').innerHTML = '<i class="od-ar ' + dir + '"></i>' + st.askTxt;
+    renderOrd(true); ordBar();
+  }
+  function ordBar() {
     st.el.querySelector('.pl-cnt').textContent = st.done + ' / ' + st.total;
+    st.el.querySelector('.pl-prog i').style.width = (st.done / st.total * 100) + '%';
+    st.el.querySelector('.pl-pts').textContent = st.pts;
+  }
+  function renderOrd(anim) {
+    const g = st.el.querySelector('.pl-grid'), cols = gridCols(g), L = App.lang;
+    g.innerHTML = st.cells.map((c, i) => c ? '<button class="pl-c ' + (((i / cols | 0) + i % cols) % 2 ? 'a' : 'q') + ' ml-c od-c' + (anim ? ' pop' : '') + (c.on ? ' pk' : '') + '" data-i="' + i + '"' + (c.on ? ' data-n="' + c.on + '"' : '') + '><span dir="ltr">' + App.data.ordHtml(c.x, L) + '</span></button>' : '<div class="pl-c empty"></div>').join('');
+    g.querySelectorAll('.od-c').forEach(b => {
+      b.addEventListener('pointerdown', e => { e.preventDefault(); tapOrd(+b.dataset.i, b); });
+      App.ui.fit(b.querySelector('span'), Math.min(32, Math.max(16, Math.round(b.clientHeight * .42))), 10);
+    });
+    App.mosaic.paint(g);
   }
   function tapOrd(i, b) {
     if (!st || st.lock || st.fin) return;
-    const c = st.cards[i]; if (c.used) return;
-    const G = st.groups.find(x => x.g === c.g), want = G.want[G.pos], g = st.el.querySelector('.pl-grid');
+    const c = st.cells[i]; if (!c || c.on) return;
+    const g = st.el.querySelector('.pl-grid'), want = st.want[st.pos];
     if (Math.abs(c.x.v - want.v) < 1e-9) {
-      c.used = true; st.ok++; st.done++; st.run++;
-      const gain = speed(Date.now() - st.lt); st.pts += gain; st.lt = Date.now();
-      if (st.run % 3 === 0) { st.pts += 3; App.sound.combo(); } else App.sound.ok();
-      const slot = g.querySelectorAll('.od-row.g' + G.g + ' .od-s')[G.pos++];
-      slot.innerHTML = '<span dir="ltr">' + App.data.ordHtml(c.x, App.lang) + '</span>'; slot.classList.add('on'); App.ui.fit(slot.firstChild, 19, 9);   // العدد كامل داخل الخانة
-      App.fx.good([b], g, gain, st.run); b.classList.add('good'); b.disabled = true;
-      st.el.querySelector('.pl-cnt').textContent = st.done + ' / ' + st.total;
-      st.el.querySelector('.pl-prog i').style.width = (st.done / st.total * 100) + '%';
-      st.el.querySelector('.pl-pts').textContent = st.pts;
-      if (st.groups.every(x => x.pos >= x.want.length)) {
-        st.lock = true; say(g.querySelectorAll('.od-row'), '✅ ' + App.t('odDone'), 'ok');
+      c.on = ++st.pos; b.classList.add('pk'); b.dataset.n = c.on;
+      if (st.pos > st.max) {   // عدد جديد: كيتحسب
+        st.max = st.pos; st.ok++; st.done++; st.run++;
+        const gain = speed(Date.now() - st.lt); st.pts += gain;
+        if (st.run % 3 === 0) { st.pts += 3; App.sound.combo(); } else App.sound.ok();
+        App.fx.good([b], g, gain, st.run);
+      } else App.sound.sel();   // كيعاود من بعد الغلط: بلا نقط
+      st.lt = Date.now(); ordBar();
+      if (st.pos >= st.want.length) {
+        st.lock = true; msg('✅ ' + App.t('odDone'), 'ok');
         setTimeout(() => {
           if (!st || st.fin) return;
-          if (st.board + 1 >= App.data.ORD_BOARDS) return finish();
-          nextOrd(); st.lock = false; st.lt = Date.now();
-        }, 900);
+          if (st.board + 1 >= st.boards.length) return finish();
+          nextOrd(); st.lock = false; st.lt = Date.now(); msg('');
+        }, 700);
       }
-    } else {
-      st.bad++; st.run = 0; st.pts = Math.max(0, st.pts - 2);
+    } else {   // الغلط: كاع الضو كيتطفا وكيعاود من اللول
+      st.bad++; st.run = 0; st.pts = Math.max(0, st.pts - 2); st.lock = true;
       App.sound.bad(); b.classList.add('bad'); App.fx.bad([b], g);
-      say(g.querySelectorAll('.od-row.g' + G.g), '❌ ' + App.t(G.dir === 'asc' ? 'odNotMin' : 'odNotMax'), 'bad', 1400);
-      st.el.querySelector('.pl-pts').textContent = st.pts;
-      setTimeout(() => b.classList.remove('bad'), 520);
+      msg('❌ ' + App.t(st.dir === 'asc' ? 'odNotMin' : 'odNotMax'), 'bad'); ordBar();
+      setTimeout(() => {
+        if (!st || st.fin) return;
+        st.cells.forEach(x => { if (x) x.on = 0; }); st.pos = 0; st.lock = false; st.lt = Date.now();
+        renderOrd(false);
+      }, 450);
     }
   }
 
@@ -7817,9 +7990,9 @@ window.App = (function () {
     const ans = (v, html) => html && /^(<img class="mf"|\d[\d ]*<sup>[23]<\/sup>$)/.test(v) ? v : esc(v);
     const qtx = o => o.img ? '<img alt="" src="' + o.img + '">' : o.html ? o.q : esc(o.q);
     const errs = k => {
-      const E = ((PL[k].r || {}).errs || []).filter(e => byId[e.id]);
+      const E = ((PL[k].r || {}).errs || []).filter(e => byId[e.id] || e.q != null);   // الجولات الخاصة: الغلطة فيها السؤال والجواب الصحيح
       if (!E.length) return '<p class="rs-none">' + t('rsNoErr') + '</p>';
-      return E.slice(0, 15).map(e => { const o = byId[e.id];
+      return E.slice(0, 15).map(e => { const o = e.q != null ? { q: e.q, a: e.c } : byId[e.id];
         return '<div class="rs-err"><span class="q">' + qtx(o) + '</span><span class="w"><s>' + ans(e.w, o.html) + '</s></span><span class="c">' + ans(o.a, o.html) + '</span></div>'; }).join('') +
         (E.length > 15 ? '<p class="rs-none">+' + (E.length - 15) + ' ' + t('rsMore') + '</p>' : '');
     };
@@ -8564,7 +8737,13 @@ window.App = (function () {
           if (tok !== roomTok || !cd) return;
           if (cd === 0.5) return;
           o.innerHTML = '<b>' + cd + '</b>'; o.classList.remove('pop'); void o.offsetWidth; o.classList.add('pop'); App.sound.tick(cd);
-          if (cd === 1) { cdT = setTimeout(() => { cd = 0.5; App.sound.go(); App.cx.pen(3); if (App.net.isLeader()) { App.guard = null; App.net.startNow(); } }, 850); return; }
+          if (cd === 1) { cdT = setTimeout(() => {
+            cd = 0.5; App.sound.go(); App.cx.pen(3);
+            if (App.net.isLeader()) { App.guard = null; App.net.startNow(); }
+            else cdT = setTimeout(() => { if (tok === roomTok && cd) App.net.startNow(true); }, 2500);   // صاحب الغرفة ما طلقش (تيليفونو فالخلفية): نطلقوه حنا
+            // ما بداش الماتش (الإنترنت ولا شي واحد بدل): نرجعو للشاشة، ما تبقاش واقفة
+            setTimeout(() => { if (tok !== roomTok || !cd || App.current !== 'ch-pick') return; cd = 0; clearTimeout(cdT); $('.pk-cd').hidden = true; if (App.net.room) paint(App.net.room); }, 8000);
+          }, 850); return; }
           cd--; cdT = setTimeout(step, 850);
         };
         step();
@@ -8698,7 +8877,7 @@ window.App = (function () {
     O.el.querySelectorAll('.dpw .pw[data-p]').forEach(b => {
       const k = b.dataset.p, left = O.left[k];
       b.querySelector('i').textContent = left;
-      b.disabled = !left || !n || !O.t0 || O.over || !!O.res[O.me.uid] || (k === 'shield' && O.guard && !O.atk) || (k !== 'shield' && !targets().length);
+      b.disabled = !left || !n || !O.t0 || O.over || (k === 'shield' && (!!O.res[O.me.uid] || (O.guard && !O.atk))) || (k !== 'shield' && !targets().length);   // سالا: العاصفة تبقى (إلا ما استعملهاش)، الدرع لا
       b.classList.toggle('on', (k === 'shield' && (O.guard || false)) || O.aim === k);
     });
   }
@@ -8708,7 +8887,7 @@ window.App = (function () {
     O.left[k]--; App.sound.combo();
   }
   function usePower(k) {
-    if (!O || O.over || !O.t0 || O.res[O.me.uid] || !O.left[k] || !stars()) return;
+    if (!O || O.over || !O.t0 || (k === 'shield' && O.res[O.me.uid]) || !O.left[k] || !stars()) return;
     if (k === 'shield') {
       spend(k); App.sound.shield();
       if (O.atk) endAttack(true); else O.guard = true;   // الهجوم الجاري يتحيد، وإلا يصد القادم
