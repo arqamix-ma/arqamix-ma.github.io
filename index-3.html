@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta name="arqx-v" content="2.6.9">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#fcf3ec">
 <title>Arqam-x</title>
@@ -1619,6 +1620,13 @@ button.plc{cursor:pointer}
 /* اختيار المواضيع: «زربو!» البطاقة كتهتز (اللي صيفط واللي توصل) */
 .rmc.nudge{animation:mp-nudge .45s ease 3}
 @media (prefers-reduced-motion:reduce){.rmc.nudge{animation:none}}
+/* شحال سالاو (أونلاين): شارة على الحاشية التحتانية ديال اللوحة */
+.brd .fin-n{position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:4px;padding:3px 12px;border-radius:99px;background:#fff;box-shadow:0 0 0 2.5px var(--c,#1FA3B3),0 3px 8px rgba(15,63,79,.15);font:800 13px/1.2 var(--font);color:var(--ink);white-space:nowrap}
+.brd .fin-n[hidden]{display:none}
+.brd .fin-n b{font-size:15px;color:#178a4a}
+.brd .fin-n.pop{animation:fin-pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes fin-pop{0%{transform:translateX(-50%) scale(.5)}100%{transform:translateX(-50%) scale(1)}}
+@media (prefers-reduced-motion:reduce){.brd .fin-n.pop{animation:none}}
 
 /* ===== حساب الأستاذ ===== */
 /* الرئيسية */
@@ -2884,6 +2892,11 @@ window.App = (function () {
     cxPickUpTo: { ar: 'اختر جولة أو أكثر (حتى %)', fr: 'Choisis une manche ou plus (jusqu’à %)', en: 'Pick one round or more (up to %)' },
     cxWaitPlayers: { ar: 'ننتظر اللاعبين…', fr: 'On attend les joueurs…', en: 'Waiting for players…' },
     cxInvRoom: { ar: '% يدعوك إلى غرفة من # لاعبين', fr: '% t’invite dans une salle de # joueurs', en: '% invites you to a #-player room' },
+    updTitle: { ar: 'تحديث جديد', fr: 'Nouvelle mise à jour', en: 'New update' },
+    updText: { ar: 'نسخة جديدة من اللعبة متوفرة (%). حدّث لعبتك لتلعب مع أصدقائك بنفس النسخة.', fr: 'Une nouvelle version du jeu est disponible (%). Mets ton jeu à jour pour jouer avec tes amis.', en: 'A new version of the game is available (%). Update to play with your friends.' },
+    updNow: { ar: 'حدّث لعبتك الآن', fr: 'Mettre à jour', en: 'Update now' },
+    updLater: { ar: 'لاحقا', fr: 'Plus tard', en: 'Later' },
+    cxFinN: { ar: 'أنهَوا', fr: 'ont fini', en: 'done' },
     cxNudged: { ar: '% يستعجلك! اختر موضوعك', fr: '% te presse ! Choisis ton thème', en: '% is waiting! Pick your topic' },
     cxNudgeSent: { ar: 'نبّهتَ %', fr: 'Tu as relancé %', en: 'You nudged %' },
     cxStarCap: { ar: 'بلغتَ الحد اليومي للنجوم ضد Arqamox وهو 10 نجوم. يمكنك ربح المزيد غدا، ولكن يمكنك اللعب مع Arqamox متى شئت', fr: 'Tu as atteint la limite du jour contre Arqamox : 10 étoiles. Tu pourras en gagner d\u2019autres demain, mais tu peux jouer contre Arqamox quand tu veux', en: 'You reached today\u2019s limit against Arqamox: 10 stars. You can win more tomorrow, but you can play Arqamox whenever you like' },
@@ -3031,7 +3044,7 @@ window.App = (function () {
     wlOk: { ar: 'رائع! 👍', fr: 'Super ! 👍', en: 'Great! 👍' },
   };
   App.lang = 'ar';
-  App.VERSION = '2.6.8';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
+  App.VERSION = '2.6.9';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
   App.t = function (key, lang) { const e = T[key]; return e ? (e[lang || App.lang] || e.ar) : key; };   // lang: لغة ثابتة (مادة بلغتها)
   /* لغة الواجهة التي اختارها اللاعب. App.lang قد تختلف عنها مؤقتا داخل شاشات مادة لغتها ثابتة (العربية، الفرنسية) */
   App.uiLang = 'ar';
@@ -3062,6 +3075,8 @@ window.App = (function () {
   function sync() { const b = document.getElementById('abar'); if (b) b.querySelector('.ab-back').disabled = !backBtn(); }
   /* الخروج من اللعبة (بعد التأكيد) */
   function exitGame() {
+    // وسط ماتش ولا اختيار الموضوع: الحارس ديال الشاشة كيسول (بالنجوم اللي غادي تنقص)، ماشي سؤال الخروج العادي
+    if (App.guard) { const g = App.guard; g(() => { App.guard = null; App.go('start', { skip: true }, true); }); return; }
     App.ui.confirm({ title: App.tu('exitTitle'), text: App.tu('exitText'), stay: App.tu('keepPlaying'), go: App.tu('quit'), dir: App.uiLang,
       onGo: () => { App.guard = null; App.go('start', { skip: true }, true); } });
   }
@@ -5993,6 +6008,41 @@ window.App = (function () {
   };
 })();
 
+/* ===== التحديث: كنشوفو واش كاينة نسخة جديدة فالسيت =====
+   كنقراو غير أول شوية من الملف (العلامة <meta name="arqx-v"> فالفوق) ومن بعد كنوقفو التحميل، باش ما يتشارجاش الملف كامل.
+   إلا كانت جديدة: نافذة «حدّث لعبتك» ← كتعاود تحل اللعبة بالرابط الجديد. وسط ماتش ولا جولة كتسنى حتى يسالي */
+(function () {
+  if (location.protocol === 'file:') return;   // المعاينة
+  const cmp = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); return 0; };
+  let last = 0, found = null, shown = null;
+  async function remote() {
+    const r = await fetch(location.pathname + '?vc=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok || !r.body) return null;
+    const rd = r.body.getReader(), dec = new TextDecoder(); let txt = '';
+    try {
+      while (txt.length < 65536) {
+        const { value, done } = await rd.read(); if (done) break; txt += dec.decode(value, { stream: true });
+        const m = txt.match(/<meta name="arqx-v" content="([\d.]+)"/); if (m) return m[1];
+      }
+    } finally { rd.cancel().catch(() => {}); }
+    return null;
+  }
+  async function check() {
+    if (document.hidden || Date.now() - last < 4 * 60000) return; last = Date.now();
+    try { const v = await remote(); if (v && cmp(v, App.VERSION) > 0) { found = v; ask(); } } catch (e) {}
+  }
+  function ask() {
+    if (!found || shown === found) return;
+    if (App.guard || document.querySelector('.cx-inv, .wl-dim, .ui-dlg')) return setTimeout(ask, 5000);   // وسط ماتش ولا جولة ولا نافذة أخرى: من بعد
+    shown = found; 
+    App.ui.confirm({ title: '🔄 ' + App.t('updTitle'), text: App.t('updText').replace('%', found), stay: App.t('updNow'), go: App.t('updLater'),
+      onStay: () => location.replace(location.pathname + '?v=' + found.replace(/\./g, '') + '&u=' + Date.now()), onGo: () => {} });
+  }
+  addEventListener('load', () => setTimeout(check, 8000));
+  setInterval(check, 15 * 60000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+})();
+
 /* ===== الشاشة 1: البداية (التحميل + الترحيب في شاشة واحدة) =====
    1) اللوغو والسطر مكتوب داخل شريطه البرتقالي (يتبدل مع اللغة)،
       ويمر عليه لمعان كل بضع ثوان، وتحته جملة «المعرفة متعة... والتحدي متعة أكبر» بنفس حجم خط النسبة.
@@ -8496,6 +8546,8 @@ window.App = (function () {
     };
   }
   App.onScreen(() => { App.net.onInvite = incoming; });
+  // سد الصفحة وسط الماتش ولا اختيار الموضوع: المتصفح كيسول قبل (النجوم كتنقص)
+  addEventListener('beforeunload', e => { if (App.guard && (App.current === 'duel-online' || App.current === 'ch-pick')) { e.preventDefault(); e.returnValue = ''; } });
 
   /* ---------- تحدي الأبطال: اختيار الغرفة (2 · 3 · 4 لاعبين) ---------- */
   const ROOM_IC = n => window.ASSETS['mp_room' + n] || '';
@@ -8781,11 +8833,13 @@ window.App = (function () {
         step();
       }
       function toast(msg) { const x = document.createElement('div'); x.className = 'dl-toast mp-toast'; x.textContent = msg; el.appendChild(x); setTimeout(() => x.remove(), 2200); }
-      function stop() { clearTimeout(tmT); clearTimeout(cdT); App.guard = null; }
+      // الحارس ديالي بوحدو: unmount كيجي من بعد ما تبدا شاشة اللعب، وما خاصوش يحيد الحارس ديالها (السؤال ديال −3 نجوم)
+      let myGuard = null;
+      function stop() { clearTimeout(tmT); clearTimeout(cdT); if (App.guard === myGuard) App.guard = null; }
       const leave = then => App.ui.confirm({ title: t('cxLeaveRoom'), text: t('cxPenPick'), stay: t('cancel'), go: t('quit'), onGo: () => { stop(); App.net.onRoom = null; App.cx.penApply(); App.net.leave(); (typeof then === 'function' ? then : () => App.go('champions'))(); } });
       $('.pk-go').onclick = () => { App.sound.sel(); pickIt(); };
       $('.ui-back').onclick = () => leave();
-      App.guard = go => { const r = App.net.room; if (r && r.start && r.start.live) { stop(); return go(); } leave(go); };   // بدا الماتش: ندوزو بلا سؤال
+      App.guard = myGuard = go => { const r = App.net.room; if (r && r.start && r.start.live) { stop(); return go(); } leave(go); };   // بدا الماتش: ندوزو بلا سؤال
       App.net.onRoom = paint; paint(App.net.room);
       setTimeout(fit, 80);   // من بعد ما يتخبى شريط التبويبات
       const rz = () => { if (el.isConnected) fit(); }; window.addEventListener('resize', rz);
@@ -8840,7 +8894,7 @@ window.App = (function () {
       App.net.onOpp = d => {
         if (!O || O.el !== el || !d.uid) return;
         if (d.done != null) App.cx.plSet(el, d.uid, { done: d.done, bad: d.bad });
-        if (d.res && !O.res[d.uid]) { O.res[d.uid] = d.res; App.cx.plSet(el, d.uid, { fin: 1 }); check(); }
+        if (d.res && !O.res[d.uid]) { O.res[d.uid] = d.res; App.cx.plSet(el, d.uid, { fin: 1 }); finN(true); check(); }
         if (d.left) gone(d.uid);
         if (d.ev) event(d.ev, d.uid);
       };
@@ -8870,9 +8924,9 @@ window.App = (function () {
         if (!room || !room.p) return;
         O.P.forEach(o => {
           if (o.uid === O.me.uid || O.gone[o.uid] || O.res[o.uid]) return;
-          const v = room.p[o.uid] && room.p[o.uid].at; if (v == null) return;
+          const v = room.p[o.uid] && room.p[o.uid].at;   // null: ما نبض حتى مرة (طاح قبل ما يدخل للماتش)
           if (!seen[o.uid] || seen[o.uid].v !== v) seen[o.uid] = { v, t: now };
-          else if (now - seen[o.uid].t > 20000) gone(o.uid);   // 20 ثانية باش يرجع (طاح الإنترنت) قبل ما يتحسب خارج
+          else if (now - seen[o.uid].t > (v == null ? 30000 : 20000)) gone(o.uid);   // 20 ثانية باش يرجع (طاح الإنترنت) قبل ما يتحسب خارج
         });
       }, 5000);
     },
@@ -9036,7 +9090,7 @@ window.App = (function () {
     }, L.ms * (0.7 + Math.random() * 0.6));
   }
   function mine(r) {
-    O.res[O.me.uid] = r; App.sound.end(); App.net.result(r); endAttack(false); cancelAim(); paintPw();
+    O.res[O.me.uid] = r; App.sound.end(); App.net.result(r); endAttack(false); cancelAim(); paintPw(); finN();
     const o = O.el.querySelector('.dl-over'); o.hidden = false; o.className = 'dl-over wait';
     o.innerHTML = '<b>✅</b><span>' + t('cxDone') + '</span><small>' + t(O.n === 2 ? 'cxWaitOpp' : 'cxWaitPlayers') + '</small>';
     check();
@@ -9068,12 +9122,20 @@ window.App = (function () {
     tick();
   }
   /* لاعب خرج (ولا سد التطبيق): كيتحسب خاسر ويجي الأخير. إلا بقيت بوحدي، الماتش كيسالا وأنا الرابح */
+  /* شحال سالاو: «🏁 1/4» على اللوحة (بلا ما يبان شكون) */
+  function finN(pop) {
+    if (!O) return; const b = O.el.querySelector('.brd'); if (!b) return;
+    const live = O.P.filter(o => !O.gone[o.uid]), n = live.filter(o => O.res[o.uid]).length;
+    let c = b.querySelector('.fin-n'); if (!c) { c = document.createElement('span'); c.className = 'fin-n'; b.appendChild(c); }
+    c.hidden = !n; c.innerHTML = '🏁 <b dir="ltr">' + n + '/' + live.length + '</b> ' + t('cxFinN');
+    if (pop && n) { c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); }
+  }
   function gone(u) {
     if (!O || O.over || O.gone[u]) return;
     O.gone[u] = true; App.sound.leave(); if (O.rdCheck) O.rdCheck();
     const b = O.el.querySelector('.ms-p[data-u="' + u + '"]'); if (b) { b.classList.add('gone'); b.querySelector('.pc-q').textContent = t('cxLeftShort'); }
     if (O.P.filter(o => !O.gone[o.uid]).length < 2) return winLeft(u);
-    paintImm(); check();
+    paintImm(); finN(); check();
   }
   function winLeft(u) {
     if (!O.res[O.me.uid]) { O.board.stop(); const r = O.board.result(); O.res[O.me.uid] = r; App.net.result(r); }
