@@ -1320,8 +1320,7 @@ button.plc{cursor:pointer}
 /* ملصق يقفز: من الخصم فوق، ومني تحت */
 .dstk-in{position:absolute;inset:0;pointer-events:none;z-index:25}
 .dstk-in .sk{position:absolute;width:min(40vw,170px);left:50%;margin-left:min(-20vw,-85px);animation:sk-pop 2.6s cubic-bezier(.3,1.5,.5,1) both;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
-.dstk-in .sk.op{top:calc(var(--th) + 40px)}
-.dstk-in .sk.me{bottom:150px}
+.dstk-in .sk{top:calc(50% - min(20vw,85px))}   /* فوسط الشاشة (ماشي حدا البطاقات) */
 @keyframes sk-pop{0%{transform:scale(.2) rotate(-12deg);opacity:0}15%{transform:scale(1.1) rotate(4deg);opacity:1}25%{transform:scale(1) rotate(0)}85%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.8) translateY(-20px)}}
 /* الهجوم على لوحتي */
 .dl-fx{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:20px;pointer-events:none}
@@ -1478,7 +1477,6 @@ button.plc{cursor:pointer}
 .ms-p .ms-imm{z-index:5;right:-4%;bottom:2%;width:30%;height:auto;object-fit:contain}   /* الدرع: الركن التحتاني */
 
 .ms-p.gone{opacity:.45;filter:grayscale(1)}
-.ms-p .sk.ms{position:absolute;left:50%;bottom:60%;width:86px;transform:translateX(-50%);animation:rs-bub 2.6s ease-out both;pointer-events:none;z-index:6}
 .aiming .ms-p:not(.dis){animation:ms-aim .8s ease-in-out infinite}
 .aiming .ms-p:not(.dis) .pc-bg{filter:drop-shadow(0 0 2px #FD7E0B) drop-shadow(0 0 2px #FD7E0B) drop-shadow(0 0 8px #FD7E0B)}
 .aiming .ms-p:not(.dis)::before{content:"🎯";position:absolute;z-index:6;left:50%;top:50%;font-size:calc(var(--h) * .3);line-height:1;transform:translate(-50%,-50%);animation:pc-tg .8s ease-in-out infinite;pointer-events:none}
@@ -1618,6 +1616,9 @@ button.plc{cursor:pointer}
 .dl-sp .sp-sn i.f{border-color:#22B573}
 .dl-sp .sp-sn.ok i{color:#178a4a}
 @media (prefers-reduced-motion:reduce){.dl-sp .sp-c.bad{animation:none}}
+/* اختيار المواضيع: «زربو!» البطاقة كتهتز (اللي صيفط واللي توصل) */
+.rmc.nudge{animation:mp-nudge .45s ease 3}
+@media (prefers-reduced-motion:reduce){.rmc.nudge{animation:none}}
 
 /* ===== حساب الأستاذ ===== */
 /* الرئيسية */
@@ -2883,6 +2884,8 @@ window.App = (function () {
     cxPickUpTo: { ar: 'اختر جولة أو أكثر (حتى %)', fr: 'Choisis une manche ou plus (jusqu’à %)', en: 'Pick one round or more (up to %)' },
     cxWaitPlayers: { ar: 'ننتظر اللاعبين…', fr: 'On attend les joueurs…', en: 'Waiting for players…' },
     cxInvRoom: { ar: '% يدعوك إلى غرفة من # لاعبين', fr: '% t’invite dans une salle de # joueurs', en: '% invites you to a #-player room' },
+    cxNudged: { ar: '% يستعجلك! اختر موضوعك', fr: '% te presse ! Choisis ton thème', en: '% is waiting! Pick your topic' },
+    cxNudgeSent: { ar: 'نبّهتَ %', fr: 'Tu as relancé %', en: 'You nudged %' },
     cxStarCap: { ar: 'بلغتَ الحد اليومي للنجوم ضد Arqamox وهو 10 نجوم. يمكنك ربح المزيد غدا، ولكن يمكنك اللعب مع Arqamox متى شئت', fr: 'Tu as atteint la limite du jour contre Arqamox : 10 étoiles. Tu pourras en gagner d\u2019autres demain, mais tu peux jouer contre Arqamox quand tu veux', en: 'You reached today\u2019s limit against Arqamox: 10 stars. You can win more tomorrow, but you can play Arqamox whenever you like' },
     cxBusy: { ar: '% يلعب الآن مع لاعبين آخرين', fr: '% joue déjà avec d’autres joueurs', en: '% is already playing with others' },
     cxRoomFull: { ar: 'الغرفة امتلأت أو بدأت المباراة', fr: 'La salle est pleine ou le match a commencé', en: 'The room is full or the match started' },
@@ -3028,7 +3031,7 @@ window.App = (function () {
     wlOk: { ar: 'رائع! 👍', fr: 'Super ! 👍', en: 'Great! 👍' },
   };
   App.lang = 'ar';
-  App.VERSION = '2.6.7';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
+  App.VERSION = '2.6.8';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
   App.t = function (key, lang) { const e = T[key]; return e ? (e[lang || App.lang] || e.ar) : key; };   // lang: لغة ثابتة (مادة بلغتها)
   /* لغة الواجهة التي اختارها اللاعب. App.lang قد تختلف عنها مؤقتا داخل شاشات مادة لغتها ثابتة (العربية، الفرنسية) */
   App.uiLang = 'ar';
@@ -5298,7 +5301,8 @@ window.App = (function () {
     const p = App.duel.prof(), t = App.duel.isTeacher(p), ch = !t && App.duel.champ(p);
     if (ch && !p.champ) App.store.set('profile', Object.assign({}, p, { champ: true }));   // كيتسجل فالحساب (القواعد كتعتمد عليه)
     return { uid, n: String(p.name || '').trim().split(/\s+/)[0], av: App.data.av(p.avatar, p.gender), g: App.duel.gender(App.data.av(p.avatar, p.gender)), code: App.duel.myCode(),
-      tcode: t ? App.duel.myCode() : (p.tcode || ''), lvl: t ? 0 : (p.level || 0), role: t ? 'teacher' : 'student', pw: App.rules.power(p.wins, p.losses), pts: p.points || 0, st: t ? 99 : (p.stars || 0), ch: ch ? 1 : 0 };
+      tcode: t ? App.duel.myCode() : (p.tcode || ''), lvl: t ? 0 : (p.level || 0), role: t ? 'teacher' : 'student', pw: App.rules.power(p.wins, p.losses), pts: p.points || 0, st: t ? 99 : (p.stars || 0), ch: ch ? 1 : 0,
+      ok: App.duel.tickets(p) && App.duel.catalog(p).length ? 1 : 0 };   // ok = يقدر يلعب أونلاين (عندو جولة متقنة ورصيد)
   }
   /* هل هذا اللاعب معايا؟ كل التلاميذ ديال نفس الأستاذ (نفس رمز الأستاذ) كيلعبو مع بعضياتهم، كيفما كان المستوى
      (الأستاذ هو اللي كيتحكم وكيتبع التلاميذ ديالو). والبطل الوطني (أتقن اللعبة كاملة) كيلعب حتى مع الأبطال من المغرب كامل.
@@ -5409,7 +5413,7 @@ window.App = (function () {
         const me = meData(uid);
         let A = [], B = [];
         const out = () => {
-          const ok = o => mate(me, o) && o.st !== 'busy' && Date.now() - o.at < ALIVE;   // اللي بوحدو فغرفتو حتى هو متاح
+          const ok = o => mate(me, o) && o.st !== 'busy' && o.ok !== 0 && Date.now() - o.at < ALIVE;   // اللي ما عندو حتى جولة متقنة ما كيبانش   // اللي بوحدو فغرفتو حتى هو متاح
           const mine = A.filter(ok), seen = new Set(mine.map(o => o.uid));
           // الأبطال من أقسام أخرى: 20 اللي ظهرو مؤخرا، بعلامة 🏆
           const nat = B.filter(o => ok(o) && !seen.has(o.uid) && o.tcode !== me.tcode).sort((x, y) => y.at - x.at).slice(0, 20).map(o => Object.assign({ nat: 1 }, o));
@@ -8453,10 +8457,25 @@ window.App = (function () {
     d.querySelector('.cx-x').onclick = () => d.remove();
   }
   /* دعوة واردة: قبول / رفض، تنتهي بعد 30 ث */
+  /* الدعوة كتسنى حتى تكون اللعبة تشارجات كاملة (الواجهة الأولى، رسالة الترحيب، والصور) */
+  let invWait = null, loadedAt = document.readyState === 'complete' ? Date.now() : 0;
+  if (!loadedAt) addEventListener('load', () => { loadedAt = Date.now(); });
+  const appReady = () => loadedAt && Date.now() - loadedAt > 1500 && !document.getElementById('splash') && !document.querySelector('.wl-dim') &&
+    [...document.images].every(i => i.complete);
   function incoming(inv) {
+    if (!appReady()) {
+      invWait = inv; if (!incoming.t) incoming.t = setInterval(() => {
+        if (!invWait) { clearInterval(incoming.t); incoming.t = 0; return; }
+        if (Date.now() - (invWait.at || Date.now()) > 28000) { invWait = null; return; }   // سالا الوقت ديال الدعوة
+        if (appReady()) { const x = invWait; invWait = null; incoming(x); }
+      }, 400);
+      return;
+    }
     // مشغول (معايا لاعبين ولا فماتش): كنردو «مشغول» باش الداعي ما يبقاش يتسنى 30 ث. بوحدي فغرفتي: الدعوة كتبان عادي
     if (App.duel.blocked().indexOf(inv.from.uid) !== -1) { App.net.answer(inv, false).catch(() => {}); return; }   // محظور: رفض بلا ما يبان
     if (App.net.state === 'busy' || document.querySelector('.cx-inv')) { App.net.answer(inv, 'busy').catch(() => {}); return; }
+    // ما عندوش جولات متقنة (ولا رصيد): ما يقدرش يلعب أونلاين، كنرفضو وكنقولو ليه علاش
+    if (!App.duel.tickets() || !App.duel.catalog().length) { App.net.answer(inv, false).catch(() => {}); App.cx.toast(t('cxNoTickets')); return; }
     App.sound.invite();
     let n = Math.max(1, 30 - Math.round((Date.now() - (inv.at || Date.now())) / 1000));
     const title = (inv.size || 2) > 2 ? t('cxInvRoom').replace('%', C().esc(inv.from.n)).replace('#', inv.size) : t('cxChallenges').replace('%', C().esc(inv.from.n));
@@ -8652,7 +8671,7 @@ window.App = (function () {
       // الوقت: دائرة كتنقص حدا العنوان، وتك تك كل ثانية
       $('.ui-head').insertAdjacentHTML('beforeend', '<div class="pk-tm"><svg viewBox="0 0 40 40"><circle class="bg" cx="20" cy="20" r="17"/><circle class="fg" cx="20" cy="20" r="17"/></svg><b dir="ltr"></b></div>');
       let lastS = -1;
-      let cd = 0, cdT = 0, tmT = 0, auto = 0, seen = null, asked = {}, start0 = null;
+      let cd = 0, cdT = 0, tmT = 0, auto = 0, seen = null, asked = {}, start0 = null, nudged = {}, nudgeAt = {};
       const pickIt = () => { if (cd) return; const m = App.net.me() || {}; App.cx.sheet(t('cxYourTopic'), m.pick, list, null, k => { App.store.set('cxOnPick', k); show = k; App.net.pick(k); App.sound.ready(); }); };
       /* اختار موضوع: البطاقة كتطلع للوسط كبيرة (ثانية) ومن بعد كترجع لبلاصتها حدا البطاقة ديالي */
       let show = null;
@@ -8706,10 +8725,23 @@ window.App = (function () {
           App.ui.confirm({ title: t('cxLeftRoom').replace('%', o.n || ''), text: t('cxReplaceBot'), stay: t('cxAdd') + ' 🤖', go: t('cxGoOn'), onStay: () => { if (App.net.room && App.net.room.phase === 'pick' && !cd) App.net.addBot('mid'); }, onGo: () => {} });
         });
         seen = { ids, rdy };
+        // «زربو!»: واحد ضغط على البطاقة ديالي وأنا ما زال ما اخترتش ← التيليفون كيهتز والبطاقة كتتحرك
+        all.forEach(o => { const e = o.ev; if (o.me || !e || e.k !== 'nudge' || e.to !== App.net.uid || nudged[e.id]) return; nudged[e.id] = 1;
+          if (Date.now() - (+String(e.id).slice(0, 13) || 0) > 15000 || m.pick) return;
+          try { navigator.vibrate && navigator.vibrate([220, 90, 220, 90, 320]); } catch (x) {}
+          App.sound.invite(); toast('⏰ ' + t('cxNudged').replace('%', o.n || ''));
+          setTimeout(() => { const me = $('.pk-me .rmc'); if (me) { me.classList.remove('nudge'); void me.offsetWidth; me.classList.add('nudge'); } }, 30); });
         $('.pk-top').innerHTML = others.map(o => card(o, CO[o.uid], false)).join('');
         $('.pk-me').innerHTML = card(Object.assign({}, m, { uid: App.net.uid, me: true }), CO[App.net.uid], true);
         fit(); setTimeout(fit, 120); App.cx.ccInit($('.pk-me')); App.cx.ccInit($('.pk-top')); App.cx.rmInit($('.pk-top'), 1); App.cx.rmInit($('.pk-me'), 1);
         $('.pk-me .rmc').onclick = pickIt;
+        // نضغط على بطاقة لاعب ما زال ما اختارش: كيوصلو تنبيه (مرة كل 5 ثواني لكل لاعب)
+        el.querySelectorAll('.pk-top .rmc').forEach(c => { c.onclick = () => {
+          const u = c.dataset.u, o = all.find(x => x.uid === u); if (!o || u === 'bot' || o.rdy || o.on === false || cd) return;
+          if (Date.now() - (nudgeAt[u] || 0) < 5000) return; nudgeAt[u] = Date.now();
+          App.net.send({ k: 'nudge', to: u }); App.sound.sel(); c.classList.remove('nudge'); void c.offsetWidth; c.classList.add('nudge');
+          toast('⏰ ' + t('cxNudgeSent').replace('%', o.n || ''));
+        }; });
         if (show && m.pick === show) { const k = show; show = null; bigCard(k, CO[App.net.uid]); }
         $('.pk-hint').textContent = m.pick ? t('cxSecretShort') : t('cxPickHint'); $('.pk-hint').classList.toggle('pick', !m.pick);
         $('.pk-me').classList.toggle('topick', !m.pick);
@@ -8957,12 +8989,12 @@ window.App = (function () {
     });
     O.el.querySelector('.dcol').appendChild(d);
   }
-  /* الملصق: يقفز فوق إطار المرسل ثم يختفي (3 ولا 4: فوق الصورة ديالو فالشريط) */
+  /* الملصق: كيقفز فوسط الشاشة ومن بعد كيختفي. ماشي حدا البطاقات: فالمجهول كان كيكشف شكون فين (الترتيب) */
   function showSticker(k, l, from) {
     const box = O.el.querySelector('.dstk-in'), im = document.createElement('img');
-    im.className = 'sk ' + (from ? 'op' : 'me'); im.alt = ''; im.src = window.ASSETS['stk_' + k + '_' + (['ar', 'fr', 'en'].indexOf(l) !== -1 ? l : 'ar')];
-    const host = from && O.n > 2 ? O.el.querySelector('.ms-p[data-u="' + from + '"]') : null;
-    if (host) { im.className = 'sk ms'; host.appendChild(im); } else { box.hidden = false; box.appendChild(im); }
+    im.className = 'sk'; im.alt = ''; im.src = window.ASSETS['stk_' + k + '_' + (['ar', 'fr', 'en'].indexOf(l) !== -1 ? l : 'ar')];
+    box.querySelectorAll('.sk').forEach(x => x.remove());   // واحد فالمرة
+    box.hidden = false; box.appendChild(im);
     if (from) App.sound.sel();
     setTimeout(() => im.remove(), 2600);
   }
