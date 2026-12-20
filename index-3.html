@@ -3043,7 +3043,7 @@ window.App = (function () {
     wlOk: { ar: 'رائع! 👍', fr: 'Super ! 👍', en: 'Great! 👍' },
   };
   App.lang = 'ar';
-  App.VERSION = '2.5.9';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
+  App.VERSION = '2.6.0';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
   App.t = function (key, lang) { const e = T[key]; return e ? (e[lang || App.lang] || e.ar) : key; };   // lang: لغة ثابتة (مادة بلغتها)
   /* لغة الواجهة التي اختارها اللاعب. App.lang قد تختلف عنها مؤقتا داخل شاشات مادة لغتها ثابتة (العربية، الفرنسية) */
   App.uiLang = 'ar';
@@ -4164,8 +4164,13 @@ window.App = (function () {
   }
   /* ملي يخرج من الشاشة: كتوقف موسيقى النتيجة (اللي بدات دابا فالشاشة الجديدة ما كتوقفش) وحلقة الانتظار */
   App.onScreen(name => { if (jStop && Date.now() - jAt > 600) App.sound.stopJingle(); if (name !== 'ch-room') waiting(false); });
-  const first = () => { if (started) return; started = true; load(); syncMusic(); };
-  ['pointerdown', 'touchstart', 'keydown'].forEach(e => document.addEventListener(e, first, { capture: true, once: true }));
+  /* أول لمسة: فالتيليفون، المتصفح كيسمح بالصوت غير من بعد ما يتهز الصبع (pointerup/touchend/click)، ماشي فـ pointerdown.
+     كنعاودو مع كل لمسة حتى تبدا الموسيقى بصح (ولا يكون مطفيها)، من بعد كنحيدو المستمعين */
+  const EV = ['pointerup', 'touchend', 'click', 'keydown'];
+  const first = () => { if (!started) { started = true; load(); } syncMusic(); };
+  const done = () => EV.forEach(e => document.removeEventListener(e, first, true));
+  EV.forEach(e => document.addEventListener(e, first, true));
+  bgm.addEventListener('playing', done);
   document.addEventListener('visibilitychange', () => { syncMusic(); if (document.hidden) waiting(false); });
 
   // صوت كل الأزرار: الرجوع والخروج عندهم صوتهم (بطاقات اللعب عندها أصواتها)
