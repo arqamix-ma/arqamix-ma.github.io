@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="arqx-v" content="2.7.3">
+<meta name="arqx-v" content="2.7.4">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#fcf3ec">
 <title>Arqam-x</title>
@@ -1764,6 +1764,11 @@ html[dir=ltr] .tc-cls .go{transform:rotate(-135deg)}
 .tc-who .a{width:66px;height:66px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 4px var(--teal);flex:none}.tc-who .a img{width:100%;height:100%;object-fit:cover}
 .tc-who .tx{flex:1;min-width:0}
 .tc-who b{display:block;max-width:100%;font:750 20px var(--font);color:var(--ink);white-space:nowrap;overflow:hidden}
+.tc-who .tc-ed{display:inline-flex;align-items:center;gap:4px;margin:2px 0 4px;padding:3px 11px;border:0;border-radius:99px;background:#eef7f8;color:var(--teal);font:750 12.5px/1.4 var(--font);box-shadow:0 0 0 1.5px rgba(31,163,179,.35);cursor:pointer}
+.tag.dup{background:#fff1dd;color:#b85c00;padding:0 5px}
+.tc-dupn{margin:0 4px 10px;padding:8px 12px;border-radius:14px;background:#fff1dd;color:#9a4d00;font:700 13px/1.5 var(--font)}
+.tc-ed-dlg .box{text-align:start}.tc-ed-dlg h2{text-align:center;font-size:21px}.tc-ed-dlg .ui-label{display:block;margin:10px 4px 6px}
+.tc-ed-dlg .ui-err{min-height:20px;text-align:center}.tc-ed-dlg .btns{margin-top:6px}
 .tc-who small{display:block;font:700 13px var(--font);color:#5d7a82}
 .tc-who i{display:block;font:700 13px var(--font);font-style:normal;color:var(--orange);text-align:start}
 .tc-who .rk{width:46px;flex:none}
@@ -2007,6 +2012,7 @@ html[dir=ltr] .ac-go .go{transform:rotate(-135deg)}
 .nt-it small s{color:#a9b8bc}.nt-it small em{font-style:normal;color:#1a8a3f}
 .nt-it button{flex:none;width:44px;height:44px;border-radius:50%;border:0;font:700 22px/1 var(--font);color:#fff;cursor:pointer}
 .nt-it .ok{background:#22a24a;box-shadow:0 3px 0 #14803a}
+.nt-it .tx .ed{width:auto;height:auto;align-self:flex-start;margin-top:2px;padding:3px 10px;border-radius:99px;background:#eef7f8;color:var(--teal);font:750 12.5px/1.4 var(--font);box-shadow:0 0 0 1.5px rgba(31,163,179,.35)}   /* تعديل الطلب قبل القبول */
 .nt-it .no{background:#e5484d;box-shadow:0 3px 0 #b3262b}
 .nt-empty{display:flex;flex-direction:column;align-items:center;gap:10px;padding:40px 10px;text-align:center}
 .nt-empty span{font-size:46px}.nt-empty b{font:750 17px/1.4 var(--font);color:#4c6a73}
@@ -3028,6 +3034,13 @@ window.App = (function () {
     tReport: { ar: 'تقرير للآباء', fr: 'Rapport pour les parents', en: 'Report for parents' },
     tCopyReport: { ar: 'نسخ التقرير', fr: 'Copier le rapport', en: 'Copy the report' },
     tRemove: { ar: 'إزالة من القسم', fr: 'Retirer de la classe', en: 'Remove from class' },
+    tEdit: { ar: 'تعديل', fr: 'Modifier', en: 'Edit' },
+    tEditSt: { ar: 'تعديل معلومات التلميذ', fr: 'Modifier l’élève', en: 'Edit student' },
+    tEditName: { ar: 'الاسم الكامل', fr: 'Nom complet', en: 'Full name' },
+    tNameShort: { ar: 'اكتب 3 أحرف على الأقل', fr: 'Écris au moins 3 lettres', en: 'Write at least 3 letters' },
+    tEditErr: { ar: 'تعذر الحفظ. تحقق من الإنترنت.', fr: 'Échec de l’enregistrement. Vérifie Internet.', en: 'Could not save. Check the internet.' },
+    tSameNote: { ar: '⚠️ = اسم مكرر في القسم. أكمل الاسم بالنسب من ورقة التلميذ ✏️', fr: '⚠️ = nom en double. Complète le nom depuis la fiche de l’élève ✏️', en: '⚠️ = same name in class. Complete it from the student page ✏️' },
+    tSameName: { ar: 'اسم مكرر', fr: 'Nom en double', en: 'Same name' },
     tRemoveQ: { ar: 'إزالة % من القسم؟', fr: 'Retirer % de la classe ?', en: 'Remove % from the class?' },
     tRemoveSub: { ar: 'لن يظهر في إحصائياتك بعد الآن.', fr: 'Il n’apparaîtra plus dans tes statistiques.', en: 'They will no longer appear in your stats.' },
     tRemoveBtn: { ar: 'إزالة', fr: 'Retirer', en: 'Remove' },
@@ -3082,7 +3095,7 @@ window.App = (function () {
     wlOk: { ar: 'رائع! 👍', fr: 'Super ! 👍', en: 'Great! 👍' },
   };
   App.lang = 'ar';
-  App.VERSION = '2.7.3';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
+  App.VERSION = '2.7.4';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
   App.t = function (key, lang) { const e = T[key]; return e ? (e[lang || App.lang] || e.ar) : key; };   // lang: لغة ثابتة (مادة بلغتها)
   /* لغة الواجهة التي اختارها اللاعب. App.lang قد تختلف عنها مؤقتا داخل شاشات مادة لغتها ثابتة (العربية، الفرنسية) */
   App.uiLang = 'ar';
@@ -3119,6 +3132,15 @@ window.App = (function () {
       onGo: () => { App.guard = null; App.go('start', { skip: true }, true); } });
   }
   App.ui = {
+    /* السمية الشخصية بلا الكنية (للترتيب والتحدي): «عبد الرحمن أهل عمر» ← «عبد الرحمن».
+       الكلمات اللي ما كتجيش بوحدها كتلصق مع اللي موراها. ما كتفوتش 20 حرف (قواعد ax_rank) */
+    first(n) {
+      const w = String(n || '').trim().split(/\s+/).filter(Boolean); if (!w.length) return '';
+      const PRE = /^(عبد|ابو|أبو|بو|مولاي|سيدي|لالة|للا|لالا|أهل|اهل|آل|ولد|بنت|ابن|بن|آيت|ايت|أيت)$/,   // كلمة ما كتجيش بوحدها
+        TAIL = /^(الدين|الله|الرحمن|الرحيم|الزهراء|العابدين|الحق|الكريم|الهدى|الإسلام|الاسلام)$/;   // «نور الدين»، «فاطمة الزهراء»
+      let k = 0; while (k < w.length - 1 && k < 2 && (PRE.test(w[k]) || TAIL.test(w[k + 1]))) k++;   // «مولاي عبد الله»
+      return w.slice(0, k + 1).join(' ').slice(0, 20);
+    },
     /* الرمز بعد ARQ-: يقبل لصق الرمز كاملا (ARQ-XXXXXX أو مع مسافات) ويُبقي 6 حروف أو أرقام */
     code6(v) { v = String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); if (v.length > 6 && v.indexOf('ARQ') === 0) v = v.slice(3); return v.slice(0, 6); },
     /* يصغّر خط عنصر حتى يدخل نصه في سطر واحد (من max إلى min بكسل) */
@@ -3839,6 +3861,11 @@ window.App = (function () {
     async approve(uid, ok) {
       const { db } = await App.fire.ready(); cache = null;
       return users(db).doc(uid).update(ok ? { status: 'ok' } : { status: 'no', tcode: '' });
+    },
+    /* الأستاذ كيصحح سمية تلميذ ولا المستوى ديالو (قبل ما يقبلو ولا من بعد). التلميذ كياخد التغيير ملي يحل اللعبة */
+    async editStudent(uid, o) {
+      const { db } = await App.fire.ready(); cache = null;
+      return users(db).doc(uid).update({ name: String(o.name).trim().replace(/\s+/g, ' ').slice(0, 60), level: +o.level });
     },
     async removeStudent(code) {
       const L = await App.api.myStudents(), s = L.find(x => x.code === code); if (!s) return false;
@@ -5396,7 +5423,7 @@ window.App = (function () {
   function meData(uid) {
     const p = App.duel.prof(), t = App.duel.isTeacher(p), ch = !t && App.duel.champ(p);
     if (ch && !p.champ) App.store.set('profile', Object.assign({}, p, { champ: true }));   // كيتسجل فالحساب (القواعد كتعتمد عليه)
-    return { uid, n: String(p.name || '').trim().split(/\s+/)[0], av: App.data.av(p.avatar, p.gender), g: App.pics.isPic(p.avatar) ? (p.gender === 'f' ? 'f' : 'm') : App.duel.gender(App.data.av(p.avatar, p.gender)), code: App.duel.myCode(),
+    return { uid, n: App.ui.first(p.name), av: App.data.av(p.avatar, p.gender), g: App.pics.isPic(p.avatar) ? (p.gender === 'f' ? 'f' : 'm') : App.duel.gender(App.data.av(p.avatar, p.gender)), code: App.duel.myCode(),
       tcode: t ? App.duel.myCode() : (p.tcode || ''), lvl: t ? 0 : (p.level || 0), role: t ? 'teacher' : 'student', pw: App.rules.power(p.wins, p.losses), pts: p.points || 0, st: t ? 99 : (p.stars || 0), ch: ch ? 1 : 0,
       ok: App.duel.tickets(p) && App.duel.catalog(p).length ? 1 : 0 };   // ok = يقدر يلعب أونلاين (عندو جولة متقنة ورصيد)
   }
@@ -5667,7 +5694,7 @@ window.App = (function () {
   /* السطر ديالي كما يراه الآخرون */
   function row(uid) {
     const p = prof(), w = week();
-    const r = { uid, n: String(p.name || '').trim().split(/\s+/)[0].slice(0, 20), av: App.data.av(p.avatar, p.gender), tcode: p.tcode || '', lvl: p.level || 0, sch: school(p),
+    const r = { uid, n: App.ui.first(p.name), av: App.data.av(p.avatar, p.gender), tcode: p.tcode || '', lvl: p.level || 0, sch: school(p),
       pts: Math.round(p.points || 0), wpts: Math.round(p.wk === w ? (p.wpts || 0) : 0), wk: w, wkey: wkey(w), st: p.stars || 0, at: Date.now() };
     r[r.wkey] = r.wpts;   // حقل السيمانة باش يترتب المغرب بلا فهرس مركب
     return r;
@@ -7751,7 +7778,7 @@ window.App = (function () {
 (function () {
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const avOf = id => id === 'bot' ? window.ASSETS['bot_bot'] : App.avSrc(App.data.av(id));   // 'bot' = Arqamox
-  const first = n => String(n || '').trim().split(/\s+/)[0] || '';
+  const first = n => App.ui.first(n);
   const fmt = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
 
   /* ---------- عناصر مشتركة (تستعملها شاشات تحدي الأبطال أيضا) ---------- */
@@ -9314,6 +9341,32 @@ window.App = (function () {
   const A = () => window.ASSETS, t = k => App.t(k);
   const avOf = id => App.avSrc(App.data.av(id));
   const lvName = n => (App.t('levels') || [])[(n || 1) - 1] || '';
+  /* نافذة تعديل تلميذ (السمية الكاملة حتى 60 حرف، والمستوى). كتخدم فورقة التلميذ وفطلبات التسجيل.
+     o = {id: uid (ولا الرمز فالمعاينة), name, lvl}. done(name, lvl) من بعد الحفظ */
+  App.tEdit = function (o, done) {
+    const d = document.createElement('div'); d.className = 'ui-dlg tc-ed-dlg'; App.sound.open();
+    d.lang = App.lang; d.dir = App.lang === 'ar' ? 'rtl' : 'ltr';
+    d.innerHTML = '<div class="box"><h2>✏️ ' + t('tEditSt') + '</h2>' +
+      '<label class="ui-label" for="te-name">' + t('tEditName') + '</label><div class="ui-field"><img alt="" src="' + A().icUser + '"><input id="te-name" type="text" maxlength="60" autocomplete="off"></div>' +
+      '<label class="ui-label" for="te-lvl">' + t('level') + '</label><div class="ui-field"><img alt="" src="' + A().icLevel + '"><select id="te-lvl">' +
+      (App.t('levels') || []).map((l, i) => '<option value="' + (i + 1) + '">' + esc(l) + '</option>').join('') + '</select><span class="ui-dn"></span></div>' +
+      '<div class="ui-err"></div><div class="btns"><button class="ui-btn d-go">' + t('save') + '</button><button class="ui-btn2 d-stay">' + t('cancel') + '</button></div></div>';
+    const nm = d.querySelector('#te-name'), lv = d.querySelector('#te-lvl'), go = d.querySelector('.d-go'), er = d.querySelector('.ui-err');
+    nm.value = o.name || ''; lv.value = String(o.lvl || 1);
+    const chk = () => { const ok = nm.value.trim().length >= 3; go.disabled = !ok; er.textContent = ok || !nm.value.trim() ? '' : t('tNameShort'); return ok; };
+    nm.addEventListener('input', chk); chk();
+    d.querySelector('.d-stay').onclick = () => d.remove();
+    go.onclick = () => {
+      if (!chk()) return; const name = nm.value.trim().replace(/\s+/g, ' '), lvl = +lv.value;
+      if (name === o.name && lvl === +o.lvl) return d.remove();
+      go.disabled = true; er.textContent = '';
+      App.api.editStudent(o.id, { name, level: lvl }).then(() => { App.sound.ok(); d.remove(); if (App.tstats.refresh) App.tstats.refresh(); if (done) done(name, lvl); })
+        .catch(() => { go.disabled = false; er.textContent = t('tEditErr'); });
+    };
+    document.body.appendChild(d);
+  };
+  /* سمية مكررة فنفس القسم (بلا فرق فالمسافات) */
+  const nKey = n => String(n || '').trim().replace(/\s+/g, ' ').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
   const SUBC = { math: '#fd7e0b', fr: '#2f9be8', ar: '#e9558a', sci: '#36b34a', soc: '#4a5bd4', isl: '#11997e' }, SUBI = { math: 'subMath', fr: 'subFr', ar: 'subAr', sci: 'subSci', soc: 'subSoc', isl: 'subIsl' };
   const CLC = ['#2f9be8', '#36b34a', '#8b5cf6', '#e9558a', '#fd7e0b', '#1aa3b5', '#d6a400', '#6a6fd8', '#e2453c'];
   const COPY = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="3"/><path d="M5 16V6a3 3 0 0 1 3-3h8"/></svg>';
@@ -9402,6 +9455,7 @@ window.App = (function () {
       let L = [];
       function list() {
         const S = L.map(s => ({ s, x: App.tstats.student(s) }));
+        const dup = {}; L.forEach(s => { const k = nKey(s.name); dup[k] = (dup[k] || 0) + 1; });
         let V = S;
         if (st.sort === 'weak') V = S.slice().sort((a, b) => (a.x.played ? a.x.mast : 101) - (b.x.played ? b.x.mast : 101));
         else if (st.sort === 'top') V = S.slice().sort((a, b) => b.x.mastered - a.x.mastered || b.x.mast - a.x.mast);
@@ -9410,7 +9464,7 @@ window.App = (function () {
         body.innerHTML = '<div class="tc-chips">' + [['weak', 'tSortWeak'], ['top', 'tSortTop'], ['name', 'tSortName'], ['abs', 'tSortAbs']]
           .map(c => '<button data-s="' + c[0] + '" class="' + (st.sort === c[0] ? 'on' : '') + '">' + t(c[1]) + '</button>').join('') + '</div>' +
           (V.length ? V.map((o, i) => '<button class="tc-st" data-c="' + esc(o.s.code) + '"><span class="n">' + (i + 1) + '</span><span class="a"><img alt="" src="' + avOf(o.s.av) + '"></span>' +
-            '<span class="t"><b><span class="nm">' + esc(o.s.name) + '</span>' + (o.x.absent ? '<i class="tag">' + t('tAbsent') + '</i>' : o.x.help ? '<i class="tag">' + t('tHelp') + '</i>' : '') + '</b>' +
+            '<span class="t"><b><span class="nm">' + esc(o.s.name) + '</span>' + (dup[nKey(o.s.name)] > 1 ? '<i class="tag dup" title="' + t('tSameName') + '">⚠️</i>' : '') + (o.x.absent ? '<i class="tag">' + t('tAbsent') + '</i>' : o.x.help ? '<i class="tag">' + t('tHelp') + '</i>' : '') + '</b>' +
             '<small><i class="dot" style="--d:' + dot(o.x.lastDays) + '"></i>' + lastTxt(o.x.lastDays) + '</small>' +
             '<small class="t2" dir="rtl"><span>⭐ ' + fmtN(o.x.stars) + '</span><span>🏆 ' + fmtN(o.x.points) + '</span><span>⏱ ' + fmtN(o.x.weekMin) + ' ' + t('tMinShort') + '</span><span>✔ ' + fmtN(o.x.plays) + '</span></small></span>' +
             '<span class="m"><b dir="ltr">' + (o.x.played ? P(o.x.mast) : '—') + '</b><small>' + t('tMast') + '</small></span>' +
@@ -9418,7 +9472,8 @@ window.App = (function () {
             : '<p class="tc-none">' + t(st.sort === 'abs' ? 'tNoAbsent' : 'tNoStudents') + '</p>');
         body.querySelectorAll('.tc-chips button').forEach(b => b.addEventListener('click', () => { App.sound.sel(); st.sort = b.dataset.s; list(); }));
         body.querySelectorAll('.tc-st').forEach(b => b.addEventListener('click', () => App.go('student', { code: b.dataset.c, lvl, sort: st.sort })));
-        body.querySelectorAll('.tc-st .nm').forEach(x => App.ui.fit(x, 15, 10));
+        body.querySelectorAll('.tc-st .nm').forEach(x => App.ui.fit2(x, 15, 11));   // الأسماء الطويلة: سطرين
+        if (body.querySelector('.tag.dup')) { const n = document.createElement('p'); n.className = 'tc-dupn'; n.textContent = t('tSameNote'); body.querySelector('.tc-chips').after(n); }
       }
       function results() {
         const G = App.tstats.group(L), cal = App.tstats.calendar(L), DN = t('tDays');
@@ -9514,10 +9569,10 @@ window.App = (function () {
         const s = L.find(x => x.code === prm.code), body = el.querySelector('.tc-body');
         if (!s) { App.go('class', { lvl: prm.lvl }); return; }
         const x = App.tstats.student(s), title = el.querySelector('.ui-title');
-        title.textContent = s.name.split(/\s+/)[0]; App.ui.fitTitle(title);
+        title.textContent = App.ui.first(s.name); App.ui.fitTitle(title);
         const mxW = Math.max(1, ...x.week), DN = t('tDays'), today = (new Date().getDay() + 6) % 7;
         body.innerHTML =
-          '<div class="tc-who"><span class="a"><img alt="" src="' + avOf(s.av) + '"></span><span class="tx"><b></b><small>' + lvName(s.lvl) + ' · ' + lastTxt(x.lastDays) + '</small><i dir="ltr">' + esc(s.code) + '</i></span>' +
+          '<div class="tc-who"><span class="a"><img alt="" src="' + avOf(s.av) + '"></span><span class="tx"><b></b><button class="tc-ed" aria-label="edit">✏️ ' + t('tEdit') + '</button><small>' + lvName(s.lvl) + ' · ' + lastTxt(x.lastDays) + '</small><i dir="ltr">' + esc(s.code) + '</i></span>' +
             '<img class="rk" alt="" src="' + A()['rank_' + App.rules.rankFace(x.power)] + '"></div>' +
           '<div class="tc-k6">' + [[x.played ? P(x.mast) : '—', t('tAvgMastS')], [x.mastered, t('tMastered')], [fmtN(x.stars) + ' ⭐', t('stars')],
             [fmtN(x.points), '🏆 ' + t('tPoints')], [fmtN(x.plays), t('tPlays')], ['<bdi dir="ltr">✅' + x.wins + ' ❌' + x.losses + '</bdi>', t('tDuels')],
@@ -9532,6 +9587,7 @@ window.App = (function () {
           '<section class="tc-card"><h3>✉️ ' + t('tReport') + '</h3><div class="tc-rep"></div><button class="tc-btn tc-cp">📋 ' + t('tCopyReport') + '</button></section>' +
           '<button class="tc-btn red tc-rm">🗑 ' + t('tRemove') + '</button>';
         body.querySelector('.tc-who b').textContent = s.name;
+        body.querySelector('.tc-ed').addEventListener('click', () => App.tEdit({ id: s.uid || s.code, name: s.name, lvl: s.lvl }, (n, l) => App.go('student', Object.assign({}, prm, { lvl: l }), true)));
         // طلب تصحيح من التلميذ (الاسم أو المؤسسة): الأستاذ يقبله أو يرفضه
         App.api.fixRequests().then(F => {
           const f = F.find(x => x.code === s.code); if (!f || !body.isConnected) return;
@@ -9878,7 +9934,7 @@ window.App = (function () {
         const L = App.notes.list();
         if (tch) {
           const rq = L.req.map(r => '<div class="nt-it act" data-k="r" data-u="' + esc(r.uid) + '"><span class="ic">🙋</span><span class="tx"><b>' + esc(r.name) + '</b>' +
-              '<small>' + esc(lv(r.lvl)) + (r.school ? ' · ' + esc(r.school) : '') + (r.at ? ' · ' + ago(r.at) : '') + '</small></span>' +
+              '<small>' + esc(lv(r.lvl)) + (r.school ? ' · ' + esc(r.school) : '') + (r.at ? ' · ' + ago(r.at) : '') + '</small><button class="ed">✏️ ' + t('tEdit') + '</button></span>' +
               '<button class="ok" aria-label="ok">✓</button><button class="no" aria-label="no">✕</button></div>').join('');
           const fx = L.fix.map(f => '<div class="nt-it act" data-k="f" data-c="' + esc(f.code) + '"><span class="ic">✏️</span><span class="tx"><b>' + esc(f.name || f.old) + '</b>' +
               '<small>' + t(f.field === 'name' ? 'miFixName' : 'miFixSchool') + ': <s>' + esc(f.old) + '</s> ← <em>' + esc(f.value) + '</em></small></span>' +
@@ -9898,7 +9954,12 @@ window.App = (function () {
       }
       body.addEventListener('click', e => {
         const b = e.target.closest('button'); if (!b) return;
-        const row = b.closest('.nt-it'), ok = b.classList.contains('ok'); row.classList.add('busy');
+        const row = b.closest('.nt-it'), ok = b.classList.contains('ok');
+        if (b.classList.contains('ed')) {   // الأستاذ كيكمل السمية ولا كيصحح المستوى قبل ما يقبل
+          const r = App.notes.list().req.find(x => x.uid === row.dataset.u); if (!r) return;
+          return App.tEdit({ id: r.uid, name: r.name, lvl: r.lvl }, (n, l) => { const c = App.notes.list().req.find(x => x.uid === r.uid); if (c) { c.name = n; c.lvl = l; } draw(); });   // القائمة الحالية (يقدر يكون تبدل الكائن)
+        }
+        row.classList.add('busy');
         const job = row.dataset.k === 'r' ? App.api.approve(row.dataset.u, ok) : App.api.answerFix(row.dataset.c, ok);
         job.then(() => { App.sound.ok(); App.tstats.refresh(); row.remove(); }).catch(() => row.classList.remove('busy'));
       });
