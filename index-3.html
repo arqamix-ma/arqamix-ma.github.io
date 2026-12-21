@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="arqx-v" content="2.7.0">
+<meta name="arqx-v" content="2.7.1">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#fcf3ec">
 <title>Arqam-x</title>
@@ -559,6 +559,14 @@ html[dir=rtl] .hm-subs .hm-sub:not(.brain) .hm-go::after{left:7px}
 .av-it:active{transform:scale(.95)}
 /* زر الحفظ يبقى ظاهرا فوق الشريط السفلي حتى مع التمرير، وتحتو شريط بلون البطاقة باش الصور كيختفيو تحتو بنعومة بلا ما يتغطاو بالزر */
 .av-save{position:sticky;z-index:2;bottom:92px;box-shadow:0 5px 0 #d4650a,0 8px 16px rgba(253,126,11,.3),0 0 0 12px #fdf5ef,0 -22px 16px 8px #fdf5ef}
+/* صورة الأستاذ: الخانة اللولة (📷 صورتي) */
+.av-it.add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:#fff;border:3px dashed var(--teal,#1FA3B3)}
+.av-it.add span{font-size:28px;line-height:1}
+.av-it.add b{font:800 12px var(--font);color:var(--teal,#1FA3B3)}
+.av-it .av-ed{position:absolute;top:2px;inset-inline-start:2px;width:24px;height:24px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:13px;font-style:normal;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.av-crop .av-cv{width:min(68vw,260px);aspect-ratio:1;margin:8px auto 12px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 4px var(--orange),0 6px 16px rgba(15,63,79,.2);touch-action:none}
+.av-crop canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+.av-crop .av-zm{width:100%;margin:0 0 14px;accent-color:var(--orange)}
 
 /* ===== شاشة اللعب ===== */
 .screen.pl{justify-content:flex-start;padding:calc(var(--th) + 12px + env(safe-area-inset-top)) 0 12px}
@@ -1627,6 +1635,12 @@ button.plc{cursor:pointer}
 .brd .fin-n.pop{animation:fin-pop .5s cubic-bezier(.3,1.6,.5,1)}
 @keyframes fin-pop{0%{transform:translateX(-50%) scale(.5)}100%{transform:translateX(-50%) scale(1)}}
 @media (prefers-reduced-motion:reduce){.brd .fin-n.pop{animation:none}}
+/* الدعوات الكثيرة: تنبيه، وزر الحظر بارز */
+.cx-inv .cx-spam{margin:4px 0 0;padding:6px 10px;border-radius:10px;background:#fff4e6;color:#b3540a;font:700 13px/1.4 var(--font)}
+.cx-blk-l.hot{color:#d33;font-weight:900;text-decoration:underline}
+/* صورة الأستاذ الحقيقية: فالربح كما هي، وفالخسارة كتولي بنية */
+.rs-card.lost .rs-pic.real{animation:rs-sepia 1.6s .5s ease-out both}
+@keyframes rs-sepia{from{filter:none}to{filter:sepia(1) brightness(.9)}}
 
 /* ===== حساب الأستاذ ===== */
 /* الرئيسية */
@@ -2892,6 +2906,10 @@ window.App = (function () {
     cxPickUpTo: { ar: 'اختر جولة أو أكثر (حتى %)', fr: 'Choisis une manche ou plus (jusqu’à %)', en: 'Pick one round or more (up to %)' },
     cxWaitPlayers: { ar: 'ننتظر اللاعبين…', fr: 'On attend les joueurs…', en: 'Waiting for players…' },
     cxInvRoom: { ar: '% يدعوك إلى غرفة من # لاعبين', fr: '% t’invite dans une salle de # joueurs', en: '% invites you to a #-player room' },
+    cxSpam: { ar: '% أرسل لك دعوات كثيرة. إن كان يزعجك يمكنك حظره.', fr: '% t’a envoyé beaucoup d’invitations. S’il te dérange, tu peux le bloquer.', en: '% sent you many invitations. If it bothers you, you can block them.' },
+    myPhoto: { ar: 'صورتي', fr: 'Ma photo', en: 'My photo' },
+    photoHint: { ar: 'حرّك الصورة وكبّرها أو صغّرها حتى يكون وجهك في الدائرة', fr: 'Déplace et zoome la photo pour placer ton visage dans le cercle', en: 'Move and zoom the photo to place your face in the circle' },
+    photoErr: { ar: 'تعذر حفظ الصورة. تحقق من الإنترنت.', fr: 'Impossible d’enregistrer la photo. Vérifie Internet.', en: 'Could not save the photo. Check your connection.' },
     updTitle: { ar: 'تحديث جديد', fr: 'Nouvelle mise à jour', en: 'New update' },
     updText: { ar: 'نسخة جديدة من اللعبة متوفرة (%). حدّث لعبتك لتلعب مع أصدقائك بنفس النسخة.', fr: 'Une nouvelle version du jeu est disponible (%). Mets ton jeu à jour pour jouer avec tes amis.', en: 'A new version of the game is available (%). Update to play with your friends.' },
     updNow: { ar: 'حدّث لعبتك الآن', fr: 'Mettre à jour', en: 'Update now' },
@@ -3044,7 +3062,7 @@ window.App = (function () {
     wlOk: { ar: 'رائع! 👍', fr: 'Super ! 👍', en: 'Great! 👍' },
   };
   App.lang = 'ar';
-  App.VERSION = '2.7.0';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
+  App.VERSION = '2.7.1';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
   App.t = function (key, lang) { const e = T[key]; return e ? (e[lang || App.lang] || e.ar) : key; };   // lang: لغة ثابتة (مادة بلغتها)
   /* لغة الواجهة التي اختارها اللاعب. App.lang قد تختلف عنها مؤقتا داخل شاشات مادة لغتها ثابتة (العربية، الفرنسية) */
   App.uiLang = 'ar';
@@ -3605,6 +3623,38 @@ window.App = (function () {
     },
     async signOut() { const B = await init(); return B.auth.signOut(); }
   };
+})();
+
+/* ===== صورة الأستاذ الشخصية =====
+   الأستاذ بوحدو يقدر يدير صورتو (التلاميذ غير الشخصيات). الصورة 256×256 فـ ax_pics/{uid} {d: dataURL, t}.
+   الشخصية ديالو كتولي 'p_' + uid. App.avSrc(id) كيرجع الصورة: الشخصيات من ASSETS، والصور من الذاكرة ولا localStorage ولا Firebase.
+   حتى توصل الصورة: أيقونة مؤقتة بعلامة #p=uid، ومن بعد كتتبدل فالشاشة. وحدة كتنفع لكلشي: البروفايل، الربح والخسارة */
+(function () {
+  const COL = 'ax_pics', mem = {}, asked = {};
+  const key = u => 'axpic_' + u, PH = () => window.ASSETS.icUser;
+  function cached(u) { if (mem[u]) return mem[u]; try { const v = localStorage.getItem(key(u)); if (v) return (mem[u] = v); } catch (e) {} return null; }
+  function keep(u, v) { mem[u] = v; try { localStorage.setItem(key(u), v); } catch (e) {} }
+  function load(u) {   // مرة فكل حلة: باش إلا بدلها الأستاذ تتجدد
+    if (asked[u]) return; asked[u] = 1;
+    App.fire.ready().then(({ db }) => db.collection(COL).doc(u).get()).then(d => {
+      const v = d.exists && d.data().d; if (!v) return; keep(u, v);
+      document.querySelectorAll('img[src$="#p=' + u + '"]').forEach(i => { i.src = v; });
+    }).catch(() => {});
+  }
+  App.pics = {
+    isPic: id => typeof id === 'string' && id.indexOf('p_') === 0,
+    src(id) {
+      const u = id.slice(2), p = App.store.get('profile') || {};
+      if (p.avatar === id && p.pic) return p.pic;   // صورتي: ديريكت من الملف
+      const c = cached(u); load(u); return c || PH() + '#p=' + u;
+    },
+    async save(data) {   // كترجع المعرف ديال الشخصية الجديدة
+      const { db, uid } = await App.fire.ready();
+      await db.collection(COL).doc(uid).set({ d: data, t: Date.now() });
+      keep(uid, data); return 'p_' + uid;
+    }
+  };
+  App.avSrc = id => App.pics.isPic(id) ? App.pics.src(id) : (window.ASSETS['av_' + id] || '');
 })();
 
 /* ===== الاتصال بالواجهة الخلفية (Firebase) =====
@@ -4390,7 +4440,8 @@ window.App = (function () {
     "m": ["av17", "av23", "av25", "av21", "av31", "av32", "av33", "av34", "av35", "av36", "av37", "av38", "av39", "av40", "an01", "an02", "an03", "an04", "an05"]};
   /* الشخصية الافتراضية، ومصحح لكل صورة قديمة لم تعد موجودة (حسب الجنس) */
   App.data.AV0 = 'av25';
-  App.data.av = (id, g) => (App.data.avatars.f.concat(App.data.avatars.m).indexOf(id) !== -1 ? id : (g === 'f' ? 'av27' : 'av25'));
+  // 'p_' + uid: صورة الأستاذ الحقيقية (pics.js)
+  App.data.av = (id, g) => ((App.pics && App.pics.isPic(id)) || App.data.avatars.f.concat(App.data.avatars.m).indexOf(id) !== -1 ? id : (g === 'f' ? 'av27' : 'av25'));
   /* عدد الجولات المتقنة في مهارة */
   App.data.mastered = (p, sub, sk) => {
     let c = 0; for (let i = 1; i <= sk.n; i++) { const r = App.data.round(p, sub, sk.id, i); if (r && r.acc >= 90) c++; } return c;
@@ -4868,7 +4919,10 @@ window.App = (function () {
       if (on !== false) b.push({ u: u.uid, n: String(u.n || '').slice(0, 20), av: u.av || '' });
       App.store.set('profile', Object.assign({}, p, { blk: b.slice(-200) }));
     },
-    gender(av) { return App.data.avatars.f.indexOf(av) !== -1 ? 'f' : 'm'; },
+    gender(av) {
+      if (App.pics.isPic(av)) { const p = App.store.get('profile') || {}; return p.avatar === av && p.gender === 'f' ? 'f' : 'm'; }   // صورة الأستاذ
+      return App.data.avatars.f.indexOf(av) !== -1 ? 'f' : 'm';
+    },
     /* رمز اللاعب ARQ-XXXXXX: يُنشأ مرة واحدة ويُحفظ في الملف */
     myCode() {
       const p = App.duel.prof();
@@ -5316,7 +5370,7 @@ window.App = (function () {
   function meData(uid) {
     const p = App.duel.prof(), t = App.duel.isTeacher(p), ch = !t && App.duel.champ(p);
     if (ch && !p.champ) App.store.set('profile', Object.assign({}, p, { champ: true }));   // كيتسجل فالحساب (القواعد كتعتمد عليه)
-    return { uid, n: String(p.name || '').trim().split(/\s+/)[0], av: App.data.av(p.avatar, p.gender), g: App.duel.gender(App.data.av(p.avatar, p.gender)), code: App.duel.myCode(),
+    return { uid, n: String(p.name || '').trim().split(/\s+/)[0], av: App.data.av(p.avatar, p.gender), g: App.pics.isPic(p.avatar) ? (p.gender === 'f' ? 'f' : 'm') : App.duel.gender(App.data.av(p.avatar, p.gender)), code: App.duel.myCode(),
       tcode: t ? App.duel.myCode() : (p.tcode || ''), lvl: t ? 0 : (p.level || 0), role: t ? 'teacher' : 'student', pw: App.rules.power(p.wins, p.losses), pts: p.points || 0, st: t ? 99 : (p.stars || 0), ch: ch ? 1 : 0,
       ok: App.duel.tickets(p) && App.duel.catalog(p).length ? 1 : 0 };   // ok = يقدر يلعب أونلاين (عندو جولة متقنة ورصيد)
   }
@@ -6597,7 +6651,7 @@ window.App = (function () {
             '<div class="hm-txt"><b class="hm-name"></b>' +   // الاسم فالأول (بلا «مرحبا بك»)، والرمز والمؤسسة فسطر واحد تحتو
               '<div class="hm-ids"><button class="hm-code" dir="ltr" aria-label="' + t('myCode') + '"><b></b><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="3"/><path d="M5 16V6a3 3 0 0 1 3-3h8"/></svg></button>' +
               '<span class="hm-lv"></span></div></div>' +
-            '<button class="hm-av" aria-label="avatar"><img alt="" src="' + A['av_' + App.data.av(p.avatar, p.gender)] + '"></button>' +
+            '<button class="hm-av" aria-label="avatar"><img alt="" src="' + App.avSrc(App.data.av(p.avatar, p.gender)) + '"></button>' +
           '</div>' +
           '<div class="hm-stats">' +
             stat(A.icStar, t('stars'), short(p.stars || 0)) +
@@ -6769,26 +6823,71 @@ window.App = (function () {
       const A = window.ASSETS, t = App.t, G = App.data.avatars;
       const p = App.store.get('profile') || {};
       let sel = App.data.av(p.avatar, p.gender);
+      const TEACH = p.role === 'teacher';   // الأستاذ بوحدو يقدر يدير صورتو الحقيقية
       el.innerHTML =
         '<div class="form-body">' + App.ui.head(t('pickAvatar')) +
           '<div class="av-grid"></div>' +
           '<button class="ui-btn av-save">' + t('save') + '</button>' +
         '</div>';
       const grid = el.querySelector('.av-grid');
+      function draw0() { draw(); }
       function draw() {
         const all = G.f.concat(G.m), list = all.filter(x => x[1] === 'v').sort().concat(all.filter(x => x[1] === 'n').sort());   // الأطفال من بعدهم الحيوانات
-        grid.innerHTML = list.map(id => '<button class="av-it' + (id === sel ? ' on' : '') + '" data-id="' + id + '"><img alt="" src="' + A['av_' + id] + '"></button>').join('');
+        const pr = App.store.get('profile') || {}, pid = App.pics.isPic(pr.avatar) ? pr.avatar : (pr.picId || '');
+        const mine = !TEACH ? '' : '<button class="av-it av-ph' + (pid && pr.pic ? (sel === pid ? ' on' : '') + '" data-id="' + pid + '"><img alt="" src="' + pr.pic + '"><i class="av-ed">📷</i>' : ' add"><span>📷</span><b>' + t('myPhoto') + '</b>') + '</button>';
+        grid.innerHTML = mine + list.map(id => '<button class="av-it' + (id === sel ? ' on' : '') + '" data-id="' + id + '"><img alt="" src="' + App.avSrc(id) + '"></button>').join('');
       }
       grid.addEventListener('click', e => {
         const b = e.target.closest('.av-it'); if (!b) return;
+        if (b.classList.contains('add') || e.target.closest('.av-ed')) return pickPhoto();   // صورتي: نختار ولا نبدل
         sel = b.dataset.id; grid.querySelectorAll('.av-it').forEach(x => x.classList.toggle('on', x === b));
       });
       el.querySelector('.av-save').addEventListener('click', () => {
         const prof = App.store.get('profile') || {};
-        prof.avatar = sel; prof.gender = G.f.indexOf(sel) !== -1 ? 'f' : 'm';
+        prof.avatar = sel; if (!App.pics.isPic(sel)) prof.gender = G.f.indexOf(sel) !== -1 ? 'f' : 'm';   // الصورة الحقيقية: الجنس ما كيتبدلش
         App.store.set('profile', prof);
         App.go('home');
       });
+      /* صورة الأستاذ: نختار من التيليفون ← نحركها ونكبرها فدائرة ← 256×256 ← Firebase */
+      function pickPhoto() {
+        const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*';
+        inp.onchange = () => { const f = inp.files && inp.files[0]; if (!f) return; const img = new Image(); img.onload = () => crop(img); img.src = URL.createObjectURL(f); };
+        inp.click();
+      }
+      // القص: الأستاذ كيحرك الصورة ويكبرها ولا يصغرها حتى يجي الوجه فالدائرة. ما كنزيدو والو للصورة
+      function crop(img) {
+        const d = document.createElement('div'); d.className = 'ui-dlg av-crop';
+        d.innerHTML = '<div class="box"><h2>' + t('myPhoto') + '</h2><p>' + t('photoHint') + '</p><div class="av-cv"><canvas width="512" height="512"></canvas></div>' +
+          '<input class="av-zm" type="range" min="1" max="4" step="0.01" value="1"><div class="btns"><button class="ui-btn d-stay">' + t('save') + '</button><button class="ui-btn2 d-go">' + t('cancel') + '</button></div></div>';
+        document.body.appendChild(d);
+        const cv = d.querySelector('canvas'), cx = cv.getContext('2d'), zm = d.querySelector('.av-zm');
+        const base = 512 / Math.min(img.width, img.height); let z = 1, ox = 0, oy = 0;
+        const clamp = () => { const s = base * z, w = img.width * s, h = img.height * s; ox = Math.min(0, Math.max(512 - w, ox)); oy = Math.min(0, Math.max(512 - h, oy)); };
+        const draw = () => { clamp(); cx.clearRect(0, 0, 512, 512); cx.drawImage(img, ox, oy, img.width * base * z, img.height * base * z); };
+        ox = (512 - img.width * base) / 2; oy = (512 - img.height * base) * .35; draw();
+        const zoomTo = v => { const c = 256, s0 = base * z, k = (c - ox) / s0, l = (c - oy) / s0; z = Math.max(1, Math.min(4, v)); const s1 = base * z; ox = c - k * s1; oy = c - l * s1; zm.value = z; draw(); };
+        zm.oninput = () => zoomTo(+zm.value);
+        // صبع واحد كيحرك، وجوج صبعين كيكبرو ولا يصغرو
+        const pts = new Map(); let drag = null, pinch = null;
+        const dist = () => { const [a, b] = [...pts.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
+        cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          if (pts.size === 2) { pinch = { d: dist(), z }; drag = null; } else drag = { x: e.clientX, y: e.clientY, ox, oy, k: 512 / cv.clientWidth }; });
+        cv.addEventListener('pointermove', e => { if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          if (pinch && pts.size === 2) return zoomTo(pinch.z * dist() / pinch.d);
+          if (drag) { ox = drag.ox + (e.clientX - drag.x) * drag.k; oy = drag.oy + (e.clientY - drag.y) * drag.k; draw(); } });
+        const up = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (!pts.size) drag = null; };
+        cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+        d.querySelector('.d-go').onclick = () => d.remove();
+        d.querySelector('.d-stay').onclick = () => {
+          const o = document.createElement('canvas'); o.width = o.height = 256; o.getContext('2d').drawImage(cv, 0, 0, 256, 256);
+          let data = o.toDataURL('image/webp', .82); if (data.indexOf('image/webp') === -1) data = o.toDataURL('image/jpeg', .85);   // سفاري ما كيكتبش webp
+          const btn = d.querySelector('.d-stay'); btn.disabled = true; btn.innerHTML = '<span class="cx-spin sm"></span>';
+          App.pics.save(data).then(id => {
+            const prof = App.store.get('profile') || {}; prof.pic = data; prof.picId = id; App.store.set('profile', prof);
+            sel = id; d.remove(); draw0();
+          }).catch(() => { btn.disabled = false; btn.textContent = t('save'); App.cx.toast(t('photoErr')); });
+        };
+      }
       el.querySelector('.ui-back').addEventListener('click', () => App.back('home'));
       App.ui.fitTitle(el.querySelector('.ui-title'));
       draw();
@@ -7619,7 +7718,7 @@ window.App = (function () {
    ch-result: النتيجة (للنوعين). */
 (function () {
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const avOf = id => id === 'bot' ? window.ASSETS['bot_bot'] : window.ASSETS['av_' + App.data.av(id)];   // 'bot' = Arqamox
+  const avOf = id => id === 'bot' ? window.ASSETS['bot_bot'] : App.avSrc(App.data.av(id));   // 'bot' = Arqamox
   const first = n => String(n || '').trim().split(/\s+/)[0] || '';
   const fmt = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
 
@@ -7978,7 +8077,7 @@ window.App = (function () {
     const pic = window.ASSETS['res_rx_' + (RX[who] || who) + (won ? 'w' : 'l')] || avOf(prm.avs[k]);   // الحيوانات: rx_an01w …   // صورة الربح ولا الخسارة ديال الشخصية
     const [x, y, d] = f.win, s = d + 12;
     return '<div class="rs-card ' + (won ? 'won' : 'lost') + '" style="aspect-ratio:' + f.w + '/' + f.h + '">' +
-      '<div class="rs-hole" style="left:' + P(x - 6) + ';top:' + (((y - 6) / f.h) * 100).toFixed(2) + '%;width:' + P(s) + '"><img class="rs-pic" alt="" src="' + pic + '">' +
+      '<div class="rs-hole" style="left:' + P(x - 6) + ';top:' + (((y - 6) / f.h) * 100).toFixed(2) + '%;width:' + P(s) + '"><img class="rs-pic' + (App.pics.isPic(prm.avs[k]) ? ' real' : '') + '" alt="" src="' + pic + '">' +
         (won ? '<i class="rs-shine"></i>' : '<div class="rs-rain"></div>') + '</div>' +
       '<img class="rs-fr" alt="" src="' + window.ASSETS['res_fr_' + frame] + '"></div>';
   }
@@ -8509,6 +8608,7 @@ window.App = (function () {
   }
   /* دعوة واردة: قبول / رفض، تنتهي بعد 30 ث */
   /* الدعوة كتسنى حتى تكون اللعبة تشارجات كاملة (الواجهة الأولى، رسالة الترحيب، والصور) */
+  const spamLog = {};
   let invWait = null, loadedAt = document.readyState === 'complete' ? Date.now() : 0;
   if (!loadedAt) addEventListener('load', () => { loadedAt = Date.now(); });
   const appReady = () => loadedAt && Date.now() - loadedAt > 1500 && !document.getElementById('splash') && !document.querySelector('.wl-dim') &&
@@ -8524,6 +8624,9 @@ window.App = (function () {
     }
     // مشغول (معايا لاعبين ولا فماتش): كنردو «مشغول» باش الداعي ما يبقاش يتسنى 30 ث. بوحدي فغرفتي: الدعوة كتبان عادي
     if (App.duel.blocked().indexOf(inv.from.uid) !== -1) { App.net.answer(inv, false).catch(() => {}); return; }   // محظور: رفض بلا ما يبان
+    // بزاف ديال الدعوات من نفس الواحد (3 فدقيقتين): كنقترحو الحظر فالنافذة
+    const now = Date.now(), H = (spamLog[inv.from.uid] = (spamLog[inv.from.uid] || []).filter(x => now - x < 120000)); H.push(now);
+    const spam = H.length >= 3;
     if (App.net.state === 'busy' || document.querySelector('.cx-inv')) { App.net.answer(inv, 'busy').catch(() => {}); return; }
     // ما عندوش جولات متقنة (ولا رصيد): ما يقدرش يلعب أونلاين، كنرفضو وكنقولو ليه علاش
     if (!App.duel.tickets() || !App.duel.catalog().length) { App.net.answer(inv, false).catch(() => {}); App.cx.toast(t('cxNoTickets')); return; }
@@ -8532,8 +8635,9 @@ window.App = (function () {
     const title = (inv.size || 2) > 2 ? t('cxInvRoom').replace('%', C().esc(inv.from.n)).replace('#', inv.size) : t('cxChallenges').replace('%', C().esc(inv.from.n));
     const d = dlg('<span class="cx-av o big"><img alt="" src="' + C().avOf(inv.from.av) + '"><img class="mp-envb" alt="" src="' + window.ASSETS.mp_invite + '"></span><h2>' + title + ' ⚔️</h2>' +
       (inv.from.ch && inv.from.tcode !== (App.duel.prof().tcode || '') ? '<p class="cx-nat">' + t('cxNatHint') + '</p>' : '') +
+      (spam ? '<p class="cx-spam">⚠️ ' + t('cxSpam').replace('%', C().esc(inv.from.n || '')) + '</p>' : '') +
       '<p class="cx-left"></p><div class="btns"><button class="ui-btn cx-yes">' + t('cxAccept') + '</button><button class="ui-btn2 cx-no">' + t('cxRefuse') + '</button></div>' +
-      '<button class="cx-blk-l">🚫 ' + t('cxBlock') + '</button>', 'cx-inv');
+      '<button class="cx-blk-l' + (spam ? ' hot' : '') + '">🚫 ' + t('cxBlock') + '</button>', 'cx-inv');
     App.sound.combo();
     const left = d.querySelector('.cx-left'), tick = () => { left.textContent = t('cxEndsIn').replace('%', n); if (n-- <= 0) { clearInterval(T); d.remove(); } };
     const T = setInterval(tick, 1000); tick();
@@ -9159,7 +9263,7 @@ window.App = (function () {
 (function () {
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const A = () => window.ASSETS, t = k => App.t(k);
-  const avOf = id => A()['av_' + App.data.av(id)];
+  const avOf = id => App.avSrc(App.data.av(id));
   const lvName = n => (App.t('levels') || [])[(n || 1) - 1] || '';
   const SUBC = { math: '#fd7e0b', fr: '#2f9be8', ar: '#e9558a', sci: '#36b34a', soc: '#4a5bd4', isl: '#11997e' }, SUBI = { math: 'subMath', fr: 'subFr', ar: 'subAr', sci: 'subSci', soc: 'subSoc', isl: 'subIsl' };
   const CLC = ['#2f9be8', '#36b34a', '#8b5cf6', '#e9558a', '#fd7e0b', '#1aa3b5', '#d6a400', '#6a6fd8', '#e2453c'];
@@ -9425,7 +9529,7 @@ window.App = (function () {
       const st = { sub: (prm && prm.sub) || 'math' };
       el.classList.add('form', 'tc', 'ms');
       el.innerHTML = '<div class="form-body">' + App.ui.head(t('navStats'), false) + '<div class="tc-body">' +
-        '<div class="tc-who"><span class="a"><img alt="" src="' + A['av_' + App.data.av(p.avatar, p.gender)] + '"></span><span class="tx"><b></b><small>' + esc((t('levels') || [])[(p.level || 1) - 1] || '') + '</small><i dir="ltr">' + App.duel.myCode() + '</i></span>' +
+        '<div class="tc-who"><span class="a"><img alt="" src="' + App.avSrc(App.data.av(p.avatar, p.gender)) + '"></span><span class="tx"><b></b><small>' + esc((t('levels') || [])[(p.level || 1) - 1] || '') + '</small><i dir="ltr">' + App.duel.myCode() + '</i></span>' +
           '<img class="rk" alt="" src="' + A['rank_' + face] + '"></div>' +
         // مشاركة النتائج مع ولي الأمر (بطاقة صورة)
         '<button class="sh-share">📤 ' + t('shShareBtn') + '</button>' +
@@ -9552,7 +9656,7 @@ window.App = (function () {
       const L = App.lang;
 
       el.innerHTML = '<div class="form-body mi">' + App.ui.head(t('navInfo')) +
-        '<div class="mi-card"><button class="mi-av" aria-label="avatar"><img alt="" src="' + A['av_' + App.data.av(p.avatar, p.gender)] + '"><i>✏️</i></button>' +
+        '<div class="mi-card"><button class="mi-av" aria-label="avatar"><img alt="" src="' + App.avSrc(App.data.av(p.avatar, p.gender)) + '"><i>✏️</i></button>' +
           '<b class="mi-name"></b>' +
           // صندوق واحد: الرمز والرقم السري، كل واحد فسطر أفقي (العنوان: القيمة ‹زر›)
           '<div class="mi-key">' + (p.secret ? '<small>🔑 ' + t('keyNote') + '</small>' : '') +
@@ -9636,7 +9740,7 @@ window.App = (function () {
         el.innerHTML = '<div class="form-body ac">' + App.ui.head(t('acTitle')) + '<p class="ac-sub">' + t('acSub') + '</p>' +
           '<div class="ac-list">' + L.map(a =>
             '<div class="ac-it"><button class="ac-go" data-i="' + a.i + '">' +
-              '<span class="ac-av">' + (a.av ? '<img alt="" src="' + A['av_' + a.av] + '">' : '<img class="ph" alt="" src="' + A.icUser + '">') + '</span>' +
+              '<span class="ac-av">' + (a.av ? '<img alt="" src="' + App.avSrc(a.av) + '">' : '<img class="ph" alt="" src="' + A.icUser + '">') + '</span>' +
               '<span class="tx"><b>' + esc(a.name) + '</b><small>' + (a.wait ? '⏳ ' + t('miWait')
                 : a.role === 'teacher' ? '👩‍🏫 ' + t('acTeacher') : '<span>' + esc((t('levels') || [])[(a.level || 1) - 1] || '') + '</span><span dir="ltr">⭐ ' + a.stars + '</span>') + '</small></span>' +
               '<i class="go"></i></button>' +
@@ -10336,7 +10440,7 @@ window.App = (function () {
 (function () {
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const num = n => String(Math.round(n || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');   // 4 850
-  const avImg = id => window.ASSETS['av_' + App.data.av(id)];
+  const avImg = id => App.avSrc(App.data.av(id));
 
   App.register('ranking', {
     tab: 'challenges',
