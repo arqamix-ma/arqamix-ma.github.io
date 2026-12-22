@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="arqx-v" content="2.7.5">
+<meta name="arqx-v" content="2.7.7">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#fcf3ec">
 <title>Arqam-x</title>
@@ -601,7 +601,7 @@ html[dir=rtl] .hm-subs .hm-sub:not(.brain) .hm-go::after{left:7px}
 .pl-grid .pl-c{aspect-ratio:var(--car,8/5)}
 /* اللوحة في وسط الشاشة تماما (نفس المساحة فوقها وتحتها) متى سمح المكان */
 .pl-grid.mid{position:absolute;left:50%;transform:translateX(-50%);margin:0}
-.pl-c{position:relative;border:0;border-radius:18px;padding:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;
+.pl-c{position:relative;border:0;border-radius:12px;padding:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;
   font:750 19px/1.2 var(--font);text-align:center;transition:transform .12s,box-shadow .12s;touch-action:manipulation;min-width:0;overflow:hidden}
 .pl-c span{display:block;max-width:100%;overflow:hidden;word-break:normal;overflow-wrap:normal}
 .pl-c span:has(svg){height:100%;display:flex;align-items:center;justify-content:center}
@@ -710,19 +710,21 @@ html[dir=rtl] .hm-subs .hm-sub:not(.brain) .hm-go::after{left:7px}
 .pl-c.pic span{width:100%}
 .pl-c.pic span img{height:95%;max-height:95%;max-width:95%;object-fit:contain}
 /* Construire des phrases: المعنى + الخانات فوق، والكلمات في اللوحة */
-.sn-box{margin:6px auto 0;max-width:560px;display:flex;flex-direction:column;gap:7px}
+.sn-box{position:relative;margin:6px auto 0;max-width:560px;display:flex;flex-direction:column;gap:7px}
+.sn-box>.pl-msg{position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);z-index:5;margin:0;min-height:0;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:92%;padding:2px 14px;border-radius:99px;background:#fff;box-shadow:0 2px 8px rgba(15,63,79,.18);font:800 13.5px/1.4 var(--font);pointer-events:none}   /* بناء الجمل: الرسالة فوق الجملة (بلا فراغ بين الجملة والعداد) */
+.sn-box>.pl-msg:empty{display:none}
+.pl-top:has(.sn-box)+.pl-bar{margin-top:14px}
 .sn-mean{background:#fff;border-radius:16px;padding:7px 12px;text-align:center;font:750 clamp(18px,5.4vw,24px)/1.3 var(--font);color:var(--ink);box-shadow:0 0 0 2px #eedcb8,0 3px 0 #ead7ae}
 .sn-box.pic .sn-mean{font-size:clamp(34px,11vw,54px);line-height:1.15;padding:6px 12px}   /* الصورة (ولا الإيموجي حتى تجي) */
 .sn-box.pic .sn-mean:has(img){padding:5px}
-.sn-box.pic .sn-mean img{display:block;margin:0 auto;height:min(27vh,56vw);aspect-ratio:4/3;width:auto;max-width:100%;object-fit:cover;border-radius:12px}   /* الصورة 4:3 */
+.sn-box.pic .sn-mean img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px}   /* الصورة عريضة 16:9 على عرض الشاشة، والبطاقات تحتها (المركز: --fp) */
 .sn-box.pic .sn-slots{display:none}   /* الصورة: بلا خانات، البطاقات كيضويو بالرقم */
 .pl-c.sn-c.pk{position:relative;background:#2fbf6b;color:#fff;box-shadow:0 0 0 3px #fff,0 0 0 6px #7fdca4,0 4px 0 #1d8a4a;pointer-events:none}
 .pl-c.sn-c.pk::after{content:attr(data-n);position:absolute;top:4px;inset-inline-end:6px;min-width:20px;height:20px;border-radius:10px;background:#fff;color:#1d8a4a;font:900 13px/20px var(--font);text-align:center}
-.sn-slots{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}
-.sn-slots i{font-style:normal;min-width:46px;height:36px;padding:0 7px;border-radius:11px;border:2.5px dashed #c9b58a;background:#fff8e8;display:flex;align-items:center;justify-content:center;
-  font:750 clamp(14px,4vw,18px)/1 var(--font);color:var(--ink);box-sizing:border-box}
-.sn-slots i.f{border:2.5px solid #4fae3e;background:#e7f8dc;animation:sn-in .25s}
-.sn-slots.ok i{background:#c9f2b5;border-color:#2f9a3c}
+.sn-slots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;background:#fff;border-radius:14px;padding:8px 10px;box-shadow:0 0 0 2px #eedcb8,0 3px 0 #ead7ae}   /* الجملة: سطر أبيض، الخانات رمادية خفيفة، والكلمة كتولي خضرا */
+.sn-slots i{font-style:normal;min-width:48px;height:36px;padding:0 9px;border-radius:9px;background:#eef4f5;box-shadow:inset 0 -3px 0 #d5e3e6;display:flex;align-items:center;justify-content:center;font:800 clamp(15px,4.4vw,20px)/1 var(--font);color:var(--ink)}
+.sn-slots i.f{background:#2fbf6b;color:#fff;box-shadow:inset 0 -3px 0 #1d8a4a;animation:sn-in .25s}
+.sn-slots.ok i{background:#1d9a52;box-shadow:inset 0 -3px 0 #146c39}
 @keyframes sn-in{from{transform:scale(.7);opacity:.3}to{transform:none;opacity:1}}
 .pl-c.sn-c span{font-weight:750;white-space:nowrap}
 .pl-c.sn-c.used{opacity:.16;pointer-events:none;box-shadow:none}
@@ -1636,7 +1638,7 @@ button.plc{cursor:pointer}
    نفس الشبكة ديال الجولات العادية (3 × 4)، السؤال برا اللوحة فوقها، والخانات الخاوية قطع الشعار */
 .sp-q{flex:none;display:flex;align-items:center;justify-content:center;min-height:36px;margin:0 4px 6px;padding:5px 12px;border-radius:14px;background:#fff;box-shadow:0 0 0 2.5px var(--c,#1FA3B3),0 3px 8px rgba(15,63,79,.12);box-sizing:border-box}
 .sp-q[hidden]{display:none}
-.sp-q img.sp-pic{display:block;height:min(14vh,30vw);aspect-ratio:4/3;width:auto;object-fit:cover;border-radius:10px}   /* بناء الجمل بالعربية: الصورة */
+.sp-q img.sp-pic{display:block;height:min(14vh,30vw);aspect-ratio:16/9;width:auto;object-fit:cover;border-radius:10px}   /* بناء الجمل بالعربية: الصورة */
 .sp-q span{display:flex;align-items:center;gap:6px;font:800 16px/1.25 var(--font);color:var(--ink);text-align:center}
 .dl-half .sp-q{margin:0 0 5px;min-height:32px}
 .dl-sp .sp-c{position:relative}
@@ -1658,13 +1660,6 @@ button.plc{cursor:pointer}
 /* اختيار المواضيع: «زربو!» البطاقة كتهتز (اللي صيفط واللي توصل) */
 .rmc.nudge{animation:mp-nudge .45s ease 3}
 @media (prefers-reduced-motion:reduce){.rmc.nudge{animation:none}}
-/* شحال سالاو (أونلاين): شارة على الحاشية التحتانية ديال اللوحة */
-.brd .fin-n{position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:4px;padding:3px 12px;border-radius:99px;background:#fff;box-shadow:0 0 0 2.5px var(--c,#1FA3B3),0 3px 8px rgba(15,63,79,.15);font:800 13px/1.2 var(--font);color:var(--ink);white-space:nowrap}
-.brd .fin-n[hidden]{display:none}
-.brd .fin-n b{font-size:15px;color:#178a4a}
-.brd .fin-n.pop{animation:fin-pop .5s cubic-bezier(.3,1.6,.5,1)}
-@keyframes fin-pop{0%{transform:translateX(-50%) scale(.5)}100%{transform:translateX(-50%) scale(1)}}
-@media (prefers-reduced-motion:reduce){.brd .fin-n.pop{animation:none}}
 /* الدعوات الكثيرة: تنبيه، وزر الحظر بارز */
 .cx-inv .cx-spam{margin:4px 0 0;padding:6px 10px;border-radius:10px;background:#fff4e6;color:#b3540a;font:700 13px/1.4 var(--font)}
 .cx-blk-l.hot{color:#d33;font-weight:900;text-decoration:underline}
@@ -1999,11 +1994,14 @@ html[dir=ltr] .ac-go .go{transform:rotate(-135deg)}
 .lg-help{font:700 13.5px/1.5 var(--font);color:#6f8a91;text-align:center;margin:14px 8px 0}
 .ac-login{margin-top:10px}
 .su-login{display:block;margin:14px auto 0;border:0;background:none;font:750 16px var(--font);color:var(--teal);text-decoration:underline;cursor:pointer}
-.ui-key{background:#fff7ee;border:2px dashed #ffc27a;border-radius:18px;padding:10px 12px;margin:12px 0 0;text-align:center}
-.ui-key small{display:block;font:700 12.5px/1.4 var(--font);color:#8a5a14}
-.ui-key .k{display:flex;justify-content:center;gap:12px;margin:4px 0}
-.ui-key b{flex:0 1 auto;min-width:0;overflow:hidden;white-space:nowrap;font:750 22px/1.3 var(--font);color:var(--orange);letter-spacing:2px}   /* الرمز ديما فسطر واحد، وكيصغر إلا ما دخلش (App.ui.fitKey) */
-.ui-key b i{font-style:normal;display:block;font:700 11.5px var(--font);color:#8a5a14;letter-spacing:0}
+.ui-hero.wt-hero{width:clamp(72px,22vw,104px);height:auto;margin-bottom:4px}
+.ui-key+.ui-sum{margin-top:12px}
+.ui-key{background:#fff7ee;border:2px solid #ffd49e;border-radius:18px;padding:8px 10px 10px;margin:12px 0 0}
+.ui-key .r{display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:8px 12px;margin:0 0 6px;box-shadow:0 1px 3px rgba(15,63,79,.08)}
+.ui-key .r span{flex:none;font:750 15px/1.3 var(--font);color:var(--ink)}
+.ui-key .r b{flex:1;min-width:0;text-align:center;overflow:hidden;white-space:nowrap;font:800 22px/1.3 var(--font);color:var(--orange);letter-spacing:2px}
+.ui-key small{display:block;margin-top:2px;text-align:center;font:700 13px/1.5 var(--font);color:#8a5a14}   /* شاشة الانتظار: الرمز وكلمة المرور */
+   /* الرمز ديما فسطر واحد، وكيصغر إلا ما دخلش (App.ui.fitKey) */
 .mi-acts .ui-btn2,.ac-login{width:100%}
 .tv-exp{min-height:1.3em;margin:4px 0 0;font:700 13.5px/1.3 var(--font);color:#6f8a91;text-align:center}
 
@@ -2288,6 +2286,8 @@ html[dir=rtl] #ntf-toast i{scale:-1 1}
 .rk-empty{margin:24px 8px;text-align:center;font:750 16px/1.6 var(--font);color:#5d7a82}
 .rk-retry{align-self:center}
 /* زر الترتيب فساحة التحدي */
+.cx-mode.bot,.cx-mode.local{min-height:clamp(86px,13vh,108px);padding:10px 16px}
+.cx-mode.bot .ic,.cx-mode.local .ic{width:clamp(64px,19vw,80px)}   /* Arqamox ونفس الهاتف: أقصر من «عبر الإنترنت» */
 .cx-mode.rank{min-height:clamp(78px,12vh,96px);background:linear-gradient(135deg,#ffc94a,#f2a000)}
 .cx-mode.rank .ic{width:clamp(58px,17vw,70px)}
 @media (prefers-reduced-motion:reduce){.rk-pod,.rk-wait i{animation:none}}
@@ -2508,7 +2508,7 @@ window.App = (function () {
     resendIn: { ar: 'إعادة الإرسال بعد', fr: 'Renvoyer dans', en: 'Resend in' },
     sec: { ar: 'ث', fr: 's', en: 's' },
     sWaitTitle: { ar: 'وصل طلبك إلى الأستاذ', fr: 'Ta demande est envoyée', en: 'Your request was sent' },
-    sWaitText: { ar: 'انتظر حتى يوافق أستاذك، وستدخل إلى اللعبة مباشرة.', fr: "Attends que ton professeur l'accepte, puis tu entreras dans le jeu.", en: 'Wait for your teacher to accept, then you will enter the game.' },
+    sWaitText: { ar: 'انتظر موافقة الأستاذ، وستدخل إلى اللعبة مباشرة.', fr: "Attends que ton professeur l'accepte, puis tu entreras dans le jeu.", en: 'Wait for your teacher to accept, then you will enter the game.' },
     tWaitTitle: { ar: 'تم تأكيد بريدك الإلكتروني', fr: 'Ton e-mail est confirmé', en: 'Your email is confirmed' },
     tWaitText: { ar: 'حسابك الآن في انتظار موافقة إدارة اللعبة. سيُفعَّل بعد الموافقة.', fr: "Ton compte attend la validation de l'administration du jeu.", en: 'Your account is waiting for approval by the game administration.' },
     independentShort: { ar: 'أستاذ مستقل', fr: 'Indépendant', en: 'Independent' },
@@ -2640,14 +2640,14 @@ window.App = (function () {
     netErr: { ar: 'تعذر الاتصال، تأكد من الإنترنت وحاول مرة أخرى', fr: 'Connexion impossible, vérifie Internet et réessaie', en: 'Connection failed, check the internet and try again' },
     mailErr: { ar: 'تعذر إرسال الرمز إلى بريدك، حاول بعد قليل', fr: 'Impossible d’envoyer le code, réessaie plus tard', en: 'Could not send the code, try again later' },
     lgTitle: { ar: 'دخول بحسابي', fr: 'Me connecter', en: 'Sign in' },
-    lgSub: { ar: 'اكتب رمزك ورقمك السري لتجد حسابك وتقدمك', fr: 'Écris ton code et ton code secret pour retrouver ton compte', en: 'Type your code and secret number to find your account' },
-    lgPin: { ar: 'الرقم السري', fr: 'Code secret', en: 'Secret number' },
+    lgSub: { ar: 'اكتب رمزك وكلمة المرور لتجد حسابك وتقدمك', fr: 'Écris ton code et ton code secret pour retrouver ton compte', en: 'Type your code and secret number to find your account' },
+    lgPin: { ar: 'كلمة المرور', fr: 'Mot de passe', en: 'Password' },
     lgGo: { ar: 'دخول', fr: 'Entrer', en: 'Enter' },
-    lgBad: { ar: 'الرمز أو الرقم السري غير صحيح', fr: 'Code ou code secret incorrect', en: 'Wrong code or secret number' },
-    lgHelp: { ar: 'تجد رمزك ورقمك السري في «معلوماتي» على التليفون الذي تسجلت فيه.', fr: 'Ton code et ton code secret sont dans « Mes infos » sur le téléphone où tu t’es inscrit.', en: 'Your code and secret number are in “My info” on the phone you signed up with.' },
+    lgBad: { ar: 'الرمز أو كلمة المرور غير صحيحة', fr: 'Code ou code secret incorrect', en: 'Wrong code or secret number' },
+    lgHelp: { ar: 'تجد رمزك وكلمة المرور في «معلوماتي» على التليفون الذي تسجلت فيه.', fr: 'Ton code et ton code secret sont dans « Mes infos » sur le téléphone où tu t’es inscrit.', en: 'Your code and secret number are in “My info” on the phone you signed up with.' },
     lgHave: { ar: 'عندي حساب: دخول بالرمز', fr: 'J’ai un compte : me connecter', en: 'I have an account: sign in' },
     lgOther: { ar: 'دخول بحساب آخر', fr: 'Autre compte', en: 'Another account' },
-    keyNote: { ar: 'احفظ رمزك ورقمك السري لتدخل بهما من أي تليفون', fr: 'Garde ton code et ton code secret pour jouer sur un autre téléphone', en: 'Keep your code and secret number to play on any phone' },
+    keyNote: { ar: 'احفظ الرمز وكلمة المرور: بهما تسترجع حسابك إذا ضاع منك أو غيّرت التليفون', fr: 'Garde ton code et ton mot de passe : ils te permettent de retrouver ton compte si tu le perds ou changes de téléphone', en: 'Keep your code and password: they get your account back if you lose it or change phones' },
     wtRefused: { ar: 'لم يقبل الأستاذ طلبك. تأكد من رمز أستاذك وأعد التسجيل.', fr: 'Ton prof n’a pas accepté ta demande. Vérifie son code et réinscris-toi.', en: 'Your teacher did not accept your request. Check the code and sign up again.' },
     tReqTitle: { ar: 'طلبات تسجيل جديدة', fr: 'Nouvelles demandes', en: 'New requests' },
     verifySending: { ar: 'جار إرسال الرمز…', fr: 'Envoi du code…', en: 'Sending the code…' },
@@ -2951,7 +2951,6 @@ window.App = (function () {
     updText: { ar: 'نسخة جديدة من اللعبة متوفرة (%). حدّث لعبتك لتلعب مع أصدقائك بنفس النسخة.', fr: 'Une nouvelle version du jeu est disponible (%). Mets ton jeu à jour pour jouer avec tes amis.', en: 'A new version of the game is available (%). Update to play with your friends.' },
     updNow: { ar: 'حدّث لعبتك الآن', fr: 'Mettre à jour', en: 'Update now' },
     updLater: { ar: 'لاحقا', fr: 'Plus tard', en: 'Later' },
-    cxFinN: { ar: 'أنهَوا', fr: 'ont fini', en: 'done' },
     cxNudged: { ar: '% يستعجلك! اختر موضوعك', fr: '% te presse ! Choisis ton thème', en: '% is waiting! Pick your topic' },
     cxNudgeSent: { ar: 'نبّهتَ %', fr: 'Tu as relancé %', en: 'You nudged %' },
     cxStarCap: { ar: 'بلغتَ الحد اليومي للنجوم ضد Arqamox وهو 10 نجوم. يمكنك ربح المزيد غدا، ولكن يمكنك اللعب مع Arqamox متى شئت', fr: 'Tu as atteint la limite du jour contre Arqamox : 10 étoiles. Tu pourras en gagner d\u2019autres demain, mais tu peux jouer contre Arqamox quand tu veux', en: 'You reached today\u2019s limit against Arqamox: 10 stars. You can win more tomorrow, but you can play Arqamox whenever you like' },
@@ -2963,6 +2962,7 @@ window.App = (function () {
     cxLeftShort: { ar: 'غادر', fr: 'parti', en: 'left' },
     cxRankN: { ar: 'الرتبة %', fr: '%ᵉ place', en: 'Rank %' },
     cxBackChal: { ar: 'التحديات', fr: 'Défis', en: 'Challenges' },
+    keyCode: { ar: 'الرمز', fr: 'Code', en: 'Code' },
     myCode: { ar: 'رمزي', fr: 'Mon code', en: 'My code' },
     cxCopied: { ar: 'تم النسخ ✓', fr: 'Copié ✓', en: 'Copied ✓' },
     tMyCode: { ar: 'رمزي (يكتبه التلميذ عند التسجيل)', fr: 'Mon code (l’élève l’écrit à l’inscription)', en: 'My code (students type it when signing up)' },
@@ -3106,7 +3106,7 @@ window.App = (function () {
     wlOk: { ar: 'رائع! 👍', fr: 'Super ! 👍', en: 'Great! 👍' },
   };
   App.lang = 'ar';
-  App.VERSION = '2.7.5';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
+  App.VERSION = '2.7.7';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
   App.t = function (key, lang) { const e = T[key]; return e ? (e[lang || App.lang] || e.ar) : key; };   // lang: لغة ثابتة (مادة بلغتها)
   /* لغة الواجهة التي اختارها اللاعب. App.lang قد تختلف عنها مؤقتا داخل شاشات مادة لغتها ثابتة (العربية، الفرنسية) */
   App.uiLang = 'ar';
@@ -3304,11 +3304,11 @@ window.App = (function () {
     /* إلى أين بعد زر play: حسب حالة الحساب المحفوظ على هذا الجهاز */
     /* بطاقة «احفظ رمزك ورقمك السري» (للدخول من جهاز آخر). الرقم مخفي حتى الضغط عليه */
     /* الرمز والرقم السري: كل واحد فسطر واحد، وكيصغر حتى يدخل */
-    fitKey(root) { (root || document).querySelectorAll('.ui-key .k b').forEach(b => App.ui.fit(b, 22, 12)); },
-    key(code, secret) {
+    fitKey(root) { (root || document).querySelectorAll('.ui-key .r b').forEach(b => App.ui.fit(b, 22, 12)); },
+    key(code, secret) {   // سطر للرمز وسطر لكلمة المرور (باينة)، وتحتهم علاش خاصو يحفظهم
       if (!code || !secret) return '';
-      return '<div class="ui-key"><small>🔑 ' + App.t('keyNote') + '</small><div class="k" dir="ltr"><b>' + code + '<i>' + App.t('myCode') + '</i></b>' +
-        '<b class="pin" data-p="' + secret + '" onclick="this.firstChild.textContent=this.firstChild.textContent===\'••••••\'?this.dataset.p:\'••••••\'">••••••<i>' + App.t('lgPin') + ' 👁</i></b></div></div>';
+      return '<div class="ui-key"><div class="r"><span>' + App.t('keyCode') + ':</span><b dir="ltr">' + code + '</b></div>' +
+        '<div class="r"><span>' + App.t('lgPin') + ':</span><b dir="ltr">' + secret + '</b></div><small>🔑 ' + App.t('keyNote') + '</small></div>';
     },
     /* بعد زر play: من لعب في هذا الجهاز يختار حسابه، وإلا إنشاء حساب */
     afterStart() { return App.account.list().length ? 'accounts' : 'signup'; }
@@ -4849,25 +4849,25 @@ window.App = (function () {
 /* ===== «ركّب الجملة من الصورة» (العربية · بناء الجمل): 8 جولات × 6 جمل، كل جملة بصورتها =====
    [الجملة، الترتيب الثاني المقبول ('' = ترتيب واحد)، الكلمتان الزائدتان، رقم الصورة (assets/spic/NN.webp)].
    الجملة كتبدا بالاسم ولا بالفعل، والباقي فبلاصتو. العطف: الواو لاصقة.
-   الزائدتان قريبتان من الصحيحة باش يبان الإتقان: نفس الكلمة بجنس آخر، ولا معرّفة (الصفة)، ولا جمع (الفعل)،
+   الكلمات الزائدة قريبة من الصحيحة، وديما 6 بطاقات (الجملة + الزائدة) باش يبان الإتقان: نفس الكلمة بجنس آخر، ولا معرّفة (الصفة)، ولا جمع (الفعل)،
    ولا بلا تنوين (المفعول)، ولا حرف جر آخر، ولا بلا واو العطف.
    التدرج: اسمية من كلمتين ← فعل + فاعل ← + مفعول به ← + جار ومجرور ولا ظرف ← + صفة ← + عطف */
 (function () {
   const ALL = [
     // اسمية من كلمتين (مبتدأ + خبر): ترتيب واحد
-    ['السماء صافية', '', 'صافي الصافية', 1], ['الشاي ساخن', '', 'ساخنة الساخن', 2], ['الوردة حمراء', '', 'أحمر الحمراء', 3], ['الفيل كبير', '', 'كبيرة الكبير', 4],
-    ['البحر هادئ', '', 'هادئة الهادئ', 5], ['القطة نائمة', '', 'نائم النائمة', 6], ['الحقيبة ثقيلة', '', 'ثقيل الثقيلة', 7], ['الباب مفتوح', '', 'مفتوحة المفتوح', 8],
+    ['السماء صافية', '', 'صافي الصافية سماء صافيات', 1], ['الشاي ساخن', '', 'ساخنة الساخن شاي ساخنان', 2], ['الوردة حمراء', '', 'أحمر الحمراء وردة حمر', 3], ['الفيل كبير', '', 'كبيرة الكبير فيل كبار', 4],
+    ['البحر هادئ', '', 'هادئة الهادئ بحر هادئان', 5], ['القطة نائمة', '', 'نائم النائمة قطة نائمات', 6], ['الحقيبة ثقيلة', '', 'ثقيل الثقيلة حقيبة ثقيلات', 7], ['الباب مفتوح', '', 'مفتوحة المفتوح باب مفتوحان', 8],
     // فعل + فاعل
-    ['نام الطفل', 'الطفل نام', 'نامت ناموا', 9], ['يسبح السمك', 'السمك يسبح', 'تسبح يسبحون', 10], ['يطير العصفور', 'العصفور يطير', 'تطير يطيرون', 11], ['تبكي الطفلة', 'الطفلة تبكي', 'يبكي يبكون', 12],
-    ['ينبح الكلب', 'الكلب ينبح', 'تنبح ينبحون', 13], ['تشرق الشمس', 'الشمس تشرق', 'يشرق يشرقون', 14], ['يضحك الجد', 'الجد يضحك', 'تضحك يضحكون', 15], ['تجري الفتاة', 'الفتاة تجري', 'يجري يجرون', 16],
+    ['نام الطفل', 'الطفل نام', 'نامت ناموا نمت نمنا', 9], ['يسبح السمك', 'السمك يسبح', 'تسبح يسبحون أسبح نسبح', 10], ['يطير العصفور', 'العصفور يطير', 'تطير يطيرون أطير نطير', 11], ['تبكي الطفلة', 'الطفلة تبكي', 'يبكي يبكين أبكي نبكي', 12],
+    ['ينبح الكلب', 'الكلب ينبح', 'تنبح ينبحون أنبح ننبح', 13], ['تشرق الشمس', 'الشمس تشرق', 'يشرق يشرقون أشرق نشرق', 14], ['يضحك الجد', 'الجد يضحك', 'تضحك يضحكون أضحك نضحك', 15], ['تجري الفتاة', 'الفتاة تجري', 'يجري يجرين أجري نجري', 16],
     // فعل + فاعل + مفعول به
-    ['يأكل الولد تفاحة', 'الولد يأكل تفاحة', 'تأكل يأكلون', 17], ['تشرب البنت حليبا', 'البنت تشرب حليبا', 'يشرب حليب', 18], ['يقرأ الجد كتابا', 'الجد يقرأ كتابا', 'تقرأ كتاب', 19],
-    ['تسقي الأم الوردة', 'الأم تسقي الوردة', 'يسقي يسقون', 20], ['يركب الفلاح الحمار', 'الفلاح يركب الحمار', 'تركب يركبون', 21], ['تكتب المعلمة الدرس', 'المعلمة تكتب الدرس', 'يكتب يكتبون', 22],
-    ['يرسم الطفل شجرة', 'الطفل يرسم شجرة', 'ترسم يرسمون', 23], ['يغسل الأب السيارة', 'الأب يغسل السيارة', 'تغسل يغسلون', 24],
+    ['يأكل الولد تفاحة', 'الولد يأكل تفاحة', 'تأكل يأكلون آكل', 17], ['تشرب البنت حليبا', 'البنت تشرب حليبا', 'يشرب حليب أشرب', 18], ['يقرأ الجد كتابا', 'الجد يقرأ كتابا', 'تقرأ كتاب أقرأ', 19],
+    ['تسقي الأم الوردة', 'الأم تسقي الوردة', 'يسقي يسقون أسقي', 20], ['يركب الفلاح الحمار', 'الفلاح يركب الحمار', 'تركب يركبون أركب', 21], ['تكتب المعلمة الدرس', 'المعلمة تكتب الدرس', 'يكتب يكتبون أكتب', 22],
+    ['يرسم الطفل شجرة', 'الطفل يرسم شجرة', 'ترسم يرسمون أرسم', 23], ['يغسل الأب السيارة', 'الأب يغسل السيارة', 'تغسل يغسلون أغسل', 24],
     // + جار ومجرور ولا ظرف
     ['يلعب الولد في الحديقة', 'الولد يلعب في الحديقة', 'تلعب على', 25], ['تسبح البطة في البحيرة', 'البطة تسبح في البحيرة', 'يسبح تحت', 26], ['ينام القط تحت الطاولة', 'القط ينام تحت الطاولة', 'تنام فوق', 27],
     ['تجلس البنت على الكرسي', 'البنت تجلس على الكرسي', 'يجلس تحت', 28], ['يطير العصفور فوق الشجرة', 'العصفور يطير فوق الشجرة', 'تطير تحت', 29], ['تطبخ الأم في المطبخ', 'الأم تطبخ في المطبخ', 'يطبخ على', 30],
-    ['يقف الشرطي أمام المدرسة', 'الشرطي يقف أمام المدرسة', 'تقف خلف', 31], ['يستيقظ الجد صباحا', 'الجد يستيقظ صباحا', 'تستيقظ مساء', 32],
+    ['يقف الشرطي أمام المدرسة', 'الشرطي يقف أمام المدرسة', 'تقف خلف', 31], ['يستيقظ الجد صباحا', 'الجد يستيقظ صباحا', 'تستيقظ مساء أستيقظ', 32],
     // + صفة
     ['تركب البنت دراجة حمراء', 'البنت تركب دراجة حمراء', 'أحمر الحمراء', 33], ['يأكل الطفل موزة صفراء', 'الطفل يأكل موزة صفراء', 'أصفر الصفراء', 34], ['يحمل الولد حقيبة ثقيلة', 'الولد يحمل حقيبة ثقيلة', 'ثقيل الثقيلة', 35],
     ['تلبس الأم ثوبا أخضر', 'الأم تلبس ثوبا أخضر', 'خضراء الأخضر', 36], ['يشرب الجد شايا ساخنا', 'الجد يشرب شايا ساخنا', 'ساخنة الساخن', 37], ['ترسم الطفلة قطة صغيرة', 'الطفلة ترسم قطة صغيرة', 'صغير الصغيرة', 38],
@@ -4876,11 +4876,13 @@ window.App = (function () {
     ['يشرب الولد الحليب والعصير', 'الولد يشرب الحليب والعصير', 'تشرب العصير', 41], ['تأكل البنت الخبز والجبن', 'البنت تأكل الخبز والجبن', 'يأكل الجبن', 42], ['يحمل الأب الحقيبة والمظلة', 'الأب يحمل الحقيبة والمظلة', 'تحمل المظلة', 43],
     ['تسقي الأم الوردة والشجرة', 'الأم تسقي الوردة والشجرة', 'يسقي الشجرة', 44], ['يرسم الطفل الشمس والقمر', 'الطفل يرسم الشمس والقمر', 'ترسم القمر', 45], ['تشتري الأم الخضر والفواكه', 'الأم تشتري الخضر والفواكه', 'يشتري الفواكه', 46],
     ['يطعم الفلاح الدجاج والبقر', 'الفلاح يطعم الدجاج والبقر', 'تطعم البقر', 47], ['تلبس البنت القبعة والمعطف', 'البنت تلبس القبعة والمعطف', 'يلبس المعطف', 48]];
+  /* الصورة كتتقص 16:9: فين كيكون المهم (٪ من الفوق). الافتراضي 40 */
+  const FP = { 23: 85, 38: 90, 40: 85, 41: 95, 42: 95, 45: 95 };
   App.data.SENT_PIC = Array.from({ length: 8 }, (_, r) => ALL.slice(r * 6, r * 6 + 6));
   /* الجملة كعنصر: w الكلمات، alts الترتيبات المقبولة، x الزائدتان، img الصورة */
   App.data.picItem = (n, [f, alt, x, g], i) => {
     const w = f.split(' ');
-    return { id: i, w, alts: [w].concat(alt ? [alt.split(' ')] : []), x: x.split(' '), a: '', img: (window.ASSETS || {})['spic_' + String(g).padStart(2, '0')] || '' };
+    return { id: i, w, alts: [w].concat(alt ? [alt.split(' ')] : []), x: x.split(' '), a: '', img: (window.ASSETS || {})['spic_' + String(g).padStart(2, '0')] || '', fp: FP[g] || 40 };
   };
   /* الكلمات اللي تقدر تجي من بعد got (حسب الترتيبات المقبولة) */
   App.data.picNext = (c, got) => [...new Set(c.alts.filter(v => got.every((g, k) => v[k] === g)).map(v => v[got.length]).filter(Boolean))];
@@ -5268,7 +5270,7 @@ window.App = (function () {
       }
       function snRender() {
         const P = s.xp, c = P.rd.S[P.cur], AR = P.rd.ar;
-        spQ(c.img ? '<img class="sp-pic" alt="" src="' + c.img + '">' : esc(c.a), P.rd.pic || [...c.a].length <= 4);   // المعنى إيموجي (ولا الصورة): كبير
+        spQ(c.img ? '<img class="sp-pic" alt="" src="' + c.img + '" style="object-position:50% ' + c.fp + '%">' : esc(c.a), P.rd.pic || [...c.a].length <= 4);   // المعنى إيموجي (ولا الصورة): كبير
         const G = P.rd.pic ? P.got : c.w;   // الصورة: بالترتيب اللي ختار
         box.innerHTML = '<div class="sp-sn' + (P.rd.pic ? ' pic' : '') + '" dir="' + (AR ? 'rtl' : 'ltr') + '">' + c.w.map((w, k) => '<i class="' + (k < P.pos ? 'f' : '') + '">' + (k < P.pos ? esc((k === 0 ? capW(G[k]) : G[k]) + (k === c.w.length - 1 && !AR ? '.' : '')) : '') + '</i>').join('') + '</div>' +
           P.cells.map((o, i) => !o || (o.u && !P.rd.pic) ? empty : '<button class="pl-c ' + ck(i) + ' sp-c' + (o.u ? ' on' : '') + '" data-i="' + i + '"' + (o.n ? ' data-n="' + o.n + '"' : '') + '><span dir="' + (AR ? 'rtl' : 'ltr') + '">' + esc(o.w) + '</span></button>').join('');
@@ -6639,12 +6641,12 @@ window.App = (function () {
       '<div class="form-body">' +
         App.ui.head(o.title) +
         App.ui.steps(o.step) +
-        '<img class="ui-hero" alt="" src="' + window.ASSETS.icWait + '">' +
+        '<img class="ui-hero wt-hero" alt="" src="' + window.ASSETS.icWait + '">' +
         '<h2 class="ui-h2">' + o.h2 + '</h2>' +
         '<div class="ui-dots"><i></i><i></i><i></i></div>' +
         '<p class="ui-p">' + o.text + '</p>' +
+        App.ui.key(o.code, o.secret) +   // الرمز وكلمة المرور قبل الملخص: باينين بلا سكرول
         '<div class="ui-sum"><strong></strong><span></span></div>' +
-        App.ui.key(o.code, o.secret) +
         '<p class="ui-err wt-no"></p>' +
       '</div>';
     el.querySelector('.ui-sum strong').textContent = o.name || '';
@@ -7556,13 +7558,14 @@ window.App = (function () {
     box.innerHTML = '<div class="sn-mean"></div><div class="sn-slots" dir="' + (AR ? 'rtl' : 'ltr') + '"></div>';
     el.querySelector('.pl-top').appendChild(box);
     el.querySelector('.pl-grid').classList.add('sn'); if (PIC) box.classList.add('pic');
+    box.appendChild(el.querySelector('.pl-msg'));   // الرسالة كتبان فوق الجملة، والعداد كيطلع حداها
     drawSn(true); requestAnimationFrame(center);
     countdown(() => { st.lock = false; st.t0 = st.lt = Date.now(); tick(); });
   }
   function drawSn(full, old) {
     const el = st.el, c = st.cur;
     const mn = el.querySelector('.sn-mean');
-    if (c && c.img) { if (mn._k !== c.img) { mn._k = c.img; mn.innerHTML = '<img alt="" src="' + c.img + '">'; } } else { mn._k = ''; mn.textContent = c ? c.a : ''; }
+    if (c && c.img) { if (mn._k !== c.img) { mn._k = c.img; mn.innerHTML = '<img alt="" src="' + c.img + '" style="object-position:50% ' + c.fp + '%">'; } } else { mn._k = ''; mn.textContent = c ? c.a : ''; }
     const G = c && (st.pic ? c.got : c.w);   // الصورة: الكلمات كيبانو بالترتيب اللي ختارو التلميذ
     el.querySelector('.sn-slots').innerHTML = c ? c.w.map((w, k) => '<i class="' + (k < st.pos ? 'f' : '') + '">' + (k < st.pos ? (k === 0 ? cap(G[k]) : G[k]) + (k === c.w.length - 1 && !st.pic ? '.' : '') : '') + '</i>').join('') : '';
     el.querySelector('.pl-cnt').textContent = Math.min(st.done + 1, st.total) + ' / ' + st.total;
@@ -7574,10 +7577,10 @@ window.App = (function () {
       ? '<button class="pl-c ' + (((i / sc | 0) + i % sc) % 2 ? 'a' : 'q') + ' sn-c' + (o.u ? (st.pic ? ' pk' : ' used') : '') + '" data-i="' + i + '" data-id="' + o.s + '_' + o.k + '"' + (o.n ? ' data-n="' + o.n + '"' : '') + '><span dir="' + (st.ar ? 'rtl' : 'ltr') + '">' + esc(o.t) + '</span></button>'
       : '<div class="pl-c empty"></div>').join('');
     App.mosaic.paint(g);
-    const L = Math.max(4, ...st.cells.filter(Boolean).map(o => o.t.length));
+    const L = Math.max(4, ...st.cells.filter(Boolean).map(o => o.t.replace(/[\u064B-\u0652\u0670]/g, '').length));   // الحركات ما كتاخدش عرض
     g.querySelectorAll('.sn-c').forEach(b => {
       b.addEventListener('pointerdown', e => { e.preventDefault(); pickSn(+b.dataset.i, b); });
-      b.querySelector('span').style.fontSize = Math.max(13, Math.min(24, Math.floor((b.clientWidth - 12) / (L * .6)), Math.round(b.clientHeight * .4))) + 'px';
+      b.querySelector('span').style.fontSize = Math.max(14, Math.min(30, Math.floor((b.clientWidth - 12) / (L * .56)), Math.round(b.clientHeight * .46))) + 'px';
     });
     if (old) g.querySelectorAll('.sn-c').forEach(b => {
       const o = old[b.dataset.id];
@@ -7940,8 +7943,8 @@ window.App = (function () {
           '<span class="tx"><b>' + title + '</b><small>' + sub + '</small>' + (extra || '') + '</span></button>';
         const n = App.duel.tickets(p);
         pane.innerHTML = (list.length ? '' : '<div class="cx-lock"><img alt="" src="' + window.ASSETS.icLock + '"><span>' + t('cxTrainFirst') + '</span></div>') +
+          card('online', 'bot_mode-online', t('cxOnline'), t('cxOnlineSub'), '<em class="cx-tkl">' + ticketTag() + (n === Infinity ? t('cxUnlimited') : n ? t('cxTickets') : t('cxNoTickets')) + '</em>') +   // الترتيب: الإنترنت أولا، ثم Arqamox ونفس الهاتف (أقصر) باش يبان الترتيب
           card('bot', 'bot_bot', t('cxBot'), t('cxBotSub')) +
-          card('online', 'bot_mode-online', t('cxOnline'), t('cxOnlineSub'), '<em class="cx-tkl">' + ticketTag() + (n === Infinity ? t('cxUnlimited') : n ? t('cxTickets') : t('cxNoTickets')) + '</em>') +
           card('local', 'bot_mode-local', t('cxLocal'), t('cxLocalSub')) +
           card('rank', 'icTrophy', t('rkTitle'), t('rkSub'));
         pane.querySelectorAll('.cx-mode').forEach(b => b.addEventListener('click', () => {
@@ -9126,7 +9129,7 @@ window.App = (function () {
       App.net.onOpp = d => {
         if (!O || O.el !== el || !d.uid) return;
         if (d.done != null) App.cx.plSet(el, d.uid, { done: d.done, bad: d.bad });
-        if (d.res && !O.res[d.uid]) { O.res[d.uid] = d.res; App.cx.plSet(el, d.uid, { fin: 1 }); finN(true); check(); }
+        if (d.res && !O.res[d.uid]) { O.res[d.uid] = d.res; App.cx.plSet(el, d.uid, { fin: 1 }); check(); }
         if (d.left) gone(d.uid);
         if (d.ev) event(d.ev, d.uid);
       };
@@ -9328,7 +9331,7 @@ window.App = (function () {
     }, L.ms * (0.7 + Math.random() * 0.6));
   }
   function mine(r) {
-    O.res[O.me.uid] = r; App.sound.end(); App.net.result(r); endAttack(false); cancelAim(); paintPw(); finN();
+    O.res[O.me.uid] = r; App.sound.end(); App.net.result(r); endAttack(false); cancelAim(); paintPw();
     const o = O.el.querySelector('.dl-over'); o.hidden = false; o.className = 'dl-over wait';
     o.innerHTML = '<b>✅</b><span>' + t('cxDone') + '</span><small>' + t(O.n === 2 ? 'cxWaitOpp' : 'cxWaitPlayers') + '</small>';
     check();
@@ -9360,21 +9363,13 @@ window.App = (function () {
     tick();
   }
   /* لاعب خرج (ولا سد التطبيق): كيتحسب خاسر ويجي الأخير. إلا بقيت بوحدي، الماتش كيسالا وأنا الرابح */
-  /* شحال سالاو: «🏁 1/4» على اللوحة (بلا ما يبان شكون) */
-  function finN(pop) {
-    if (!O) return; const b = O.el.querySelector('.brd'); if (!b) return;
-    const live = O.P.filter(o => !O.gone[o.uid]), n = live.filter(o => O.res[o.uid]).length;
-    let c = b.querySelector('.fin-n'); if (!c) { c = document.createElement('span'); c.className = 'fin-n'; b.appendChild(c); }
-    c.hidden = !n; c.innerHTML = '🏁 <b dir="ltr">' + n + '/' + live.length + '</b> ' + t('cxFinN');
-    if (pop && n) { c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); }
-  }
   function gone(u) {
     if (!O || O.over || O.gone[u]) return;
     O.gone[u] = true; App.sound.leave(); if (O.rdCheck) O.rdCheck();
     const b = O.el.querySelector('.ms-p[data-u="' + u + '"]'); if (b) { b.classList.add('gone'); b.querySelector('.pc-q').textContent = t('cxLeftShort'); }
     const px = O.el.querySelector('.plx'); if (px) App.cx.allBar(px);
     if (O.P.filter(o => !O.gone[o.uid]).length < 2) return winLeft(u);
-    paintImm(); finN(); check();
+    paintImm(); check();
   }
   function winLeft(u) {
     if (!O.res[O.me.uid]) { O.board.stop(); const r = O.board.result(); O.res[O.me.uid] = r; App.net.result(r); }
