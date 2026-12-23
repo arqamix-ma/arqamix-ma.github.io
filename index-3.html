@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="arqx-v" content="2.7.7">
+<meta name="arqx-v" content="2.7.9">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#fcf3ec">
 <title>Arqam-x</title>
@@ -79,6 +79,7 @@ body{font-family:var(--font);font-synthesis:none;color:var(--ink);-webkit-user-s
 .ui-dlg h2{font:750 24px/1.3 var(--font);color:var(--ink);margin-bottom:8px}
 .ui-dlg p{font:700 15px/1.5 var(--font);color:#5d7a82;margin-bottom:14px}
 .ui-dlg .btns{display:flex;flex-direction:column;gap:6px}
+.ui-dlg .d-more{margin-top:12px;border:0;background:none;padding:6px 10px;font:750 14.5px/1.4 var(--font);color:#5d7a82;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .ui-title{position:absolute;left:16%;right:16%;top:44.5%;bottom:17.5%;display:flex;align-items:center;justify-content:center;
   font:750 24px/1 var(--font);color:#fff;text-align:center;white-space:nowrap;overflow:hidden;padding:0 2px;
   text-shadow:1.5px 0 0 #07617a,-1.5px 0 0 #07617a,0 1.5px 0 #07617a,0 -1.5px 0 #07617a,1px 1px 0 #07617a,-1px -1px 0 #07617a,0 2px 3px rgba(4,60,76,.45)}
@@ -601,7 +602,7 @@ html[dir=rtl] .hm-subs .hm-sub:not(.brain) .hm-go::after{left:7px}
 .pl-grid .pl-c{aspect-ratio:var(--car,8/5)}
 /* اللوحة في وسط الشاشة تماما (نفس المساحة فوقها وتحتها) متى سمح المكان */
 .pl-grid.mid{position:absolute;left:50%;transform:translateX(-50%);margin:0}
-.pl-c{position:relative;border:0;border-radius:12px;padding:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;
+.pl-c{position:relative;border:0;border-radius:8px;padding:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;
   font:750 19px/1.2 var(--font);text-align:center;transition:transform .12s,box-shadow .12s;touch-action:manipulation;min-width:0;overflow:hidden}
 .pl-c span{display:block;max-width:100%;overflow:hidden;word-break:normal;overflow-wrap:normal}
 .pl-c span:has(svg){height:100%;display:flex;align-items:center;justify-content:center}
@@ -615,13 +616,15 @@ html[dir=rtl] .hm-subs .hm-sub:not(.brain) .hm-go::after{left:7px}
 .pl.sj-ar{--card-q:var(--q-ar);--card-a:var(--a-ar,#fff);--card-abd:var(--abd-ar);--card-qt:var(--qt-ar,#fff);--card-at:var(--at-ar,#fff)}.pl.sj-sci{--card-q:var(--q-sci);--card-a:var(--a-sci,#fff);--card-abd:var(--abd-sci);--card-qt:var(--qt-sci,#fff);--card-at:var(--at-sci,#fff)}
 .pl.sj-soc{--card-q:var(--q-soc);--card-a:var(--a-soc,#fff);--card-abd:var(--abd-soc);--card-qt:var(--qt-soc,#fff);--card-at:var(--at-soc,#fff)}.pl.sj-isl{--card-q:var(--q-isl);--card-a:var(--a-isl,#fff);--card-abd:var(--abd-isl);--card-qt:var(--qt-isl,#fff);--card-at:var(--at-isl,#fff)}
 /* البطاقات: لون صافي كامل، إطار أبيض واضح، وظل من نفس اللون أغمق. الأسئلة لون والأجوبة لون آخر */
-.pl-c.q{background:var(--card-q);color:var(--card-qt,#fff);border:3px solid rgba(255,255,255,.92);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--card-q) 75%,#000),0 4px 0 1.5px color-mix(in srgb,var(--card-q) 70%,#000),0 7px 12px rgba(15,63,79,.18)}
-.pl-c.a{background:var(--card-a);color:var(--card-at,#fff);border:3px solid rgba(255,255,255,.92);box-shadow:0 0 0 1.5px var(--card-abd),0 4px 0 1.5px var(--card-abd),0 7px 12px rgba(15,63,79,.18)}
+.pl-c.q{background:var(--card-q);color:var(--card-qt,#fff);border:2px solid rgba(255,255,255,.92);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--card-q) 75%,#000),0 4px 0 1.5px color-mix(in srgb,var(--card-q) 70%,#000),0 7px 12px rgba(15,63,79,.18)}
+.pl-c.a{background:var(--card-a);color:var(--card-at,#fff);border:2px solid rgba(255,255,255,.92);box-shadow:0 0 0 1.5px var(--card-abd),0 4px 0 1.5px var(--card-abd),0 7px 12px rgba(15,63,79,.18)}
 .pl-c.a:has(img.mf){background:#fff;color:var(--ink);border-color:var(--card-a)}   /* صيغ القياس صور داكنة: خلفية بيضاء */
-.pl-c.sel{transform:translateY(-3px) scale(1.04);background:#ff8a1f!important;color:#fff!important;border-color:#fff!important;box-shadow:0 0 0 3px #e06a00,0 0 0 7px #ffc48a,0 8px 16px rgba(15,63,79,.2)!important}
+.pl-c.sel{transform:none!important;background:linear-gradient(115deg,#ff7a12 0%,#ff9d2e 35%,#ffd36b 50%,#ff9d2e 65%,#ff7a12 100%)!important;background-size:250% 100%!important;color:#fff!important;border-color:#fff!important;animation:sel-glow 1.6s ease-in-out infinite}   /* البطاقة المختارة: ما كتتحركش، لون برتقالي متوهج وشعاع كيدوز فيها */
+.pl-c:active,.cl-v:active,.cl-bk:active{transform:none!important}
+@keyframes sel-glow{0%,100%{background-position:100% 0;box-shadow:0 0 0 3px #e06a00,0 0 0 5px #ffd9a8,0 0 10px 2px rgba(255,150,40,.45)}50%{background-position:0% 0;box-shadow:0 0 0 3px #e06a00,0 0 0 5px #ffe6c4,0 0 20px 6px rgba(255,170,60,.7)}}
 .pl-c.good{background:#2fbf6b!important;color:#fff!important;border-color:#fff!important;box-shadow:0 0 0 4px #b6f0cd!important;transform:scale(1.05)}
 .pl-c.bad{background:#ff5a5f!important;color:#fff!important;border-color:#fff!important;animation:ui-shake .35s}
-.pl-c.empty{background:rgba(255,255,255,.35);border-radius:18px;box-shadow:none}
+.pl-c.empty{background:rgba(255,255,255,.35);border-radius:8px;box-shadow:none}
 .pl-c.pop{animation:pl-pop .22s cubic-bezier(.3,1.6,.5,1)}
 @keyframes pl-pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
 
@@ -657,22 +660,23 @@ html[dir=rtl] .hm-subs .hm-sub:not(.brain) .hm-go::after{left:7px}
 .pl-cls{flex:1;min-height:0;width:min(94vw,520px);display:flex;flex-direction:column;gap:14px;justify-content:flex-start;margin-top:clamp(8px,2vh,18px)}
 .cl-deck,.cl-bks{direction:ltr}
 .cl-deck{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.cl-v{position:relative;aspect-ratio:8/5;border:3px solid color-mix(in srgb,var(--card-q) 45%,#fff);border-radius:16px;background:#fff;cursor:grab;touch-action:none;
+.cl-v{position:relative;aspect-ratio:8/5;border:3px solid color-mix(in srgb,var(--card-q) 45%,#fff);border-radius:8px;background:#fff;cursor:grab;touch-action:none;
   display:flex;align-items:center;justify-content:center;font:750 clamp(15px,4.6vw,21px)/1 var(--font);color:var(--ink);box-shadow:0 4px 0 #dfe7e9,0 6px 12px rgba(15,63,79,.1);transition:transform .12s,opacity .25s}
 .cl-v em{font-style:normal;color:var(--card-q);text-decoration:underline;text-underline-offset:3px}
 .cl-v i{position:absolute;top:3px;right:6px;font-style:normal;font-size:12px;color:#f5a623}
-.cl-v.sel{transform:translateY(-3px) scale(1.04);background:#ff8a1f!important;color:#fff!important;border-color:#ff8a1f!important;box-shadow:0 0 0 4px #ffc48a,0 8px 16px rgba(15,63,79,.2)}
+.cl-v.sel{transform:none!important;background:linear-gradient(115deg,#ff7a12 0%,#ff9d2e 35%,#ffd36b 50%,#ff9d2e 65%,#ff7a12 100%)!important;background-size:250% 100%!important;color:#fff!important;border-color:#ff8a1f!important;animation:sel-glow 1.6s ease-in-out infinite}
 .cl-v.sel em{color:#fff}
 .cl-v.bad{background:#ff5a5f;color:#fff;border-color:#ff5a5f;animation:ui-shake .35s}
 .cl-v.gone{transform:scale(.4);opacity:0}
 .cl-ghost{position:fixed;z-index:30;pointer-events:none;transform:translate(-50%,-50%) scale(1.06);margin:0;box-shadow:0 12px 24px rgba(0,0,0,.25)}
 .cl-bks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.cl-bk{position:relative;border:0;border-radius:18px;padding:12px 6px 14px;cursor:pointer;color:#fff;display:flex;flex-direction:column;align-items:center;gap:3px;
+.cl-bk{position:relative;border:0;border-radius:8px;padding:12px 6px 14px;cursor:pointer;color:#fff;display:flex;flex-direction:column;align-items:center;gap:3px;
   box-shadow:0 5px 0 rgba(0,0,0,.18),0 8px 14px rgba(15,63,79,.15);min-height:120px;justify-content:center;transition:transform .12s}
 .cl-bk.g1{background:linear-gradient(180deg,#ffa23f,#f2780c)}.cl-bk.g2{background:linear-gradient(180deg,#4fd07e,#1f9e55)}.cl-bk.g3{background:linear-gradient(180deg,#f57fb3,#d63c84)}
 .cl-bk b{font:750 16px/1.1 var(--font)}.cl-bk span{font:700 13px/1.2 var(--font);opacity:.95}.cl-bk small{font:600 11px/1.2 var(--font);opacity:.85;text-align:center}
 .cl-bk i{position:absolute;top:-8px;right:-6px;min-width:26px;height:26px;border-radius:13px;background:#fff;color:var(--ink);font:700 14px/26px var(--font);font-style:normal;box-shadow:0 2px 6px rgba(0,0,0,.2)}
-.cl-bk.sel{transform:translateY(-3px);box-shadow:0 0 0 4px #ff8a1f,0 0 0 7px #ffc48a,0 8px 16px rgba(15,63,79,.2)!important}
+.cl-bk.sel{transform:none!important;animation:bk-glow 1.6s ease-in-out infinite}
+@keyframes bk-glow{0%,100%{box-shadow:0 0 0 4px #ff8a1f,0 0 10px 3px rgba(255,150,40,.45)}50%{box-shadow:0 0 0 4px #ff8a1f,0 0 22px 7px rgba(255,170,60,.75)}}
 .cl-bk.over,.cl-bk.hit{transform:scale(1.07);box-shadow:0 0 0 4px #ffd34d,0 8px 14px rgba(15,63,79,.2)}
 .cl-bk.miss{animation:ui-shake .35s}
 /* أزرار الرأس تبقى فوق نافذة النتيجة */
@@ -694,7 +698,7 @@ html[dir=rtl] .hm-subs .hm-sub:not(.brain) .hm-go::after{left:7px}
 .ml-rule b{color:#b36200}
 /* قطع الشعار في الخانات الفارغة + تجميعها آخر الجولة */
 .pl-grid,.dl-grid{position:relative}
-.pl-c.empty.mz{background-repeat:no-repeat;border:3px solid #fff;border-radius:16px;box-shadow:0 4px 10px rgba(15,59,95,.16);scale:.94}
+.pl-c.empty.mz{background-repeat:no-repeat;border:2px solid #fff;border-radius:8px;box-shadow:0 4px 10px rgba(15,59,95,.16);scale:.94}
 /* احتفال آخر الجولة داخل اللوحة (App.mosaic.assemble) */
 .mz-win{position:absolute;inset:0;z-index:20;pointer-events:none;overflow:hidden;border-radius:16px}
 .mz-rays{position:absolute;left:50%;top:50%;width:calc(var(--sz) * 1.9);height:calc(var(--sz) * 1.9);border-radius:50%;opacity:0;
@@ -713,6 +717,9 @@ html[dir=rtl] .hm-subs .hm-sub:not(.brain) .hm-go::after{left:7px}
 .sn-box{position:relative;margin:6px auto 0;max-width:560px;display:flex;flex-direction:column;gap:7px}
 .sn-box>.pl-msg{position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);z-index:5;margin:0;min-height:0;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:92%;padding:2px 14px;border-radius:99px;background:#fff;box-shadow:0 2px 8px rgba(15,63,79,.18);font:800 13.5px/1.4 var(--font);pointer-events:none}   /* بناء الجمل: الرسالة فوق الجملة (بلا فراغ بين الجملة والعداد) */
 .sn-box>.pl-msg:empty{display:none}
+.pl>.pl-msg{position:absolute;left:50%;transform:translateX(-50%);z-index:6;margin:0;min-height:0;width:max-content;max-width:92vw;box-sizing:border-box;padding:3px 14px;border-radius:14px;background:#fff;box-shadow:0 2px 8px rgba(15,63,79,.18);pointer-events:none}   /* الرسالة فوق العداد كشارة */
+.pl>.pl-msg:empty{display:none}
+.pl>.pl-top+.pl-msg+.pl-bar{margin-top:10px}
 .pl-top:has(.sn-box)+.pl-bar{margin-top:14px}
 .sn-mean{background:#fff;border-radius:16px;padding:7px 12px;text-align:center;font:750 clamp(18px,5.4vw,24px)/1.3 var(--font);color:var(--ink);box-shadow:0 0 0 2px #eedcb8,0 3px 0 #ead7ae}
 .sn-box.pic .sn-mean{font-size:clamp(34px,11vw,54px);line-height:1.15;padding:6px 12px}   /* الصورة (ولا الإيموجي حتى تجي) */
@@ -781,7 +788,7 @@ html[dir=rtl] .hm-subs .hm-sub:not(.brain) .hm-go::after{left:7px}
    البطاقات بألوان متنوعة، والسلات سطر ثابت لتحت كل وحدة بلونها مع إطار ذهبي، كلهم بنفس العلو (--clh) */
 .pl-cls{gap:10px}
 .cl-deck{gap:10px 8px;grid-auto-rows:var(--clh,64px)}
-.cl-v{--cc:var(--card-q);height:var(--clh,64px);aspect-ratio:auto!important;min-height:0;background:var(--cc);color:var(--card-qt,#fff);border:3px solid rgba(255,255,255,.92);
+.cl-v{--cc:var(--card-q);height:var(--clh,64px);aspect-ratio:auto!important;min-height:0;background:var(--cc);color:var(--card-qt,#fff);border:2px solid rgba(255,255,255,.92);
   box-shadow:0 0 0 1.5px color-mix(in srgb,var(--cc) 75%,#000),0 4px 0 1.5px color-mix(in srgb,var(--cc) 70%,#000),0 7px 12px rgba(15,63,79,.18)}
 /* البطاقات بالتناوب: لون الأسئلة ولون الأجوبة ديال المادة (كيتبدلو من الإعدادات) */
 .cl-v.ca{--cc:var(--card-a);color:var(--card-at,#fff)}
@@ -789,7 +796,7 @@ html[dir=rtl] .hm-subs .hm-sub:not(.brain) .hm-go::after{left:7px}
 .cl-v i{color:#fff}
 .cl-v.pic{background:#fff;border-color:var(--cc)}
 .cl-bks{gap:8px}
-.cl-bk,.cl-bk.g1,.cl-bk.g2,.cl-bk.g3{--bc:#FD7E0B;height:var(--clh,64px);min-height:0;padding:2px 6px;gap:0;border-radius:16px;background:color-mix(in srgb,var(--bc) 5%,#fff);border:3px solid var(--bc);
+.cl-bk,.cl-bk.g1,.cl-bk.g2,.cl-bk.g3{--bc:#FD7E0B;height:var(--clh,64px);min-height:0;padding:2px 6px;gap:0;border-radius:8px;background:color-mix(in srgb,var(--bc) 5%,#fff);border:3px solid var(--bc);
   box-shadow:0 4px 0 0 color-mix(in srgb,var(--bc) 70%,#000),0 7px 12px rgba(15,63,79,.14)}
 .cl-bk b,.cl-bk span{color:color-mix(in srgb,var(--bc) 80%,#000)!important}
 /* السلات: بيض تقريبا، بإطار وكتابة بألوان اللعبة (ما كيتبعوش الإعدادات)، إطار ملون، كتابة غامقة — كيبانو مختلفين على البطاقات العامرين */
@@ -804,8 +811,8 @@ html[dir=rtl] .hm-subs .hm-sub:not(.brain) .hm-go::after{left:7px}
 .st-prev{background:#fff;border-radius:20px;padding:12px;margin-bottom:14px;box-shadow:0 3px 10px rgba(15,63,79,.08);--c:var(--sub-math)}
 .st-board{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
 .st-board .pl-c,.st-center .pl-c{aspect-ratio:8/5;cursor:default;font:750 18px/1 var(--font)}
-.st-board .pl-c.q{background:var(--q-math);color:var(--qt-math,#fff);border:3px solid rgba(255,255,255,.92);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--q-math) 75%,#000),0 3px 0 1.5px color-mix(in srgb,var(--q-math) 70%,#000)}
-.st-board .pl-c.a{background:var(--a-math);color:var(--at-math,#fff);border:3px solid rgba(255,255,255,.92);box-shadow:0 0 0 1.5px var(--abd-math),0 3px 0 1.5px var(--abd-math)}
+.st-board .pl-c.q{background:var(--q-math);color:var(--qt-math,#fff);border:2px solid rgba(255,255,255,.92);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--q-math) 75%,#000),0 3px 0 1.5px color-mix(in srgb,var(--q-math) 70%,#000)}
+.st-board .pl-c.a{background:var(--a-math);color:var(--at-math,#fff);border:2px solid rgba(255,255,255,.92);box-shadow:0 0 0 1.5px var(--abd-math),0 3px 0 1.5px var(--abd-math)}
 .st-subs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .st-subs .hm-sub{min-height:0;aspect-ratio:1;border-radius:14px;padding:0;cursor:default;border-width:3px}
 .st-rows{display:flex;flex-direction:column;gap:10px}
@@ -1068,7 +1075,7 @@ img.cx-vs{position:absolute;left:calc(50% - 25px);top:30px;width:50px;/* الت�
 .screen.dl:not(.dlo){display:grid;grid-template-rows:minmax(0,1fr) 46px minmax(0,1fr);grid-template-columns:100%;height:100%}
 .dl-half{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:0;margin:3px 10px}
 .dl-half.rot{transform:rotate(180deg)}
-.dl-frame{position:relative;align-self:stretch;flex:1;min-height:0;display:flex;padding:8px;border-radius:22px;background:rgba(253,245,239,.82);box-shadow:inset 0 0 0 3px var(--p1)}
+.dl-frame{position:relative;align-self:stretch;flex:1;min-height:0;display:flex;padding:8px;border-radius:12px;background:rgba(253,245,239,.82);box-shadow:inset 0 0 0 3px var(--p1)}
 .dl-half.o .dl-frame{box-shadow:inset 0 0 0 3px var(--p2)}
 .dl-frame .dl-box{flex:1}
 .dl-half .cx-pill{align-self:center;flex:none}
@@ -1279,7 +1286,7 @@ button.plc{cursor:pointer}
   background:var(--hpt) center/100% 100% no-repeat;font:800 clamp(12px,4vw,16px) var(--font);color:var(--ink)}
 .htm img{flex:none;height:62%;width:auto;filter:drop-shadow(0 1px 1px rgba(0,0,0,.2))}
 .htm b{flex:1;min-width:0;line-height:1;text-align:center;padding-left:calc(var(--th2) * .2);white-space:nowrap}
-.brd{position:relative;flex:1;min-height:0;display:flex;padding:8px;border-radius:22px;background:rgba(253,245,239,.86);box-shadow:inset 0 0 0 3px var(--c)}
+.brd{position:relative;flex:1;min-height:0;display:flex;padding:8px;border-radius:12px;background:rgba(253,245,239,.86);box-shadow:inset 0 0 0 3px var(--c)}
 .brd .dl-box{flex:1}
 .brd.hide .dl-box{visibility:hidden}
 .screen.dlo .ui-head{z-index:10}
@@ -1599,6 +1606,13 @@ button.plc{cursor:pointer}
 .pk-go{flex-shrink:0}
 .pk-cd[hidden]{display:none}
 .pk-cd{position:absolute;inset:0;z-index:40;display:grid;place-items:center;background:rgba(255,248,238,.72);backdrop-filter:blur(2px)}
+.pk-cd{grid-auto-rows:min-content;align-content:center;gap:10px}
+.pk-cdt{text-align:center;padding:0 20px}.pk-cdt h3{margin:0;font:800 clamp(20px,6vw,26px)/1.3 var(--font);color:var(--ink)}.pk-cdt p{margin:4px 0 0;font:700 clamp(15px,4.5vw,18px)/1.4 var(--font);color:#4c6a73}
+.cx-ban{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:24px;background:rgba(15,63,79,.38);backdrop-filter:blur(2px);animation:cxb-in .25s ease-out}   /* نافذة الإعلان */
+.cx-ban.out{animation:cxb-out .3s ease-in forwards}
+.cx-ban .bx{max-width:340px;background:#fff;border-radius:24px;padding:22px 26px;text-align:center;box-shadow:0 0 0 4px #FD7E0B,0 14px 30px rgba(0,0,0,.25);animation:cxb-pop .45s cubic-bezier(.2,1.4,.4,1)}
+.cx-ban i{display:block;font-style:normal;font-size:52px;line-height:1.1}.cx-ban h2{margin:8px 0 0;font:800 clamp(21px,6.2vw,26px)/1.3 var(--font);color:var(--ink)}.cx-ban p{margin:6px 0 0;font:700 clamp(15px,4.5vw,18px)/1.4 var(--font);color:#1FA3B3}
+@keyframes cxb-in{from{opacity:0}}@keyframes cxb-out{to{opacity:0}}@keyframes cxb-pop{from{transform:scale(.6);opacity:0}}
 .pk-cd b{font:900 120px/1 var(--font);color:#FD7E0B;text-shadow:0 4px 0 #b95700,0 10px 24px rgba(0,0,0,.2)}
 .pk-cd.pop b{animation:pk-pop .8s cubic-bezier(.2,1.4,.4,1)}
 @keyframes pk-pop{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}
@@ -1778,6 +1792,8 @@ html[dir=ltr] .tc-cls .go{transform:rotate(-135deg)}
 .tc-who i{display:block;font:700 13px var(--font);font-style:normal;color:var(--orange);text-align:start}
 .tc-who .rk{width:46px;flex:none}
 .tc-k6{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tc-k6 b.wl{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:24px;font-size:15px;line-height:1.25}   /* التحديات: ربح / خسارة فسطرين */
+.tc-k6 b.wl i{font-style:normal;overflow:hidden;text-overflow:ellipsis}.tc-k6 b.wl .w{color:#1d9a52}.tc-k6 b.wl .l{color:#d0453a}
 .tc-k6 div{background:#fff;border-radius:16px;padding:8px 4px;text-align:center;box-shadow:0 2px 8px rgba(15,63,79,.07);min-width:0}
 .tc-k6 b{display:block;font:700 20px/1.2 var(--font);color:var(--ink);white-space:nowrap;overflow:hidden}
 .tc-k6 span{display:block;font:700 11.5px/1.3 var(--font);color:#5d7a82;white-space:nowrap;overflow:hidden}
@@ -1980,7 +1996,8 @@ html[dir=ltr] .mi-row b[dir=ltr]{text-align:start}
 .ac-go .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;padding-inline-end:22px}
 .ac-go b{font:750 20px/1.25 var(--font);color:var(--ink);white-space:nowrap;overflow:hidden}
 .ac-go small{display:flex;flex-direction:column;align-items:flex-start;gap:1px;font:700 14px/1.3 var(--font);color:#6f8a91}
-.ac-go small span{white-space:nowrap}   /* سطرين ثابتين فكل بطاقة: المستوى لفوق والنجوم لتحت */
+.ac-go small span{white-space:nowrap}
+.ac-go small .ac-nt{display:inline-flex;align-items:center;gap:4px;margin-top:2px;padding:3px 10px;border-radius:999px;background:#FD7E0B;color:#fff;font:750 13.5px/1.3 var(--font);box-shadow:0 2px 6px rgba(253,126,11,.35)}   /* سطرين ثابتين فكل بطاقة: المستوى لفوق والنجوم لتحت */
 .ac-go .go{flex:none;width:12px;height:12px;border-left:4px solid var(--orange);border-bottom:4px solid var(--orange);transform:rotate(45deg)}
 html[dir=ltr] .ac-go .go{transform:rotate(-135deg)}
 .ac-x{position:absolute;top:-6px;inset-inline-end:-6px;width:30px;height:30px;border-radius:50%;border:0;background:#fff;color:#c24a4f;
@@ -2022,6 +2039,19 @@ html[dir=ltr] .ac-go .go{transform:rotate(-135deg)}
 .nt-it .ok{background:#22a24a;box-shadow:0 3px 0 #14803a}
 .nt-it .tx .ed{width:auto;height:auto;align-self:flex-start;margin-top:2px;padding:3px 10px;border-radius:99px;background:#eef7f8;color:var(--teal);font:750 12.5px/1.4 var(--font);box-shadow:0 0 0 1.5px rgba(31,163,179,.35)}   /* تعديل الطلب قبل القبول */
 .nt-it .no{background:#e5484d;box-shadow:0 3px 0 #b3262b}
+.nt-dup{display:flex;flex-direction:column;gap:8px;padding:8px;border-radius:22px;background:#fff4e8;box-shadow:0 0 0 2px #ffc27a}
+.nt-dup.busy{opacity:.4;pointer-events:none}
+.nt-dh{display:flex;align-items:center;gap:8px;padding:2px 4px}
+.nt-dh span{font-size:20px;line-height:1.3}
+.nt-dh b{flex:1;min-width:0;font:750 16px/1.4 var(--font);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nt-dh small{flex:none;background:var(--orange);color:#fff;border-radius:999px;padding:2px 10px;font:750 12.5px/1.4 var(--font)}
+.nt-dp{margin:0 4px;font:700 13px/1.5 var(--font);color:#8a6a45}
+.nt-dup .nt-it{box-shadow:none;gap:8px;padding:10px}
+.nt-dup .nt-it .ic{width:36px;height:36px;font-size:18px}
+.nt-dup .nt-it>.ok,.nt-dup .nt-it>.no{width:40px;height:40px;font-size:20px}
+.nt-it .tx .ed{white-space:nowrap}
+.nt-it small em.nt-nw{color:#fff;background:#22a24a;border-radius:99px;padding:0 7px}
+.nt-dup .nt-keep{min-height:48px;font-size:16px}
 .nt-empty{display:flex;flex-direction:column;align-items:center;gap:10px;padding:40px 10px;text-align:center}
 .nt-empty span{font-size:46px}.nt-empty b{font:750 17px/1.4 var(--font);color:#4c6a73}
 /* جرس عائم للأستاذ أعلى كل الشاشات + شريط الطلب الجديد */
@@ -2037,7 +2067,7 @@ html[dir=ltr] .ac-go .go{transform:rotate(-135deg)}
   display:flex;align-items:center;gap:10px;padding:12px 14px;border:3px solid #fff;border-radius:20px;background:linear-gradient(#2fb3c3,#1f8796);color:#fff;
   box-shadow:0 8px 22px rgba(0,0,0,.25);cursor:pointer;text-align:start}
 #ntf-toast.on{translate:-50% 0}
-#ntf-toast span{font-size:24px}
+#ntf-toast span{font-size:24px;line-height:1.35;flex:none;display:block;padding-top:3px;overflow:visible}
 #ntf-toast b{flex:1;min-width:0;font:750 15.5px/1.35 var(--font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #ntf-toast i{font-style:normal;font-size:26px;opacity:.85}
 html[dir=rtl] #ntf-toast i{scale:-1 1}
@@ -2543,8 +2573,9 @@ window.App = (function () {
     loseRound: { ar: 'إذا خرجت الآن لن تُحسب هذه الجولة.', fr: 'Si tu quittes maintenant, cette manche ne sera pas comptée.', en: 'If you leave now, this round will not count.' },
     keepPlaying: { ar: 'تابع اللعب', fr: 'Continuer', en: 'Keep playing' },
     quit: { ar: 'خروج', fr: 'Quitter', en: 'Quit' },
-    clsHelp: { ar: 'Un verbe puis son panier, ou un panier puis ses verbes.', fr: 'Un verbe puis son panier, ou un panier puis ses verbes.', en: 'Un verbe puis son panier, ou un panier puis ses verbes.' },
-    clsWrong: { ar: '✗ Pas ce panier. Regarde la terminaison du verbe !', fr: '✗ Pas ce panier. Regarde la terminaison du verbe !', en: '✗ Pas ce panier. Regarde la terminaison du verbe !' },
+    clsHelp: { ar: 'اختر بطاقة ثم سلتها، أو سلة ثم بطاقاتها.', fr: 'Une carte puis son panier, ou un panier puis ses cartes.', en: 'A card then its basket, or a basket then its cards.' },
+    clsWrong: { ar: '✗ ليست هذه السلة، حاول مرة أخرى', fr: '✗ Pas ce panier, réessaie !', en: '✗ Not this basket, try again!' },
+    clsWrongVerb: { ar: '✗ Pas ce panier. Regarde la terminaison du verbe !', fr: '✗ Pas ce panier. Regarde la terminaison du verbe !', en: '✗ Pas ce panier. Regarde la terminaison du verbe !' },
     exitTitle: { ar: 'الخروج من اللعبة؟', fr: 'Quitter le jeu ?', en: 'Exit the game?' },
     exitText: { ar: 'سيُحفظ تقدمك، ويمكنك العودة متى شئت.', fr: 'Ta progression est enregistrée, tu peux revenir quand tu veux.', en: 'Your progress is saved, come back any time.' },
     settings: { ar: 'الإعدادات', fr: 'Réglages', en: 'Settings' },
@@ -2661,6 +2692,16 @@ window.App = (function () {
     ntTitle: { ar: 'الإشعارات', fr: 'Notifications', en: 'Notifications' },
     ntEmpty: { ar: 'لا توجد إشعارات جديدة', fr: 'Aucune nouvelle notification', en: 'No new notifications' },
     ntFixes: { ar: 'طلبات التصحيح', fr: 'Demandes de correction', en: 'Correction requests' },
+    ntDupN: { ar: '% طلبات', fr: '% demandes', en: '% requests' },
+    ntDupP: { ar: 'يبدو أنه نفس التلميذ أرسل عدة طلبات. اقبل الأحدث وارفض الباقي.', fr: 'Sans doute le même élève. Accepte la plus récente.', en: 'Probably the same pupil. Accept the newest one.' },
+    ntNewest: { ar: 'الأحدث', fr: 'Récente', en: 'Newest' },
+    ntKeepNew: { ar: 'قبول الأحدث ورفض الباقي', fr: 'Accepter la plus récente', en: 'Accept newest, refuse others' },
+    acPendT: { ar: 'لديك طلب ينتظر موافقة الأستاذ', fr: 'Ta demande attend le professeur', en: 'Your request is waiting' },
+    acPendS: { ar: 'طلب «%» وصل إلى الأستاذ. انتظر حتى يقبله، أو ألغِه إن أخطأت في معلوماتك.', fr: 'La demande « % » est arrivée chez le professeur. Attends qu’il l’accepte, ou annule-la si tu t’es trompé.', en: 'The request "%" reached the teacher. Wait for approval, or cancel it if you made a mistake.' },
+    acPendWait: { ar: 'انتظر الموافقة', fr: 'Attendre', en: 'Wait' },
+    acPendCancel: { ar: 'إلغاء الطلب وإنشاء حساب جديد', fr: 'Annuler et créer un nouveau compte', en: 'Cancel and create a new account' },
+    acPendOther: { ar: 'هذا الحساب لتلميذ آخر', fr: 'C’est pour un autre élève', en: 'It’s for another pupil' },
+    acReqN: { ar: 'طلبات جديدة: %', fr: 'Nouvelles demandes : %', en: 'New requests: %' },
     ntNewReq: { ar: 'طلب تسجيل جديد', fr: 'Nouvelle demande', en: 'New request' },
     ntNewFix: { ar: 'طلب تصحيح', fr: 'Demande de correction', en: 'Correction request' },
     ntStOk: { ar: 'قبلك أستاذك في قسمه، مرحبا بك! يمكنك الآن تحدي زملائك.', fr: 'Ton prof t’a accepté dans sa classe, bienvenue !', en: 'Your teacher accepted you into the class, welcome!' },
@@ -2897,6 +2938,8 @@ window.App = (function () {
     cxNoPlayerT: { ar: 'ادعُ صديقا أولا، ثم اضغط «أنا مستعد»', fr: 'Invite d’abord un ami, puis appuie sur « Je suis prêt »', en: 'Invite a friend first, then tap “I’m ready”' },
     cxLeaveRoom: { ar: 'تخرج من الغرفة؟', fr: 'Quitter la salle ?', en: 'Leave the room?' },
     cxQuitWin: { ar: 'انسحاب «%»: أنت الفائز!', fr: '% a quitté le match, tu gagnes !', en: '% left the match, you win!' },
+    cxRoomFail: { ar: 'تعذّر فتح الغرفة', fr: 'Impossible d’ouvrir la salle', en: 'Could not open the room' },
+    cxRoomFailT: { ar: 'تحقق من الإنترنت ثم حاول مرة أخرى', fr: 'Vérifie ta connexion puis réessaie', en: 'Check your connection and try again' },
     cxOppLeft: { ar: 'صديقك غادر الغرفة', fr: 'Ton ami a quitté la salle', en: 'Your friend left the room' },
     cxNewRoom: { ar: 'أنشئ غرفة جديدة؟', fr: 'Créer une nouvelle salle ?', en: 'Create a new room?' },
     cxNewRoomBtn: { ar: 'غرفة جديدة', fr: 'Nouvelle salle', en: 'New room' },
@@ -3052,6 +3095,12 @@ window.App = (function () {
     tEditErr: { ar: 'تعذر الحفظ. تحقق من الإنترنت.', fr: 'Échec de l’enregistrement. Vérifie Internet.', en: 'Could not save. Check the internet.' },
     tSameNote: { ar: '⚠️ = اسم مكرر في القسم. أكمل الاسم بالنسب من ورقة التلميذ ✏️', fr: '⚠️ = nom en double. Complète le nom depuis la fiche de l’élève ✏️', en: '⚠️ = same name in class. Complete it from the student page ✏️' },
     tSameName: { ar: 'اسم مكرر', fr: 'Nom en double', en: 'Same name' },
+    cxFullT: { ar: 'اكتمل عدد اللاعبين', fr: 'Tous les joueurs sont là', en: 'All players are here' },
+    cxFullS: { ar: 'اختاروا مواضيعكم الآن', fr: 'Choisissez vos thèmes', en: 'Choose your topics now' },
+    cxAllPickedT: { ar: 'اختار الجميع مواضيعهم', fr: 'Tout le monde a choisi', en: 'Everyone has chosen' },
+    cxAllPickedS: { ar: 'الآن نعرض المواضيع…', fr: 'Découvrons les thèmes…', en: 'Now revealing the topics…' },
+    tWinN: { ar: 'ربح', fr: 'Gagnés', en: 'Won' },
+    tLossN: { ar: 'خسارة', fr: 'Perdus', en: 'Lost' },
     tRemoveQ: { ar: 'إزالة % من القسم؟', fr: 'Retirer % de la classe ?', en: 'Remove % from the class?' },
     tRemoveSub: { ar: 'لن يظهر في إحصائياتك بعد الآن.', fr: 'Il n’apparaîtra plus dans tes statistiques.', en: 'They will no longer appear in your stats.' },
     tRemoveBtn: { ar: 'إزالة', fr: 'Retirer', en: 'Remove' },
@@ -3106,7 +3155,7 @@ window.App = (function () {
     wlOk: { ar: 'رائع! 👍', fr: 'Super ! 👍', en: 'Great! 👍' },
   };
   App.lang = 'ar';
-  App.VERSION = '2.7.7';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
+  App.VERSION = '2.7.9';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
   App.t = function (key, lang) { const e = T[key]; return e ? (e[lang || App.lang] || e.ar) : key; };   // lang: لغة ثابتة (مادة بلغتها)
   /* لغة الواجهة التي اختارها اللاعب. App.lang قد تختلف عنها مؤقتا داخل شاشات مادة لغتها ثابتة (العربية، الفرنسية) */
   App.uiLang = 'ar';
@@ -3168,6 +3217,19 @@ window.App = (function () {
         node.style.fontSize = size + 'px';
       }
       if (done) done();
+    },
+    /* بحال fit، ولكن كيقيس حتى الطول: النص ديال عدة سطور ما يخرجش من البطاقة (box). كيعاود من بعد الخط ومن بعد ما تتقاد اللوحة */
+    fitBox(node, box, max, min) {
+      if (!node) return;
+      const run = () => {
+        if (!node.isConnected) return;
+        App.ui.fit(node, max, min, true);
+        let size = parseFloat(node.style.fontSize) || max;
+        const room = () => box.clientHeight - 16;   // فراغ صغير فوق وتحت
+        while (node.scrollHeight > room() && size > min) { size -= 0.5; node.style.fontSize = size + 'px'; }
+      };
+      run(); requestAnimationFrame(() => requestAnimationFrame(run)); setTimeout(run, 400);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(run);
     },
     /* بحال fit، ولكن إلا ما دخلش النص حتى بأصغر خط، كيولي فسطرين عوض ما يتقطع */
     fit2(node, max, min) {
@@ -3246,6 +3308,7 @@ window.App = (function () {
       d.querySelector('.d-stay').onclick = () => { d.remove(); if (o.onStay) o.onStay(); };
       d.querySelector('.d-go').onclick = () => { d.remove(); o.onGo(); };
       if (o.go === '') d.querySelector('.d-go').remove();   // نافذة إخبار: زر واحد
+      if (o.more) { const m = document.createElement('button'); m.className = 'd-more'; m.textContent = o.more; m.onclick = () => { d.remove(); o.onMore(); }; d.querySelector('.box').appendChild(m); }   // اختيار ثالث صغير
       document.body.appendChild(d);
     },
     /* سطر مؤسسة الأستاذ: المستقل يقدر يكتب مؤسسة (ولا بزاف) ولا يخليها خاوية */
@@ -3566,6 +3629,9 @@ window.App = (function () {
     ensure();
     const n = unread(), cur = App.current, onHome = cur === 'home';   // الرئيسية فيها جرسها
     bell.querySelector('b').textContent = n > 9 ? '9+' : n;
+    const pf = App.store.get('profile');
+    if (isT() && pf && pf.code && owner === pf.code && seenIds) { const C = App.store.get('ntCnt') || {}; if (C[pf.code] !== n) { C[pf.code] = n; App.store.set('ntCnt', C); } }
+    if (App.notes && App.notes.onCount) App.notes.onCount();
     // الجرس العائم للأستاذ فقط، في كل الشاشات ما عدا الرئيسية (فيها جرسها) وشاشة الإشعارات وما قبل الدخول
     const show = isT() && n > 0 && cur !== 'notifications' && !onHome && !!App.store.get('profile');
     bell.classList.toggle('on', show);
@@ -3574,8 +3640,13 @@ window.App = (function () {
       i.hidden = !n; i.textContent = n ? (n > 9 ? '9+' : n) : '';
     });
   }
+  /* قبل ما يدخل للعبة (شاشة التحميل، اختيار الحساب، التسجيل): ما كيبانش الشريط. كيتسنى حتى يدخل، والعدد كيبان حدا الحساب */
+  const PRE = ['start', 'accounts', 'login', 'signup', 'student-info', 'teacher-info', 'teacher-verify', 'student-wait', 'teacher-wait'];
+  const early = () => !App.current || PRE.indexOf(App.current) !== -1 || !!document.getElementById('splash') || !!document.querySelector('.wl-dim');
+  let later = null;
   function toast(text) {
-    ensure();
+    if (early()) { later = text; return; }
+    later = null; ensure();
     toastEl.innerHTML = '<span>🔔</span><b></b><i>›</i>'; toastEl.querySelector('b').textContent = text;
     toastEl.classList.add('on'); App.sound.combo();
     clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('on'), 6000);
@@ -3599,8 +3670,10 @@ window.App = (function () {
     });
   }
 
-  App.notes = { log, unread, markSeen, sync, start, list: () => ({ req, fix, log: App.store.get('notesLog') || [] }), redraw: null };
-  App.onScreen(() => { start(); });
+  /* عدد الطلبات ديال حساب أستاذ (آخر عدد تعرف عليه فهاد التيليفون) */
+  const count = code => (App.store.get('ntCnt') || {})[code] || 0;
+  App.notes = { log, unread, markSeen, sync, start, count, onCount: null, toast, list: () => ({ req, fix, log: App.store.get('notesLog') || [] }), redraw: null };
+  App.onScreen(() => { start(); if (later && !early()) { const x = later; later = null; setTimeout(() => { if (!early()) toast(x); }, 600); } });
 })();
 
 /* ===== Firebase (مشروع arqam-x) — الاتصال والدخول =====
@@ -3868,6 +3941,11 @@ window.App = (function () {
       const q = await users(db).where('tcode', '==', me).where('status', '==', 'pending').get();
       return q.docs.map(d => ({ uid: d.id, code: d.data().code, name: d.data().name, lvl: d.data().level, school: d.data().school, at: d.data().created }));
     },
+    /* التلميذ كيلغي طلب ديالو مازال ما تقبلش (باش يصاوب حساب جديد بلاصتو): كيختفي عند الأستاذ */
+    async cancelRequest(code, secret) {
+      const { db, uid } = await App.fire.signIn(code, secret);
+      return users(db).doc(uid).update({ status: 'gone' });
+    },
     /* قبول (ok=true) أو رفض طلب تلميذ */
     async approve(uid, ok) {
       const { db } = await App.fire.ready(); cache = null;
@@ -4101,7 +4179,7 @@ window.App = (function () {
       const card = (c, i) => {
         const p = c.profile, r = c.studentRequest, ta = c.teacherAccount;
         const role = p ? p.role || 'student' : ta ? 'teacher' : 'student';
-        return { i, name: (p && p.name) || (r && r.name) || (ta && ta.name) || '', av: p && p.avatar, role, level: p ? p.level : r ? +r.level : 0,
+        return { i, code: p && p.code, name: (p && p.name) || (r && r.name) || (ta && ta.name) || '', av: p && p.avatar, role, level: p ? p.level : r ? +r.level : 0,
           stars: p ? p.stars || 0 : 0, wait: !p && ((r && r.status === 'pending') || (ta && ta.status === 'pending')) };
       };
       if (real(cur)) out.push(card(cur, -1));
@@ -4116,6 +4194,14 @@ window.App = (function () {
       const cur = snap(); if (real(cur)) all.push(Object.assign({ at: Date.now() }, cur));
       App.store.set('accounts', all);
       clear(); KEYS.forEach(k => { if (pick[k] != null) App.store.set(k, pick[k]); });
+    },
+    /* طلبات التلاميذ اللي مازال كتسنى فهاد التيليفون: [{ i, name, code, secret }] */
+    pending() {
+      const out = [], cur = snap(), all = App.store.get('accounts') || [];
+      const ok = c => c && !c.profile && c.studentRequest && c.studentRequest.status === 'pending' && c.studentRequest.code && c.studentRequest.secret;
+      if (ok(cur)) out.push({ i: -1, name: cur.studentRequest.name, code: cur.studentRequest.code, secret: cur.studentRequest.secret });
+      all.forEach((c, i) => { if (ok(c)) out.push({ i, name: c.studentRequest.name, code: c.studentRequest.code, secret: c.studentRequest.secret }); });
+      return out;
     },
     /* حذف حساب من هذا الجهاز فقط */
     remove(i) {
@@ -5535,7 +5621,7 @@ window.App = (function () {
   }
   function watchRoom(code) {
     S.code = code; S.lastStart = null;
-    return fb().then(({ db }) => { S.unRoom = db.collection(ROOMS).doc(code).onSnapshot(d => onRoomData(d.exists ? d.data() : null), () => onRoomData(null)); });
+    return fb().then(({ db }) => { S.unRoom = db.collection(ROOMS).doc(code).onSnapshot(d => onRoomData(d.exists ? d.data() : null), e => { S.err = (e && e.code) || 'err'; console.warn('ax room read', e); onRoomData(null); }); });
   }
   /* بطاقة Arqamox: موضوع عشوائي من المواضيع اللي مفتوحة عند صاحب الغرفة */
   const botPick = () => { const L = App.duel.catalog(); return L.length ? L[Math.random() * L.length | 0] : null; };
@@ -5543,6 +5629,7 @@ window.App = (function () {
 
   App.net = {
     onRoom: null, onOpp: null, onInvite: null,
+    err: () => S.err,   // سبب فشل الغرفة (permission-denied...) باش ما نقولوش «صديقك غادر» وهو ما كانش
     get code() { return S.code; }, get uid() { return S.uid; }, get room() { return S.room; }, get state() { return myState(); },
     /* أنا، والآخرين الحاضرين بالترتيب ديال الغرفة (كل واحد فيه uid) */
     me() { return S.room && S.room.p && S.room.p[S.uid]; },
@@ -5618,7 +5705,7 @@ window.App = (function () {
       const P = {}; P[uid] = player(meData(uid));
       const data = { size: Math.max(2, Math.min(4, size)), at: Date.now(), host: uid, uids: [uid], p: P, start: null };
       S.room = data;
-      db.collection(ROOMS).doc(code).set(data).catch(() => { if (S.code === code) onRoomData(null); });
+      S.err = null; db.collection(ROOMS).doc(code).set(data).catch(e => { S.err = (e && e.code) || 'err'; console.warn('ax room create', e); if (S.code === code) onRoomData(null); });
       await watchRoom(code);
       return code;
     },
@@ -7091,7 +7178,7 @@ window.App = (function () {
   // اللوحة في وسط المساحة بين الرأس وشريط الأزرار السفلي
   function center() {
     // البطاقات كتبدا تحت العداد مباشرة (العداد لاصق بيها)
-    const m = st.el.querySelector('.pl-bar'), g = st.el.querySelector('.pl-grid'), top = (m.offsetParent ? m : st.el.querySelector('.pl-top')).getBoundingClientRect().bottom + 6;
+    const m = st.el.querySelector('.pl-bar'), g = st.el.querySelector('.pl-grid'), top = (m.offsetParent ? m : st.el.querySelector('.pl-top')).getBoundingClientRect().bottom + 14;   // فراغ بين العداد والبطاقات: البطاقة المختارة كتكبر بلا ما تلصق فيه
     const bar = document.getElementById('abar'), bottom = bar ? bar.getBoundingClientRect().top - 8 : innerHeight - 10;
     g.style.width = ''; g.style.removeProperty('--car');
     let h = g.getBoundingClientRect().height;
@@ -7119,6 +7206,15 @@ window.App = (function () {
     const m = st.el.querySelector('.pl-msg');
     m.innerHTML = ESC(s).replace(/\u2066([^\u2069]*)\u2069/g, '<bdi dir="ltr">$1</bdi>');
     m.className = 'pl-msg' + (cls ? ' ' + cls : '');
+    placeMsg();
+    // الشارة كتختفي من بعد 3 ثواني باش ما تبقاش مغطية على السؤال
+    const h = m.innerHTML; clearTimeout(st.msgT); if (h) st.msgT = setTimeout(() => { if (st && m.innerHTML === h) m.innerHTML = ''; }, 3000);
+  }
+  /* الرسالة كتبان فوق العداد كشارة (بلا ما تحجز فراغ فوقو)، فالعداد والبطاقات كيطلعو */
+  function placeMsg() {
+    const m = st && st.el.querySelector(':scope > .pl-msg'), bar = st && st.el.querySelector('.pl-bar');
+    if (!m || !bar || !m.textContent) return;
+    m.style.top = Math.max(0, bar.getBoundingClientRect().top - st.el.getBoundingClientRect().top - m.offsetHeight + 6) + 'px';
   }
 
   function tick() {
@@ -7175,7 +7271,7 @@ window.App = (function () {
       const txt = b.textContent.trim(), arS = /[\u0600-\u06FF]/.test(txt) && txt.replace(/[\u064B-\u0652\u200f…ـ\s]/g, '').length <= 7;
       const mx = num ? Math.min(31, Math.max(16, Math.round(b.clientHeight * .31))) : arS ? Math.min(36, Math.max(18, Math.round(b.clientHeight * .36)))
         : Math.min(26, Math.max(14, Math.round(b.clientHeight * (b.textContent.length > 14 ? .2 : .26))));
-      if (!sp.querySelector('svg,img')) App.ui.fit(sp, mx, 8);
+      if (!sp.querySelector('svg,img')) App.ui.fitBox(sp, b, mx, 8);   // العرض والطول: النص الطويل ما يخرجش من البطاقة
       else { const cap = sp.querySelector('.ms b'); if (cap) App.ui.shrink(cap, 14, 8); }   // سطر المطلوب تحت الشكل يدخل البطاقة
     });
     st.el.querySelector('.pl-cnt').textContent = st.done + ' / ' + st.total;
@@ -7311,7 +7407,7 @@ window.App = (function () {
       st.bsel = st.bsel === g ? null : g; App.sound.sel(); fillCls();
     }));
     dragCls(grid);
-    countdown(() => { st.lock = false; st.t0 = st.lt = Date.now(); tick(); msg(bk ? App.t('clsDrop', App.data.subjects[prm.sub].fixed) : two ? App.t('bkHelp') : App.t('clsHelp')); });
+    countdown(() => { st.lock = false; st.t0 = st.lt = Date.now(); tick(); msg(bk ? App.t('clsDrop', App.data.subjects[prm.sub].fixed) : two ? App.t('bkHelp') : App.t('clsHelp', App.data.subjects[prm.sub].fixed)); });
   }
   function fillCls() {
     while (st.shown.length < st.per && st.deck.length) st.shown.push(st.deck.shift());   // le/la و un/des: 12 كلمة تملأ الشاشة
@@ -7351,7 +7447,7 @@ window.App = (function () {
         if (st.done >= st.total) finish();
       }, 320);
     } else {
-      st.bad++; st.run = 0; st.pts = Math.max(0, st.pts - 2); msg(App.t('clsWrong'), 'bad'); App.sound.bad();
+      st.bad++; st.run = 0; st.pts = Math.max(0, st.pts - 2); msg(App.t(st.prm.sub === 'fr' ? 'clsWrongVerb' : 'clsWrong', App.data.subjects[st.prm.sub].fixed), 'bad');   // تلميح الأفعال غير فالفرنسية App.sound.bad();
       if (card) { card.classList.add('bad'); setTimeout(() => card.classList.remove('bad'), 420); }
       App.fx.bad([card], bk);
       bk.classList.add('miss'); setTimeout(() => bk.classList.remove('miss'), 420);
@@ -8040,7 +8136,7 @@ window.App = (function () {
       const P = k === 0
         ? [[L, t.top - o.top + h], [t.right - o.left - h, t.top - o.top + h], [t.right - o.left - h, Ft], [R, Ft], [R, Fb], [L, Fb]]
         : [[R, t.bottom - o.top - h], [t.left - o.left + h, t.bottom - o.top - h], [t.left - o.left + h, Fb], [L, Fb], [L, Ft], [R, Ft]];
-      svg.querySelector('path[data-p="' + k + '"]').setAttribute('d', rounded(P, [14, 14, ri, 22, 22, 22]));
+      svg.querySelector('path[data-p="' + k + '"]').setAttribute('d', rounded(P, [10, 10, ri, 12, 12, 12]));   // زوايا الإطار أقل دوران (كانت 22)
     });
   }
   App.register('duel-local', {
@@ -8065,11 +8161,12 @@ window.App = (function () {
       setTimeout(() => el.querySelectorAll('.cx-pill b').forEach(n => App.ui.shrink(n, parseFloat(getComputedStyle(n).fontSize) || 15, 8)), 0);   // الأسماء الطويلة تصغر داخل إطارها
       if (prm.bot) { el.classList.add('dlo', 'dlb'); el.innerHTML = botView(); App.cx.playersInit(el); el.querySelector('.plx').dataset.total = qs.length; App.cx.allBar(el.querySelector('.plx')); }
       else el.innerHTML = '<button class="ui-back" aria-label="back"></button>' + half(1) + mid + half(0);
+      const NT = new Set(qs.map(o => o.t || 0)).size;   // نفس التيليفون: كل واحد كيبدا بالجولة ديالو ومن بعد ديال صاحبو (ما كنخلطوش الجولات)
       (prm.bot ? [0] : [0, 1]).forEach(k => {
         const h = prm.bot ? el.querySelector('.brd') : el.querySelector('.dl-half[data-p="' + k + '"]');
         D.boards[k] = App.duel.Board(h.querySelector('.dl-box'), qs, {
           compact: !prm.bot,   // جوج فنفس التيليفون: البلاصة قليلة
-          seq: prm.bot ? D.keys.map((x, i) => i) : null, onRound: prm.bot ? (tt, i) => { if (i) App.cx.midRead(el, D.keys[tt], i, D.keys.length, null, hold); } : null,   // ضد Arqamox: جولة بجولة
+          seq: prm.bot ? D.keys.map((x, i) => i) : App.cx.seq(NT, k % NT), onRound: prm.bot ? (tt, i) => { if (i) App.cx.midRead(el, D.keys[tt], i, D.keys.length, null, hold); } : null,   // ضد Arqamox: جولة بجولة
           onPair: s => { if (prm.bot) { App.cx.plSet(el, 'me', { done: s.done, bad: s.bad }); return; }
             const c = el.querySelector('.dl-cnt[data-p="' + k + '"] b'); if (c) c.textContent = s.done + '/' + s.total; },
           onDone: r => done(k, r)
@@ -8665,6 +8762,16 @@ window.App = (function () {
       while (b.scrollWidth > n.clientWidth * .9 && f > 7) b.style.fontSize = (f -= .5) + 'px';
     }));
   };
+  /* نافذة إعلان قصيرة (مثلا «اكتمل عدد اللاعبين»): كتبان فالوسط ومن بعد كتختفي بوحدها، ولا بالضغط */
+  App.cx.banner = function (ic, title, sub, ms) {
+    document.querySelectorAll('.cx-ban').forEach(x => x.remove());
+    const d = document.createElement('div'); d.className = 'cx-ban';
+    d.innerHTML = '<div class="bx"><i>' + ic + '</i><h2></h2><p></p></div>';
+    d.querySelector('h2').textContent = title; d.querySelector('p').textContent = sub || '';
+    document.body.appendChild(d); App.sound.open();
+    const end = () => { if (!d.isConnected) return; d.classList.add('out'); setTimeout(() => d.remove(), 300); };
+    d.addEventListener('click', end); setTimeout(end, ms || 2000);
+  };
   /* كشف البطاقات فبداية الماتش: كيبانو مقلوبين، وكيتقلبو واحدة بواحدة بصوت، ومن بعد then() */
   App.cx.reveal = function (el, PL, keys, then) {
     const d = document.createElement('div'); d.className = 'rvl n' + PL.length;
@@ -8862,6 +8969,8 @@ window.App = (function () {
         if (room && m && room.phase === 'pick') { App.net.onRoom = null; App.go('ch-pick'); return; }   // صاحب الغرفة ضغط «التالي»
         if (!room || !m) {
           App.net.onRoom = null;
+          const er = App.net.err(), had = seen && seen.ids.length;   // كان شي واحد معايا فالغرفة؟
+          if (er || !had) { App.net.leave(); App.ui.confirm({ title: t('cxRoomFail'), text: t('cxRoomFailT') + (er ? ' (' + er + ')' : ''), stay: t('cxNewRoomBtn'), go: t('cxBackChal'), onStay: () => App.go('champions'), onGo: () => App.go('challenges', { mode: 'online' }) }); return; }
           App.ui.confirm({ title: t('cxOppLeft'), text: t('cxNewRoom'), stay: t('cxNewRoomBtn'), go: t('cxBackChal'), onStay: () => App.go('champions'), onGo: () => App.go('challenges', { mode: 'online' }) });
           App.net.leave(); return;
         }
@@ -8955,6 +9064,7 @@ window.App = (function () {
         '<div class="pk-top"></div>' +
         '<div class="pk-me"></div><p class="pk-hint"></p><button class="ui-btn cx-go pk-go"></button><div class="pk-cd" hidden></div></div>';
       const $ = q => el.querySelector(q);
+      App.cx.banner('👥', t('cxFullT'), t('cxFullS'));   // اكتمل عدد اللاعبين: نافذة قصيرة قبل اختيار المواضيع
       // الوقت: دائرة كتنقص حدا العنوان، وتك تك كل ثانية
       $('.ui-head').insertAdjacentHTML('beforeend', '<div class="pk-tm"><svg viewBox="0 0 40 40"><circle class="bg" cx="20" cy="20" r="17"/><circle class="fg" cx="20" cy="20" r="17"/></svg><b dir="ltr"></b></div>');
       let lastS = -1;
@@ -9055,7 +9165,7 @@ window.App = (function () {
         const step = () => {
           if (tok !== roomTok || !cd) return;
           if (cd === 0.5) return;
-          o.innerHTML = '<b>' + cd + '</b>'; o.classList.remove('pop'); void o.offsetWidth; o.classList.add('pop'); App.sound.tick(cd);
+          o.innerHTML = '<div class="pk-cdt"><h3>✅ ' + t('cxAllPickedT') + '</h3><p>' + t('cxAllPickedS') + '</p></div><b>' + cd + '</b>'; o.classList.remove('pop');   // الكل ختارو: الآن نعرض المواضيع void o.offsetWidth; o.classList.add('pop'); App.sound.tick(cd);
           if (cd === 1) { cdT = setTimeout(() => {
             cd = 0.5; App.sound.go(); App.cx.pen(3);
             if (App.net.isLeader()) { App.guard = null; App.net.startNow(); }
@@ -9628,10 +9738,10 @@ window.App = (function () {
           '<div class="tc-who"><span class="a"><img alt="" src="' + avOf(s.av) + '"></span><span class="tx"><b></b><button class="tc-ed" aria-label="edit">✏️ ' + t('tEdit') + '</button><small>' + lvName(s.lvl) + ' · ' + lastTxt(x.lastDays) + '</small><i dir="ltr">' + esc(s.code) + '</i></span>' +
             '<img class="rk" alt="" src="' + A()['rank_' + App.rules.rankFace(x.power)] + '"></div>' +
           '<div class="tc-k6">' + [[x.played ? P(x.mast) : '—', t('tAvgMastS')], [x.mastered, t('tMastered')], [fmtN(x.stars) + ' ⭐', t('stars')],
-            [fmtN(x.points), '🏆 ' + t('tPoints')], [fmtN(x.plays), t('tPlays')], ['<bdi dir="ltr">✅' + x.wins + ' ❌' + x.losses + '</bdi>', t('tDuels')],
+            [fmtN(x.points), '🏆 ' + t('tPoints')], [fmtN(x.plays), t('tPlays')], ['<i class="w">' + t('tWinN') + ' <bdi dir="ltr">' + fmtN(x.wins) + '</bdi></i><i class="l">' + t('tLossN') + ' <bdi dir="ltr">' + fmtN(x.losses) + '</bdi></i>', t('tDuels')],
             [fmtN(x.weekMin), t('tMinWeekS')], [x.hasApp ? fmtN(x.appToday) : '—', '⏱ ' + t('tAppToday')], [x.hasApp ? fmtN(x.appWeek) : '—', '⏱ ' + t('tAppWeek')],
             [x.played ? P(x.err) : '—', t('tErr')], [x.resp != null ? App.ui.num(x.resp) + ' ' + t('sec') : '—', t('tResp')], [x.hasApp ? fmtN(Math.round(x.appTotal)) : '—', '⏱ ' + t('tAppAll')]]
-            .map(k => '<div><b dir="auto">' + k[0] + '</b><span>' + k[1] + '</span></div>').join('') + '</div>' +
+            .map(k => '<div><b dir="auto"' + (/class="w"/.test(k[0]) ? ' class="wl"' : '') + '>' + k[0] + '</b><span>' + k[1] + '</span></div>').join('') + '</div>' +
           '<section class="tc-card"><h3>📈 ' + t('tWeekTitle') + '</h3><div class="tc-wk">' + x.week.map((v, i) =>
             '<div><small>' + (v ? Math.round(v) : '') + '</small><i class="' + (v ? '' : 'z') + '" style="height:' + (v ? Math.max(8, Math.round(v / mxW * 80)) : 4) + 'px"></i><span>' + DN[(today - 6 + i + 7) % 7] + '</span></div>').join('') + '</div></section>' +
           '<section class="tc-card tc-sub"><h3>📚 ' + t('tRounds') + '</h3><div class="sub-tabs"></div><div class="sk-chips"></div><div class="rd-cells"></div><div class="rd-det"></div></section>' +
@@ -9660,6 +9770,7 @@ window.App = (function () {
         body.querySelector('.tc-rm').addEventListener('click', () => App.ui.confirm({ title: t('tRemoveQ').replace('%', s.name), text: t('tRemoveSub'), stay: t('cancel'), go: t('tRemoveBtn'),
           onGo: () => App.api.removeStudent(s.code).then(() => { App.tstats.refresh(); App.go('class', { lvl: prm.lvl }); }) }));
         body.querySelectorAll('.tc-k6 span').forEach(k => App.ui.fit2 ? App.ui.fit2(k, 11.5, 9) : 0);
+        body.querySelectorAll('.tc-k6 .wl i').forEach(k => App.ui.fit(k, 15, 9));   // ربح / خسارة: الأرقام الكبار كيصغرو بلا ما يخرجو
       });
     }
   });
@@ -9900,7 +10011,7 @@ window.App = (function () {
             '<div class="ac-it"><button class="ac-go" data-i="' + a.i + '">' +
               '<span class="ac-av">' + (a.av ? '<img alt="" src="' + App.avSrc(a.av) + '">' : '<img class="ph" alt="" src="' + A.icUser + '">') + '</span>' +
               '<span class="tx"><b>' + esc(a.name) + '</b><small>' + (a.wait ? '⏳ ' + t('miWait')
-                : a.role === 'teacher' ? '👩‍🏫 ' + t('acTeacher') : '<span>' + esc((t('levels') || [])[(a.level || 1) - 1] || '') + '</span><span dir="ltr">⭐ ' + a.stars + '</span>') + '</small></span>' +
+                : a.role === 'teacher' ? (App.notes.count(a.code) ? '<span class="ac-nt">🔔 ' + t('acReqN').replace('%', '<bdi dir="ltr">' + App.notes.count(a.code) + '</bdi>') + '</span>' : '👩‍🏫 ' + t('acTeacher')) : '<span>' + esc((t('levels') || [])[(a.level || 1) - 1] || '') + '</span><span dir="ltr">⭐ ' + a.stars + '</span>') + '</small></span>' +
               '<i class="go"></i></button>' +
               '<button class="ac-x" data-i="' + a.i + '" aria-label="remove">×</button></div>').join('') + '</div>' +
           '<button class="ui-btn ac-new">➕ ' + t('acNew') + '</button>' +
@@ -9918,10 +10029,26 @@ window.App = (function () {
           }
         });
         el.querySelector('.ac-login').addEventListener('click', () => App.go('login', { back: 'accounts' }));
-        el.querySelector('.ac-new').addEventListener('click', () => { App.account.logout(); App.go('signup', {}, true); });
+        const fresh = () => { App.account.logout(); App.go('signup', {}, true); };
+        el.querySelector('.ac-new').addEventListener('click', () => {
+          /* عندو طلب كيتسنى فهاد التيليفون: ما نخليوهش يصاوب حساب ثاني بلا ما يعرف (الأستاذ كيوصلوه بزاف ديال الطلبات لنفس التلميذ) */
+          const P = App.account.pending(); if (!P.length) return fresh();
+          App.ui.confirm({ title: t('acPendT'), text: t('acPendS').replace('%', P[0].name || ''), stay: t('acPendWait'), go: t('acPendCancel'), more: t('acPendOther'),
+            onStay: () => { App.account.use(P[0].i); App.go(App.account.home(), {}, true); },
+            onMore: fresh,
+            onGo: () => {
+              const b = el.querySelector('.ac-new'); b.disabled = true; b.innerHTML = '<span class="cx-spin sm"></span>';
+              const tmo = new Promise(r => setTimeout(r, 9000));
+              P.reduce((q, x) => q.then(() => Promise.race([App.api.cancelRequest(x.code, x.secret), tmo]).catch(() => {})), Promise.resolve())
+                .then(() => { P.map(x => x.i).sort((a, b) => b - a).forEach(i => App.account.remove(i)); fresh(); });
+            } });
+        });
       }
       draw();
-    }
+      let last = JSON.stringify(App.store.get('ntCnt') || {});
+      App.notes.onCount = () => { const x = JSON.stringify(App.store.get('ntCnt') || {}); if (x !== last && App.current === 'accounts') { last = x; draw(); } };   // وصل طلب جديد وهو فهاد الشاشة
+    },
+    unmount() { App.notes.onCount = null; }
   });
 })();
 
@@ -9967,6 +10094,17 @@ window.App = (function () {
    التلميذ: قبول أستاذه، ونتيجة طلب التصحيح، والأحدث أولا. فتح الشاشة يجعلها مقروءة. */
 (function () {
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  /* تجميع الطلبات المكررة: نفس المستوى، والسمية (بلا تشكيل وهمزات) نفسها ولا وحدة كتبدا بالأخرى */
+  const norm = s => String(s || '').replace(/[\u064B-\u0652\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/\s+/g, ' ').trim().toLowerCase();
+  const near = (a, b) => { a = norm(a); b = norm(b); return !!a && !!b && a.split(' ')[0] === b.split(' ')[0] && (a.indexOf(b) === 0 || b.indexOf(a) === 0); };
+  function dupGroups(R) {
+    const G = [];
+    R.slice().sort((x, y) => (y.at || 0) - (x.at || 0)).forEach(r => {
+      const g = G.find(g => g.some(o => (o.lvl || 1) === (r.lvl || 1) && near(o.name, r.name)));
+      if (g) g.push(r); else G.push([r]);
+    });
+    return G;
+  }
   const ago = at => {
     const m = Math.max(0, Math.round((Date.now() - at) / 60000)), t = App.t;
     return m < 1 ? t('ntNow') : m < 60 ? t('ntMin').replace('%', m) : m < 1440 ? t('ntHour').replace('%', Math.round(m / 60)) : t('ntDay').replace('%', Math.round(m / 1440));
@@ -9986,9 +10124,15 @@ window.App = (function () {
         if (!body.isConnected) return;
         const L = App.notes.list();
         if (tch) {
-          const rq = L.req.map(r => '<div class="nt-it act" data-k="r" data-u="' + esc(r.uid) + '"><span class="ic">🙋</span><span class="tx"><b>' + esc(r.name) + '</b>' +
-              '<small>' + esc(lv(r.lvl)) + (r.school ? ' · ' + esc(r.school) : '') + (r.at ? ' · ' + ago(r.at) : '') + '</small><button class="ed">✏️ ' + t('tEdit') + '</button></span>' +
-              '<button class="ok" aria-label="ok">✓</button><button class="no" aria-label="no">✕</button></div>').join('');
+          const row = (r, nw) => '<div class="nt-it act" data-k="r" data-u="' + esc(r.uid) + '"><span class="ic">🙋</span><span class="tx"><b>' + esc(r.name) + '</b>' +
+              '<small>' + (nw ? '<em class="nt-nw">' + t('ntNewest') + '</em> · ' : '') + esc(lv(r.lvl)) + (r.school ? ' · ' + esc(r.school) : '') + (r.at ? ' · ' + ago(r.at) : '') + '</small><button class="ed">✏️ ' + t('tEdit') + '</button></span>' +
+              '<button class="ok" aria-label="ok">✓</button><button class="no" aria-label="no">✕</button></div>';
+          /* الطلبات المكررة (نفس التلميذ صاوب كذا حساب وهو كيتسنى): نفس المستوى وسمية قريبة → بطاقة وحدة، الأحدث هو الأول */
+          const G = dupGroups(L.req);
+          const rq = G.map((g, gi) => g.length === 1 ? row(g[0]) :
+            '<div class="nt-dup" data-g="' + gi + '"><div class="nt-dh"><span>⚠️</span><b>' + esc(g[0].name) + '</b><small>' + t('ntDupN').replace('%', g.length) + '</small></div>' +
+            '<p class="nt-dp">' + t('ntDupP') + '</p>' + g.map((r, i) => row(r, i === 0)).join('') +
+            '<button class="ui-btn nt-keep">✓ ' + t('ntKeepNew') + '</button></div>').join('');
           const fx = L.fix.map(f => '<div class="nt-it act" data-k="f" data-c="' + esc(f.code) + '"><span class="ic">✏️</span><span class="tx"><b>' + esc(f.name || f.old) + '</b>' +
               '<small>' + t(f.field === 'name' ? 'miFixName' : 'miFixSchool') + ': <s>' + esc(f.old) + '</s> ← <em>' + esc(f.value) + '</em></small></span>' +
               '<button class="ok" aria-label="ok">✓</button><button class="no" aria-label="no">✕</button></div>').join('');
@@ -10007,6 +10151,11 @@ window.App = (function () {
       }
       body.addEventListener('click', e => {
         const b = e.target.closest('button'); if (!b) return;
+        if (b.classList.contains('nt-keep')) {   // قبول الأحدث ورفض الباقي
+          const g = dupGroups(App.notes.list().req)[+b.closest('.nt-dup').dataset.g]; if (!g) return;
+          const box = b.closest('.nt-dup'); box.classList.add('busy');
+          return Promise.all(g.map((r, i) => App.api.approve(r.uid, i === 0))).then(() => { App.sound.ok(); App.tstats.refresh(); box.remove(); }).catch(() => box.classList.remove('busy'));
+        }
         const row = b.closest('.nt-it'), ok = b.classList.contains('ok');
         if (b.classList.contains('ed')) {   // الأستاذ كيكمل السمية ولا كيصحح المستوى قبل ما يقبل
           const r = App.notes.list().req.find(x => x.uid === row.dataset.u); if (!r) return;
