@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="arqx-v" content="2.7.15">
+<meta name="arqx-v" content="2.7.16">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#fcf3ec">
 <title>Arqam-x</title>
@@ -485,7 +485,7 @@ html[dir=rtl] .hm-go::after{left:9px;transform:rotate(-135deg)}
 .pt-next b{color:var(--orange)}
 .pt-top{text-align:center;font-size:16px;color:var(--orange)}
 .pt-subs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.pt-s{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 6px;padding:8px 10px;border-radius:14px;background:#f2f8fa}
+.pt-s{cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 6px;padding:8px 10px;border-radius:14px;background:#f2f8fa}
 .pt-s span{font:700 14px/1.3 var(--font);color:var(--ink);white-space:nowrap;overflow:hidden}
 .pt-s>b{font:800 14px/1.2 var(--font);color:var(--teal)}
 .pt-s>i{grid-column:1/-1;display:block;height:7px;border-radius:7px;background:#dfe9ec;overflow:hidden}
@@ -576,8 +576,6 @@ html[dir=rtl] .hm-subs .hm-sub:not(.brain) .hm-go::after{left:7px}
   background:var(--c);color:#fff;font:900 8px/13px var(--font);text-align:center}
 .rd.lock{--c:#b9c7cb;cursor:default;background:#f2f5f6}
 .rd.lock .rd-n{color:#b9c7cb}
-.rd-zb{position:absolute;top:5%;inset-inline-end:5%;width:22%;aspect-ratio:1;object-fit:contain;z-index:2;filter:drop-shadow(0 1px 2px rgba(15,63,79,.25))}
-.rd-list .rd-zb{position:static;width:30px;flex:none;order:9}
 .pt-tip{margin:10px 2px 0;font:700 12.5px/1.5 var(--font);color:#7b8f95;text-align:center}
 .rd-lock{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);width:clamp(16px,5vw,24px);height:auto}
 .rd.next{animation:rd-glow 1.6s ease-in-out infinite}
@@ -2776,13 +2774,12 @@ window.App = (function () {
     ptNames: { ar: ['شاطئ المبتدئين', 'غابة المستكشفين', 'جبل الأبطال', 'قلعة العباقرة', 'قصر الأساطير'], fr: ['Plage des débutants', 'Forêt des explorateurs', 'Montagne des champions', 'Kasbah des génies', 'Palais des légendes'], en: ['Beginners’ Beach', 'Explorers’ Forest', 'Champions’ Mountain', 'Geniuses’ Kasbah', 'Palace of Legends'] },
     ptShort: { ar: ['الشاطئ', 'الغابة', 'الجبل', 'القلعة', 'القصر'], fr: ['Plage', 'Forêt', 'Montagne', 'Kasbah', 'Palais'], en: ['Beach', 'Forest', 'Mountain', 'Kasbah', 'Palace'] },
     ptHere: { ar: 'أنت الآن في', fr: 'Tu es à', en: 'You are at' },
-    ptNext: { ar: 'لتنتقل إلى % أتقن من جولات هذا المكان:', fr: 'Pour aller à % maîtrise des manches de ce lieu :', en: 'To reach % master rounds of this place:' },
-    ptPalace: { ar: 'جولات القصر:', fr: 'Manches du palais :', en: 'Palace rounds:' },
-    ptTip: { ar: 'جولات كل مكان عليها شارته داخل المواد', fr: 'Les manches de chaque lieu portent son badge dans les matières', en: 'Each place’s rounds carry its badge inside the subjects' },
-    ptHereNow: { ar: 'أنت هنا الآن. أتقن جولات هذا المكان لتنتقل إلى المكان التالي.', fr: 'Tu es ici. Maîtrise les manches de ce lieu pour avancer.', en: 'You are here. Master this place’s rounds to move on.' },
+    ptNext: { ar: 'لتنتقل إلى % أتقن جولات من كل مادة (أي جولة):', fr: 'Pour aller à % maîtrise des manches dans chaque matière (n’importe lesquelles) :', en: 'To reach % master rounds in each subject (any rounds):' },
+    ptTip: { ar: 'اضغط على مادة لتلعب جولاتها', fr: 'Touche une matière pour jouer', en: 'Tap a subject to play' },
+    ptHereNow: { ar: 'أنت هنا الآن. أتقن جولات من كل مادة لتنتقل إلى المكان التالي.', fr: 'Tu es ici. Maîtrise des manches dans chaque matière pour avancer.', en: 'You are here. Master rounds in each subject to move on.' },
     ptLegend: { ar: '🎉 وصلت إلى القمة! أنت من الأساطير', fr: '🎉 Tu es au sommet ! Tu es une légende', en: '🎉 You reached the top! You are a legend' },
     ptDone: { ar: 'وصلت إلى هذا المكان ✓', fr: 'Tu as atteint ce lieu ✓', en: 'You reached this place ✓' },
-    ptNeed: { ar: 'أتقن جولات الأماكن التي قبله لتصل إلى هنا.', fr: 'Maîtrise les manches des lieux précédents pour arriver ici.', en: 'Master the rounds of the places before it to get here.' },
+    ptNeed: { ar: 'أتقن جولات أكثر من كل مادة لتصل إلى هنا.', fr: 'Maîtrise plus de manches dans chaque matière pour arriver ici.', en: 'Master more rounds in every subject to get here.' },
     ptUpT: { ar: 'مبروك! وصلت إلى', fr: 'Bravo ! Tu arrives à', en: 'Well done! You reached' },
     ptUpGo: { ar: 'شاهد مساري', fr: 'Voir mon chemin', en: 'See my path' },
     acReqN: { ar: 'طلبات جديدة: %', fr: 'Nouvelles demandes : %', en: 'New requests: %' },
@@ -3240,7 +3237,7 @@ window.App = (function () {
     wlOk: { ar: 'رائع! 👍', fr: 'Super ! 👍', en: 'Great! 👍' },
   };
   App.lang = 'ar';
-  App.VERSION = '2.7.15';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
+  App.VERSION = '2.7.16';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
   App.t = function (key, lang) { const e = T[key]; return e ? (e[lang || App.lang] || e.ar) : key; };   // lang: لغة ثابتة (مادة بلغتها)
   /* لغة الواجهة التي اختارها اللاعب. App.lang قد تختلف عنها مؤقتا داخل شاشات مادة لغتها ثابتة (العربية، الفرنسية) */
   App.uiLang = 'ar';
@@ -6144,57 +6141,29 @@ function brdFlash(box, k) {
   };
 })();
 
-/* ===== مساري: 5 أماكن، وكل جولة كتنتمي لمكان واحد (من الأسهل للأصعب).
-   باش يخرج من المكان k خصو يتقن من جولات هاد المكان فكل مادة: 4، ولا كاملين إلا كانو أقل.
-   الحساب الذهني والمساحات والاجتماعيات والتربية الإسلامية فاللخر. حتى جولة ما كتتسدش: اللي أتقن من قدام كتبقى محسوبة.
-   PLAN: [مهارة، من، حتى، المكان 0..4]. p.zn = آخر مكان تحتفل بيه اللعبة */
+/* ===== مساري: 5 أماكن. أي جولة متقنة كتتحسب فالمادة ديالها (ما كنحددوش جولات).
+   باش يوصل للمكان k خصو يتقن من كل مادة 4k جولة (مجموع). الاجتماعيات والتربية الإسلامية صعاب:
+   ما كيتطلبوش حتى القلعة (8 و5) والقصر (16 والتربية الإسلامية كاملة). p.zn = آخر مكان تحتفل بيه اللعبة */
 (function () {
   const PADS = [[48.7, 93.4], [48.6, 74.3], [48.9, 55.6], [47.5, 36.2], [49.7, 15.4]];   // بلايص الصخرات فالخريطة (%)
-  const PLAN = {
-    math: [['add', 1, 5, 0], ['sub', 1, 5, 0], ['mult', 1, 4, 0], ['ord', 1, 4, 0], ['voc', 1, 3, 0], ['unt', 1, 4, 0],
-      ['add', 6, 10, 1], ['sub', 6, 10, 1], ['mult', 5, 8, 1], ['ord', 5, 8, 1], ['voc', 4, 6, 1], ['unt', 5, 8, 1], ['geo', 1, 2, 1],
-      ['mult', 9, 12, 2], ['div', 1, 5, 2], ['ord', 9, 12, 2], ['voc', 7, 10, 2], ['unt', 9, 14, 2], ['geo', 3, 5, 2], ['pow', 1, 3, 2],
-      ['div', 6, 10, 3], ['mlt', 1, 4, 3], ['dvs', 1, 3, 3], ['pow', 4, 6, 3], ['unt', 15, 20, 3], ['mnt', 1, 3, 3], ['mes', 1, 4, 3],
-      ['mlt', 5, 8, 4], ['dvs', 4, 5, 4], ['mnt', 4, 7, 4], ['mes', 5, 9, 4]],
-    fr: [['fvp', 1, 8, 0], ['fgn', 1, 3, 0], ['fsp', 1, 3, 0],
-      ['fvp', 9, 14, 1], ['fgn', 4, 6, 1], ['fsp', 4, 6, 1], ['syn', 1, 4, 1], ['ant', 1, 4, 1],
-      ['fvp', 15, 20, 2], ['syn', 5, 10, 2], ['ant', 5, 10, 2], ['ffa', 1, 3, 2],
-      ['con', 1, 6, 3], ['ffa', 4, 6, 3], ['fcg', 1, 3, 3], ['fho', 1, 3, 3],
-      ['con', 7, 11, 4], ['fcg', 4, 6, 4], ['fho', 4, 6, 4], ['fsc', 1, 6, 4]],
-    ar: [['avp', 1, 8, 0], ['asn', 1, 3, 0], ['kca', 1, 2, 0], ['kfl', 1, 2, 0],
-      ['avp', 9, 14, 1], ['asy', 1, 5, 1], ['aan', 1, 5, 1], ['asn', 4, 6, 1], ['kca', 3, 4, 1], ['kfl', 3, 4, 1],
-      ['avp', 15, 20, 2], ['asy', 6, 10, 2], ['aan', 6, 10, 2], ['aim', 1, 3, 2],
-      ['aco', 1, 5, 3], ['aqs', 1, 3, 3], ['aim', 4, 6, 3], ['asc', 1, 4, 3],
-      ['aco', 6, 10, 4], ['aqs', 4, 6, 4], ['asc', 5, 8, 4], ['atr', 1, 7, 4]],
-    sci: [['all', 1, 6, 0], ['all', 7, 12, 1], ['all', 13, 18, 2], ['all', 19, 23, 3], ['all', 24, 28, 4]],
-    soc: [['civ', 1, 4, 2], ['geo', 1, 3, 2], ['his', 1, 4, 3], ['geo', 4, 6, 3], ['civ', 5, 7, 3], ['his', 5, 8, 4], ['geo', 7, 8, 4]],
-    isl: [['asm', 1, 2, 2], ['qym', 1, 1, 2], ['ibd', 1, 2, 3], ['sir', 1, 1, 3], ['ibd', 3, 4, 4], ['sir', 2, 2, 4]]
-  };
+  const LATE = { soc: [0, 0, 0, 8, 16], isl: [0, 0, 0, 5, 9] };
   const subs = () => Object.keys(App.data.subjects);
-  /* المكان ديال جولة (جولة جديدة ما كايناش فالتقسيم كتمشي للمكان اللخر) */
-  function group(sub, sk, i) { const L = PLAN[sub] || [], x = L.find(r => r[0] === sk && i >= r[1] && i <= r[2]); return x ? x[3] : 4; }
-  let SZ = null;
-  function sizes() {   // SZ[z][sub] = عدد الجولات ديال المكان z فهاد المادة
-    if (SZ) return SZ;
-    SZ = [0, 1, 2, 3, 4].map(() => ({}));
-    subs().forEach(sub => App.data.subjects[sub].skills.forEach(s => { for (let i = 1; i <= s.n; i++) { const g = group(sub, s.id, i); SZ[g][sub] = (SZ[g][sub] || 0) + 1; } }));
-    return SZ;
-  }
-  const need = (z, sub) => Math.min(4, sizes()[z][sub] || 0);
-  function have(p) {   // H[z][sub] = شحال أتقن من جولات المكان z
-    const R = (p && p.rounds) || {}, M = App.data.MASTERY, H = [0, 1, 2, 3, 4].map(() => ({}));
-    subs().forEach(sub => App.data.subjects[sub].skills.forEach(s => { for (let i = 1; i <= s.n; i++) { const r = R[sub + '.' + s.id + '.' + i]; if (r && r.acc >= M) { const g = group(sub, s.id, i); H[g][sub] = (H[g][sub] || 0) + 1; } } }));
-    return H;
+  const total = sub => App.data.subjects[sub].skills.reduce((a, s) => a + s.n, 0);
+  const need = (sub, k) => Math.min(total(sub), LATE[sub] ? LATE[sub][k] : 4 * k);
+  function have(p) {
+    const R = (p && p.rounds) || {}, M = App.data.MASTERY, out = {};
+    subs().forEach(sub => { let n = 0; App.data.subjects[sub].skills.forEach(s => { for (let i = 1; i <= s.n; i++) { const r = R[sub + '.' + s.id + '.' + i]; if (r && r.acc >= M) n++; } }); out[sub] = n; });
+    return out;
   }
   function zone(p) {
-    const H = have(p); let z = 0;
-    while (z < 4 && subs().every(sub => (H[z][sub] || 0) >= need(z, sub))) z++;
+    const h = have(p); let z = 0;
+    while (z < 4 && subs().every(sub => h[sub] >= need(sub, z + 1))) z++;
     return z;
   }
-  /* شنو خصو فالمكان ديالو: goal[sub] = [عندو، خصو] (غير المواد اللي عندها جولات فهاد المكان). فالقصر: جولات القصر كاملين */
+  /* شنو باقي للمكان الجاي: goal[sub] = [عندو، خصو] (غير المواد اللي كيتطلبو فهاد المرحلة) */
   function info(p) {
-    const H = have(p), z = zone(p), goal = {};
-    subs().forEach(sub => { const n = z < 4 ? need(z, sub) : (sizes()[4][sub] || 0); if (n) goal[sub] = [Math.min(n, H[z][sub] || 0), n]; });
+    const h = have(p), z = zone(p), goal = {};
+    if (z < 4) subs().forEach(sub => { const lo = need(sub, z), hi = need(sub, z + 1); if (hi > lo) goal[sub] = [Math.max(0, Math.min(hi, h[sub]) - lo), hi - lo]; });
     return { z, goal };
   }
   const name = (z, short) => App.t(short ? 'ptShort' : 'ptNames')[z];
@@ -6216,7 +6185,7 @@ function brdFlash(box, k) {
     d.querySelector('button').onclick = () => { d.remove(); App.go('path'); };
     d.addEventListener('click', e => { if (e.target === d) d.remove(); });
   }
-  App.path = { zone, info, group, name, check, PADS };
+  App.path = { zone, info, name, check, PADS };
 
   App.register('path', {
     tab: 'home',
@@ -6231,10 +6200,10 @@ function brdFlash(box, k) {
             '<b>' + name(i) + '</b></button>').join('') +
         '</div>' +
         '<div class="pt-card"><div class="pt-now"><img alt="" src="' + A['zb' + (I.z + 1)] + '"><div><small>' + t('ptHere') + '</small><b>' + name(I.z) + '</b></div></div>' +
-          (I.z >= 4 ? '<p class="pt-top">' + t('ptLegend') + '</p><p class="pt-next">' + t('ptPalace') + '</p>' : '<p class="pt-next">' + t('ptNext').replace('%', '<b>' + name(I.z + 1) + '</b>') + '</p>') +
-            ('<div class="pt-subs">' + Object.keys(I.goal).map(sub => { const [a, b] = I.goal[sub], ok = a >= b;
-              return '<div class="pt-s' + (ok ? ' ok' : '') + '" data-s="' + sub + '"><span>' + t(App.data.subjects[sub].key) + '</span><b dir="ltr">' + (ok ? '✓' : a + '/' + b) + '</b><i><i style="width:' + Math.round(a / b * 100) + '%"></i></i></div>'; }).join('') + '</div>') +
-            '<p class="pt-tip">' + t('ptTip') + '</p>' +
+          (I.z >= 4 ? '<p class="pt-top">' + t('ptLegend') + '</p>' : '<p class="pt-next">' + t('ptNext').replace('%', '<b>' + name(I.z + 1) + '</b>') + '</p>' +
+            '<div class="pt-subs">' + Object.keys(I.goal).map(sub => { const [a, b] = I.goal[sub], ok = a >= b;
+              return '<div class="pt-s' + (ok ? ' ok' : '') + '" data-s="' + sub + '"><span>' + t(App.data.subjects[sub].key) + '</span><b dir="ltr">' + (ok ? '✓' : a + '/' + b) + '</b><i><i style="width:' + Math.round(a / b * 100) + '%"></i></i></div>'; }).join('') + '</div>' +
+            '<p class="pt-tip">' + t('ptTip') + '</p>') +
         '</div></div>';
       el.querySelector('.ui-back').addEventListener('click', () => App.back('home'));
       App.ui.fitTitle(el.querySelector('.ui-title'));
@@ -6243,6 +6212,10 @@ function brdFlash(box, k) {
       el.querySelectorAll('.pt-pad').forEach(b => b.addEventListener('click', () => {   // الضغط على مكان: سميتو وشنو خصو
         const z = +b.dataset.z;
         App.ui.confirm({ title: name(z), text: z < I.z ? t('ptDone') : z === I.z ? t('ptHereNow') : t('ptNeed'), go: '', stay: t('ok') });
+      }));
+      el.querySelectorAll('.pt-s').forEach(b => b.addEventListener('click', () => {   // المادة: كتديه ليها باش يلعب
+        const sub = b.dataset.s, D = App.data.subjects[sub]; App.sound.sel();
+        if (D.single) App.go('skill', { sub, sk: D.skills[0].id }); else App.go('subject', { id: sub });
       }));
       const cur = el.querySelector('.pt-pad.cur');   // الشاشة كتنزل حتى يبان المكان ديالو فالوسط
       requestAnimationFrame(() => { if (cur) el.scrollTop = Math.max(0, cur.getBoundingClientRect().top - el.getBoundingClientRect().top + el.scrollTop - el.clientHeight * .45); });
@@ -7175,7 +7148,6 @@ function brdFlash(box, k) {
         tiles += '<button class="rd' + (open ? '' : ' lock') + (done ? ' done' : '') + '" data-n="' + i + '">' + WAVE +
           (sub === 'sci' && App.data.sciRound(i) ? '<img class="rd-ic" alt="" src="' + A[App.data.sciRound(i).img] + '">' : '') +
           (App.data.isVoc(sub, sk.id) && App.data.vocRound(sub, i) ? '<img class="rd-ic" alt="" src="' + A[App.data.vocRound(sub, i).img] + '">' : '') +
-          (!App.duel.isTeacher(App.store.get('profile') || {}) ? '<img class="rd-zb" alt="" src="' + A['zb' + (App.path.group(sub, sk.id, i) + 1)] + '">' : '') +   // شارة المكان اللي كتنتمي ليه الجولة
           '<b class="rd-n">' + i + '</b>' + (LIST ? '<span class="rd-t">' + esc(TT[i - 1]) + '</span>' : '') +
           (open ? '<span class="rd-info" dir="ltr">' + (r ? '<i>' + r.acc + '%</i><i>' + fmt(r.time) + t('sec') + '</i>' : '<i>—</i>') + '</span>'
                 : '<img class="rd-lock" alt="" src="' + A.icLock + '">') +
