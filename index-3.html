@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="arqx-v" content="2.7.14">
+<meta name="arqx-v" content="2.7.15">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#fcf3ec">
 <title>Arqam-x</title>
@@ -641,7 +641,7 @@ html[dir=rtl] .hm-subs .hm-sub:not(.brain) .hm-go::after{left:7px}
 
 /* الشبكة: 3 أعمدة × 4 صفوف، في وسط المساحة المتبقية بلا تمرير */
 /* البطاقات مستطيلات أفقية: العرض أكبر من الارتفاع (4:3) */
-.pl-grid{width:min(94vw,520px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:auto;
+.pl-grid{width:min(89vw,500px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:auto;
   gap:clamp(12px,3.4vw,16px) clamp(9px,2.6vw,13px);margin:clamp(8px,2vh,18px) 0 auto}   /* فراغ واضح بين البطاقات، خصوصا فوق/تحت بسباب الظل */   /* البطاقات مباشرة تحت المطلوب، لا في أسفل الشاشة */
 .pl-grid .pl-c{aspect-ratio:var(--car,8/5)}
 /* اللوحة في وسط الشاشة تماما (نفس المساحة فوقها وتحتها) متى سمح المكان */
@@ -1316,6 +1316,9 @@ button.plc{cursor:pointer}
 .pl-burst b{position:absolute;left:0;top:calc(var(--w) * -.15);transform:translate(-50%,-50%);white-space:nowrap;font:900 calc(var(--w) * .26)/1 var(--font);color:#ffd54a;-webkit-text-stroke:2px #b06a00;paint-order:stroke;text-shadow:0 3px 6px rgba(0,0,0,.25);animation:bstw 1.5s cubic-bezier(.3,1.6,.5,1) both}
 @keyframes bst{0%{transform:translate(-50%,-30%) scale(.2);opacity:0}25%{opacity:1;transform:translate(calc(-50% + var(--dx)),-110%) scale(1.15) rotate(calc((var(--i) - 1) * 12deg))}100%{transform:translate(calc(-50% + var(--dx) * 1.4),-260%) scale(.9);opacity:0}}
 @keyframes bstw{0%{transform:translate(-50%,-50%) scale(0) rotate(-12deg);opacity:0}30%{transform:translate(-50%,-80%) scale(1.25) rotate(4deg);opacity:1}75%{transform:translate(-50%,-90%) scale(1);opacity:1}100%{transform:translate(-50%,-130%) scale(.9);opacity:0}}
+.pl-burst b.r2{color:#eef3f7;-webkit-text-stroke-color:#6b7d8c}
+.pl-burst b.r3{color:#f2b27a;-webkit-text-stroke-color:#8a4a1c}
+.pl-burst b.r4{color:#9fe3ee;-webkit-text-stroke-color:#11707e}
 @media (prefers-reduced-motion:reduce){.pl-burst i,.pl-burst b{animation-duration:.01s}}
 /* البطاقة المختارة فلوحة التحدي: ثابتة (بلا طلعة ولا تكبير)، غير اللون البرتقالي */
 .dl-box .pl-c.sel{transform:none!important;transition:none}
@@ -1334,8 +1337,20 @@ button.plc{cursor:pointer}
 .brd .dl-box{flex:1}
 /* ضو كيدور مع الإطار ديال الرقعة (التحديات): الغلاف كيعطي التوهج، والداخل مقصوص على الحاشية */
 @property --ba{syntax:'<angle>';inherits:false;initial-value:0deg}
-.brd-run{position:absolute;inset:0;z-index:3;border-radius:inherit;pointer-events:none;filter:drop-shadow(0 0 4px rgba(255,236,170,1)) drop-shadow(0 0 12px rgba(255,170,40,.85))}
-.brd-run>i{position:absolute;inset:0;border-radius:inherit;padding:4.5px;background:conic-gradient(from var(--ba),transparent 0deg 235deg,rgba(255,180,50,.35) 285deg,rgba(255,212,100,1) 338deg,#fff 355deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:brd-run 4s linear infinite}
+.pl-frame{position:absolute;z-index:0;border-radius:16px;background:rgba(253,245,239,.82);box-shadow:inset 0 0 0 3px var(--teal),0 4px 14px rgba(15,63,79,.12);pointer-events:none;transition:box-shadow .25s}
+.pl-grid.mid{z-index:1}
+.screen.pl:has(.pl-end:not([hidden])) .pl-frame{display:none}
+.pl-frame.bad,.brd.bad{box-shadow:inset 0 0 0 3px #e5484d,0 0 18px rgba(229,72,77,.45)}
+.pl-frame.ok,.brd.ok{box-shadow:inset 0 0 0 3px #2fbf6b,0 0 18px rgba(47,191,107,.4)}
+.pl-frame.bad .brd-run>i,.brd.bad .brd-run>i{background:conic-gradient(from var(--ba),rgba(255,80,80,.55),#ff3b3b,rgba(255,80,80,.55))}
+.pl-frame.bad .brd-run,.brd.bad .brd-run{filter:drop-shadow(0 0 4px rgba(255,90,90,1)) drop-shadow(0 0 12px rgba(229,40,40,.85))}
+.pl-frame.ok .brd-run>i,.brd.ok .brd-run>i{background:conic-gradient(from var(--ba),rgba(70,220,130,.5),#2fdc7b,rgba(70,220,130,.5))}
+.pl-frame.ok .brd-run,.brd.ok .brd-run{filter:drop-shadow(0 0 4px rgba(120,255,170,1)) drop-shadow(0 0 12px rgba(30,190,100,.85))}
+.brd-run{position:absolute;inset:0;z-index:3;border-radius:inherit;pointer-events:none;filter:drop-shadow(0 0 3px rgba(255,190,0,1)) drop-shadow(0 0 10px rgba(255,150,0,.9)) hue-rotate(0deg);animation:brd-hue 9s linear infinite}
+.brd-run>i{position:absolute;inset:0;border-radius:inherit;padding:4.5px;background:conic-gradient(from var(--ba),transparent 0deg 235deg,rgba(255,170,0,.3) 285deg,#ffb300 335deg,#ffe066 355deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:brd-run var(--rs,4s) linear infinite}
+@keyframes brd-hue{to{filter:drop-shadow(0 0 3px rgba(255,190,0,1)) drop-shadow(0 0 10px rgba(255,150,0,.9)) hue-rotate(360deg)}}   /* اللون كيتبدل بشوية: ذهبي، أخضر، زرق، بنفسجي، وردي، أحمر... */
+[data-spd="1"]>.brd-run>i,[data-spd="1"] .brd-run>i{--rs:3s}[data-spd="2"]>.brd-run>i,[data-spd="2"] .brd-run>i{--rs:2s}[data-spd="3"]>.brd-run>i,[data-spd="3"] .brd-run>i{--rs:1.2s}
+.pl-frame.bad .brd-run,.brd.bad .brd-run,.pl-frame.ok .brd-run,.brd.ok .brd-run{animation:none}   /* فالأحمر/الأخضر: بلا تبديل اللون */
 @keyframes brd-run{to{--ba:360deg}}
 .dl-over:not([hidden])~.brd-run,.brd:has(.dl-over:not([hidden])) .brd-run{display:none}   /* وقف اللعب ولا سالات الجولة: ما كيدورش */
 @media (prefers-reduced-motion:reduce){.brd-run{display:none}}
@@ -3029,6 +3044,7 @@ window.App = (function () {
     cxGotIt: { ar: 'فهمت', fr: 'J’ai compris', en: 'Got it' },
     cxWaitOthers: { ar: 'ننتظر الآخرين…', fr: 'On attend les autres…', en: 'Waiting for the others…' },
     cxFirst: { ar: 'الأول!', fr: 'Premier !', en: 'First!' },
+    cxPlaces: { ar: ['الأول!', 'الثاني!', 'الثالث!', 'الرابع!'], fr: ['Premier !', 'Deuxième !', 'Troisième !', 'Quatrième !'], en: ['First!', 'Second!', 'Third!', 'Fourth!'] },
     cxNext: { ar: 'التالي', fr: 'Suivant', en: 'Next' },
     cxWaitHostNext: { ar: 'ننتظر صاحب الغرفة', fr: 'On attend l’hôte', en: 'Waiting for the host' },
     cxPickTitle: { ar: 'اختر موضوعك', fr: 'Choisis ton thème', en: 'Choose your topic' },
@@ -3224,7 +3240,7 @@ window.App = (function () {
     wlOk: { ar: 'رائع! 👍', fr: 'Super ! 👍', en: 'Great! 👍' },
   };
   App.lang = 'ar';
-  App.VERSION = '2.7.14';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
+  App.VERSION = '2.7.15';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
   App.t = function (key, lang) { const e = T[key]; return e ? (e[lang || App.lang] || e.ar) : key; };   // lang: لغة ثابتة (مادة بلغتها)
   /* لغة الواجهة التي اختارها اللاعب. App.lang قد تختلف عنها مؤقتا داخل شاشات مادة لغتها ثابتة (العربية، الفرنسية) */
   App.uiLang = 'ar';
@@ -5048,6 +5064,15 @@ window.App = (function () {
    - 12 بطاقة لكل لاعب دائما (6 أسئلة + 6 أجوبة)، في نفس الهاتف وعبر الإنترنت.
    - النقط مخفية أثناء اللعب: ≤2 ث +4 · 2–4 +3 · 4–6 +2 · أكثر +1 · خطأ −2 · كل 3 صحيحة متتالية +3.
    - الفائز: أعلى نقط، وعند التعادل من أنهى أولا. */
+/* الإطار ديال الرقعة فالتحديات: الضو كيحمر ملي كيغلط وكيخضر ملي كيصيب */
+function brdSpeed(box, done, total) {   // الضو ديال الرقعة كيزيد فالسرعة مع التقدم
+  const f = box && box.closest && box.closest('.brd'); if (f && total) f.dataset.spd = Math.min(3, Math.floor(done / total * 4));
+}
+function brdFlash(box, k) {
+  const f = box && box.closest && box.closest('.brd'); if (!f) return;
+  f.classList.remove('ok', 'bad'); void f.offsetWidth; f.classList.add(k);
+  clearTimeout(f._flT); f._flT = setTimeout(() => f.classList.remove(k), 900);
+}
 (function () {
   const CARDS = 12, PAIRS = 6;
   function rng(seed) {
@@ -5258,6 +5283,7 @@ window.App = (function () {
        جولة «سلات» (2 ولا 3 ديال الأجوبة كيتعاودو: ت/ة، اسم/فعل/حرف…): الأجوبة ديالها بطاقات كبار ثابتة فسطر لتحت (2 ولا 3)،
        والأسئلة ديالها صغار فوق مع الأزواج ديال الجولات الأخرى. سؤال السلة كياخد خانة وحدة، والزوج العادي جوج (سؤال + جواب).
        سلة وحدة فالماتش: إلا كانو جوج جولات سلات والأجوبة ديالهم أكثر من 3، الثانية كتتلعب بطاقات عادية. */
+    // brdFlash: الضو ديال الإطار كيحمر/كيخضر (التحديات)
     /* opt.seq = [t، t، ...]: «جولة بجولة» (التحدي): اللوحة فيها غير جولة وحدة، وملي كتسالي كتجي اللي موراها
        (opt.onRound(t, i) كيبدل السؤال فوق). بلا seq: المواضيع مخلطين فنفس اللوحة (نفس التيليفون) */
     Board(box, pairs, opt) {
@@ -5348,13 +5374,13 @@ window.App = (function () {
       const spErr = (q, w, c) => { if (s.errs.length < 40) s.errs.push({ q: tx_(q), w: String(w).slice(0, 120), c: String(c) }); };
       function spGood(btns, after) {
         s.ok++; s.done++;
-        if (hit(s, Date.now() - s.lt)) App.sound.combo(); else App.sound.ok();
+        if (hit(s, Date.now() - s.lt)) App.sound.combo(); else App.sound.ok(); brdFlash(box, 'ok');
         s.lt = Date.now(); if (opt.onPair) opt.onPair(s);
         App.fx.good(btns, box, 0, s.run, true);
         if (after) after();
       }
       function spBad(btn, q, w, c) {
-        s.bad++; s.run = 0; s.pts = Math.max(0, s.pts - 2); App.sound.bad(); spErr(q, w, c);
+        s.bad++; s.run = 0; s.pts = Math.max(0, s.pts - 2); App.sound.bad(); brdFlash(box, 'bad'); spErr(q, w, c);
         if (opt.onPair) opt.onPair(s);
         btn.classList.remove('bad'); void btn.offsetWidth; btn.classList.add('bad'); App.fx.bad([btn], box, true);
         setTimeout(() => btn.classList.remove('bad'), 420);
@@ -5499,7 +5525,7 @@ window.App = (function () {
         const right = isB(Q) ? (a < 0 && ansOf(a) === String(Q.a)) : (a >= 0 && ansOf(a) === String(Q.a));
         if (right) {
           s.ok++; s.done++;
-          if (hit(s, Date.now() - s.lt)) App.sound.combo(); else App.sound.ok();
+          if (hit(s, Date.now() - s.lt)) App.sound.combo(); else App.sound.ok(); brdFlash(box, 'ok');
           s.mark = { q, a, ok: true }; render(); if (opt.onPair) opt.onPair(s);
           App.fx.good(box.querySelectorAll('.pl-c.good'), box, 0, s.run, true);
           setTimeout(() => {
@@ -5516,7 +5542,7 @@ window.App = (function () {
             s.lock = false; s.lt = Date.now();   // اللعب كيكمل ديريكت، الحركة سريعة وبصرية فقط
           }, 150);
         } else {
-          s.bad++; s.run = 0; s.pts = Math.max(0, s.pts - 2); App.sound.bad();
+          s.bad++; s.run = 0; s.pts = Math.max(0, s.pts - 2); App.sound.bad(); brdFlash(box, 'bad');
           if (s.errs.length < 40) s.errs.push({ id: Q.id, w: ansOf(a).slice(0, 120) });   // للتفاصيل: السؤال + الجواب اللي اختار
           s.mark = { q, a, ok: false }; render(); if (opt.onPair) opt.onPair(s);
           App.fx.bad(box.querySelectorAll('.pl-c.bad'), box, true);
@@ -7294,6 +7320,7 @@ window.App = (function () {
         '</div>' +
         '<div class="pl-msg"></div>' +
         '<div class="pl-bar"><span class="pl-cnt" dir="ltr"></span><i class="pl-prog"><i></i></i><span class="pl-time" dir="ltr">0:00</span><span class="pl-pts" dir="ltr">0</span></div>' +
+        '<div class="pl-frame" hidden><i class="brd-run" aria-hidden="true"><i></i></i></div>' +   // الإطار اللي كيجمع البطاقات + الضو اللي كيدور
         '<div class="pl-grid"></div>' +
         '<div class="pl-cd" hidden><b></b></div>' +
         '<div class="pl-end" hidden></div>';
@@ -7345,7 +7372,7 @@ window.App = (function () {
     },
     unmount(old) {
       if (!st || (old && st.el !== old)) return;   // الحالة الحالية لجولة جديدة فُتحت بعد هذه: لا نوقف عدادها
-      App.guard = null; clearTimeout(st.timer); st.fin = true; st = null;
+      App.guard = null; clearTimeout(st.timer); if (st.frRO) st.frRO.disconnect(); st.fin = true; st = null;
     }
   });
 
@@ -7362,7 +7389,7 @@ window.App = (function () {
     if (rows && cs[0] && g.classList.contains('ml')) {   // المضاعفات والقواسم: مستطيلات بالعرض كامل، العلو على قد المساحة (بلا ما نصغرو العرض)
       const cw = cs[0].offsetWidth, want = Math.max(44, Math.min(cw * .62, (bottom - top - 20 - gap * (rows - 1)) / rows));
       g.style.setProperty('--car', cw.toFixed(1) + ' / ' + want.toFixed(1)); h = g.getBoundingClientRect().height;
-      g.classList.add('mid'); g.style.top = Math.max(top, top + Math.min(16, (bottom - top - h) / 2)) + 'px'; return;   // offsetWidth: العرض الحقيقي حتى وهي كتبان (pop)
+      g.classList.add('mid'); g.style.top = Math.max(top, top + Math.min(16, (bottom - top - h) / 2)) + 'px'; frame(); return;   // offsetWidth: العرض الحقيقي حتى وهي كتبان (pop)
     }
     if (rows && cs[0] && !g.classList.contains('od')) {
       const cw = cs[0].getBoundingClientRect().width, ch = cs[0].getBoundingClientRect().height;
@@ -7373,6 +7400,34 @@ window.App = (function () {
     if (h > bottom - top && h > 0) { g.style.width = Math.floor(g.offsetWidth * (bottom - top) / h) + 'px'; h = g.getBoundingClientRect().height; }
     // تحت المطلوب مباشرة تقريبا (فراغ صغير)، فتبقى البطاقات في وسط الشاشة قريبة من الإبهام
     g.classList.add('mid'); g.style.top = Math.max(top, top + Math.min(16, (bottom - top - h) / 2)) + 'px';
+    frame();
+  }
+  /* الإطار كيتحط على قد اللوحة (بالفراغ ديالو)، ومن بعد كل تبديل ديال البلاصة */
+  function frame() {
+    if (!st || !st.el) return;
+    const f = st.el.querySelector('.pl-frame'), g = st.el.querySelector('.pl-grid,.pl-cls'); if (!f || !g) return;
+    if (window.ResizeObserver && st.frG !== g) {   // كيتبع اللوحة ملي كيتبدل القد ديالها (السلات، الترتيب، الشاشة)
+      if (st.frRO) st.frRO.disconnect();
+      st.frG = g; st.frRO = new ResizeObserver(() => frame()); st.frRO.observe(g);
+    }
+    requestAnimationFrame(() => {
+      if (!st || !st.el) return;
+      const r = g.getBoundingClientRect(), e = st.el.getBoundingClientRect(), P = 9;
+      if (!r.height) return;
+      Object.assign(f.style, { left: (r.left - e.left - P) + 'px', top: (r.top - e.top + st.el.scrollTop - P) + 'px', width: (r.width + P * 2) + 'px', height: (r.height + P * 2) + 'px' });
+      f.hidden = false;
+    });
+  }
+  /* الضو كيزيد فالسرعة كل ما قربات الجولة تسالي (4 درجات باش ما ينقزش بزاف) */
+  function frSpeed() {
+    const f = st && st.el && st.el.querySelector('.pl-frame'); if (!f || !st.total) return;
+    f.dataset.spd = Math.min(3, Math.floor(st.done / st.total * 4));
+  }
+  /* الضو ديال الإطار: كيحمر ملي كيغلط، وكيخضر ملي كيصيب */
+  function flash(k) {
+    const f = st && st.el && st.el.querySelector('.pl-frame'); if (!f) return;
+    f.classList.remove('ok', 'bad'); void f.offsetWidth; f.classList.add(k);
+    clearTimeout(st.flashT); st.flashT = setTimeout(() => f.classList.remove(k), 900);
   }
 
   // العمليات اللي بين ⁦…⁩ كتولّي <bdi dir="ltr"> باش تبقى من اليسار لليمين حتى ملي السطر كيتقسم (39 ÷ 18 = 2)
@@ -7381,6 +7436,7 @@ window.App = (function () {
     const m = st.el.querySelector('.pl-msg');
     m.innerHTML = ESC(s).replace(/\u2066([^\u2069]*)\u2069/g, '<bdi dir="ltr">$1</bdi>');
     m.className = 'pl-msg' + (cls ? ' ' + cls : '');
+    if (cls === 'ok' || cls === 'bad') flash(cls);
     placeMsg();
     // الشارة كتختفي من بعد 3 ثواني باش ما تبقاش مغطية على السؤال
     const h = m.innerHTML; clearTimeout(st.msgT); if (h) st.msgT = setTimeout(() => { if (st && m.innerHTML === h) m.innerHTML = ''; }, 3000);
@@ -7450,7 +7506,7 @@ window.App = (function () {
       else { const cap = sp.querySelector('.ms b'); if (cap) App.ui.shrink(cap, 14, 8); }   // سطر المطلوب تحت الشكل يدخل البطاقة
     });
     st.el.querySelector('.pl-cnt').textContent = st.done + ' / ' + st.total;
-    st.el.querySelector('.pl-prog i').style.width = (st.done / st.total * 100) + '%';
+    st.el.querySelector('.pl-prog i').style.width = (st.done / st.total * 100) + '%'; frSpeed();
     st.el.querySelector('.pl-pts').textContent = st.pts;
   }
 
@@ -7581,7 +7637,7 @@ window.App = (function () {
       if (st.sel != null) return dropCls(st.sel, g);
       st.bsel = st.bsel === g ? null : g; App.sound.sel(); fillCls();
     }));
-    dragCls(grid);
+    dragCls(grid); requestAnimationFrame(frame);
     countdown(() => { st.lock = false; st.t0 = st.lt = Date.now(); tick(); msg(bk ? App.t('clsDrop', App.data.subjects[prm.sub].fixed) : two ? App.t('bkHelp') : App.t('clsHelp', App.data.subjects[prm.sub].fixed)); });
   }
   function fillCls() {
@@ -7593,7 +7649,7 @@ window.App = (function () {
     d.querySelectorAll('.cl-v span').forEach(x => App.ui.fit2(x, st.long ? 17 : 20, 11));
     d.querySelectorAll('.cl-v').forEach(b => b.addEventListener('click', () => { if (st.lock || st.fin || st.dragged) return; if (st.bsel != null) return dropCls(+b.dataset.id, st.bsel); st.sel = +b.dataset.id; fillCls(); }));
     st.el.querySelector('.pl-cnt').textContent = st.done + ' / ' + st.total;
-    st.el.querySelector('.pl-prog i').style.width = (st.done / st.total * 100) + '%';
+    st.el.querySelector('.pl-prog i').style.width = (st.done / st.total * 100) + '%'; frSpeed();
     st.el.querySelector('.pl-pts').textContent = st.pts;
     st.el.querySelectorAll('.cl-bk').forEach(b => { b.querySelector('i').textContent = st.cnt[b.dataset.g]; b.classList.toggle('sel', st.bsel === +b.dataset.g); });
   }
@@ -7679,7 +7735,7 @@ window.App = (function () {
   }
   function mltBar() {
     st.el.querySelector('.pl-cnt').textContent = st.done + ' / ' + st.total;
-    st.el.querySelector('.pl-prog i').style.width = (st.done / st.total * 100) + '%';
+    st.el.querySelector('.pl-prog i').style.width = (st.done / st.total * 100) + '%'; frSpeed();
     st.el.querySelector('.pl-pts').textContent = st.pts;
   }
   function gridCols(g) { return Math.max(1, getComputedStyle(g).gridTemplateColumns.split(' ').length); }
@@ -7753,7 +7809,7 @@ window.App = (function () {
   }
   function ordBar() {
     st.el.querySelector('.pl-cnt').textContent = st.done + ' / ' + st.total;
-    st.el.querySelector('.pl-prog i').style.width = (st.done / st.total * 100) + '%';
+    st.el.querySelector('.pl-prog i').style.width = (st.done / st.total * 100) + '%'; frSpeed();
     st.el.querySelector('.pl-pts').textContent = st.pts;
   }
   function renderOrd(anim) {
@@ -7840,7 +7896,7 @@ window.App = (function () {
     const G = c && (st.pic ? c.got : c.w);   // الصورة: الكلمات كيبانو بالترتيب اللي ختارو التلميذ
     el.querySelector('.sn-slots').innerHTML = c ? c.w.map((w, k) => '<i class="' + (k < st.pos ? 'f' : '') + '">' + (k < st.pos ? (k === 0 ? cap(G[k]) : G[k]) + (k === c.w.length - 1 && !st.pic ? '.' : '') : '') + '</i>').join('') : '';
     el.querySelector('.pl-cnt').textContent = Math.min(st.done + 1, st.total) + ' / ' + st.total;
-    el.querySelector('.pl-prog i').style.width = (st.done / st.total * 100) + '%';
+    el.querySelector('.pl-prog i').style.width = (st.done / st.total * 100) + '%'; frSpeed();
     el.querySelector('.pl-pts').textContent = st.pts;
     if (!full) return;
     const g = el.querySelector('.pl-grid'), sc = gridCols(g);   // الداما
@@ -8317,7 +8373,7 @@ window.App = (function () {
         D.boards[k] = App.duel.Board(h.querySelector('.dl-box'), qs, {
           compact: !prm.bot,   // جوج فنفس التيليفون: البلاصة قليلة
           seq: prm.bot ? D.keys.map((x, i) => i) : App.cx.seq(NT, k % NT), onRound: prm.bot ? (tt, i) => { if (i) App.cx.midRead(el, D.keys[tt], i, D.keys.length, null, hold); } : null,   // ضد Arqamox: جولة بجولة
-          onPair: s => { if (prm.bot) { App.cx.plSet(el, 'me', { done: s.done, bad: s.bad }); return; }
+          onPair: s => { if (prm.bot) { App.cx.plSet(el, 'me', { done: s.done, bad: s.bad }); brdSpeed(h.querySelector('.dl-box'), s.done, s.total); return; }
             const c = el.querySelector('.dl-pb[data-p="' + k + '"] i'); if (c) c.style.width = Math.round(s.done / Math.max(1, s.total) * 100) + '%'; },
           onDone: r => done(k, r)
         });
@@ -8811,7 +8867,7 @@ window.App = (function () {
     // الإيموجي والصوت: «واو» للأول الجديد · «ووش» لاللي دوز · «أوه» لاللي طاح من الأول (الصوت مرة كل ثانيتين على الأكثر)
     const now = Date.now(), snd = !x._snd || now - x._snd > 2000;
     if (nw && nw !== old && old) { burst(nw, ['😮', '🔥', '🎉'], t('cxFirst')); if (snd) { App.sound.wow(); x._snd = now; } burst(old, ['😱'], '', 1); }
-    else cs.forEach(c => { if (c._up) { burst(c, ['🚀', '💨']); if (snd) { App.sound.pass(); x._snd = now; } } });
+    else cs.forEach(c => { if (c._up) { burst(c, ['🚀', '💨'], t('cxPlaces')[(+c.dataset.r || 1) - 1] || ''); if (snd) { App.sound.pass(); x._snd = now; } } });   // «الثاني!» «الثالث!» بنفس الشكل الذهبي ديال «الأول!»
     cs.forEach(c => { c._up = 0; });
   };
   /* المجهول: البطاقات مرتبين ديما (الأول على اليسار)، وفالدائرة ديال الوجه رقم المرتبة 1 · 2 · 3 · 4.
@@ -8837,7 +8893,7 @@ window.App = (function () {
     if (!c || !c.isConnected || c.closest('.plx.dark')) return;
     const r = c.getBoundingClientRect(), b = document.createElement('div'); b.className = 'pl-burst' + (sm ? ' sm' : '');
     b.style.left = (r.left + r.width / 2) + 'px'; b.style.top = (r.top + r.height * .25) + 'px'; b.style.setProperty('--w', r.width + 'px');
-    b.innerHTML = E.map((e, i) => '<i style="--i:' + i + ';--n:' + E.length + '">' + e + '</i>').join('') + (word ? '<b>' + word + '</b>' : '');
+    b.innerHTML = E.map((e, i) => '<i style="--i:' + i + ';--n:' + E.length + '">' + e + '</i>').join('') + (word ? '<b class="r' + (c.dataset.r || 1) + '">' + word + '</b>' : '');   // r1 ذهبي · r2 فضي · r3 برونزي · r4 أزرق
     document.body.appendChild(b); setTimeout(() => b.remove(), 1600);
   }
   function flyCrown(a, b) {
@@ -9371,7 +9427,7 @@ window.App = (function () {
       const owner = tt => (P.find(o => o.i === tt) || {}).n;
       O.board = App.duel.Board($('.dl-box'), qs, {
         seq: App.cx.seq(st.keys.length, me.i), onRound: (tt, i) => { if (i) App.cx.midRead(el, st.keys[tt], i, st.keys.length, owner(tt), hold); },   // السؤال كيبان غير فنافذة «فهمت»
-        onPair: s => { App.cx.plSet(el, myU, { done: s.done, bad: s.bad }); App.net.progress(s); },
+        onPair: s => { App.cx.plSet(el, myU, { done: s.done, bad: s.bad }); App.net.progress(s); brdSpeed(el.querySelector('.brd .dl-box'), s.done, s.total); },
         onDone: r => mine(r)
       });
       // «فهمت» بين الجولات: الوقت كيتوقف (الساعة، السرعة ديال النقط، وArqamox عند القائد)
