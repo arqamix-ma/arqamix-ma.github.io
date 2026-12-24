@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="arqx-v" content="2.7.18">
+<meta name="arqx-v" content="2.7.19">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#fcf3ec">
 <title>Arqam-x</title>
@@ -2185,18 +2185,17 @@ html[dir=rtl] #ntf-toast i{scale:-1 1}
 .shd{width:100%;height:100%;display:flex;flex-direction:column;gap:8px}
 .shd-h{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
 .shd-sep{flex:none;height:3px;margin:0 12%;border-radius:3px;background:repeating-linear-gradient(90deg,#c9bfe9 0 10px,transparent 10px 18px)}
-.shd-c{position:relative;width:var(--cw);aspect-ratio:1;padding:0;border:3px solid #e6dcff;border-radius:16px;background:#fff;box-shadow:0 4px 0 #d8ccf5;cursor:pointer;transition:border-color .2s,box-shadow .2s,background .2s}
-.shd-c img{position:absolute;inset:9%;width:82%;height:82%;object-fit:contain}
-.shd-c.pic.on{border-color:var(--orange);box-shadow:0 0 0 3px rgba(253,126,11,.35),0 4px 0 #d86a06;background:#fff6ec}
-.shd-c.pic.ok{opacity:.35;pointer-events:none}
-.shd-top.hint .shd-c:not(.ok){animation:br-no .4s}
-.shd-c.sil{background:#eaf6f8;border-color:#bfe6ec;box-shadow:0 4px 0 #a6d6de}
-.shd-c.sil>i{position:absolute;inset:9%;background:#13294b;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;transition:opacity .35s}   /* الظل = نفس التصويرة بلون واحد */
-.shd-c.sil>img{opacity:0;transition:opacity .35s}
+.shd-c{position:relative;width:100%;height:100%;padding:0;border:0;border-radius:16px;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}   /* بلا إطار: التصويرة والظل بوحدهم */
+.shd-c img{position:absolute;inset:4%;width:92%;height:92%;object-fit:contain;transition:filter .2s,opacity .3s}
+.shd-c.pic.on img{filter:drop-shadow(0 0 2px #FD7E0B) drop-shadow(0 0 7px #FD7E0B)}   /* المختارة: كتضوي بالبرتقالي */
+.shd-c.pic.ok img{opacity:.25}.shd-c.pic.ok{pointer-events:none}
+.shd-top.hint .shd-c:not(.ok) img{animation:br-no .4s}
+.shd-c.sil>i{position:absolute;inset:4%;background:#13294b;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;transition:opacity .35s,background .2s}   /* الظل = نفس التصويرة بلون واحد */
+.shd-c.sil>img{opacity:0}
 .shd-c.sil.flip>i,.shd-c.sil.flip>img{transform:scaleX(-1)}
-.shd-c.sil.ok{border-color:#7ad69a;box-shadow:0 4px 0 #4fbf77;background:#effbf2;animation:br-ok .5s ease-out;pointer-events:none}
-.shd-c.sil.ok>i{opacity:0}.shd-c.sil.ok>img{opacity:1}
-.shd-c.no{border-color:#f28b8b;box-shadow:0 4px 0 #e06060;animation:br-no .4s}
+.shd-c.sil.ok{pointer-events:none}
+.shd-c.sil.ok>i{opacity:0}.shd-c.sil.ok>img{opacity:1;filter:drop-shadow(0 0 2px #2fbf6b) drop-shadow(0 0 7px #2fbf6b);animation:br-ok .5s ease-out}
+.shd-c.no>i{background:#e5484d;animation:br-no .4s}
 .br-card.no .fc{border-color:#f28b8b;box-shadow:0 4px 0 #e06060;animation:br-no .4s}
 @keyframes br-ok{0%{transform:rotateY(180deg) scale(1)}50%{transform:rotateY(180deg) scale(1.12)}100%{transform:rotateY(180deg) scale(1)}}
 @keyframes br-no{0%,100%{translate:0}25%{translate:-5px}75%{translate:5px}}
@@ -3270,7 +3269,7 @@ window.App = (function () {
     wlOk: { ar: 'رائع! 👍', fr: 'Super ! 👍', en: 'Great! 👍' },
   };
   App.lang = 'ar';
-  App.VERSION = '2.7.18';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
+  App.VERSION = '2.7.19';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
   App.t = function (key, lang) { const e = T[key]; return e ? (e[lang || App.lang] || e.ar) : key; };   // lang: لغة ثابتة (مادة بلغتها)
   /* لغة الواجهة التي اختارها اللاعب. App.lang قد تختلف عنها مؤقتا داخل شاشات مادة لغتها ثابتة (العربية، الفرنسية) */
   App.uiLang = 'ar';
@@ -10524,6 +10523,27 @@ function brdFlash(box, k) {
     const ro = new ResizeObserver(fit); ro.observe(box); return () => ro.disconnect();
   }
 
+  /* الشبكة كتعمر البلاصة: غير عدد الأعمدة اللي كيقسم العدد (الصفوف ديما عامرين)، والبطاقات كيكبرو على قد البلاصة.
+     البطاقة مستطيلة شوية إلا خصها (من 0.75 حتى 1.45)، وإلا كانت البلاصة كبيرة بزاف كتبقى فالوسط */
+  function fillGrid(box, grid, N, gap) {
+    const g = gap || 8;
+    const fit = () => {
+      const W = box.clientWidth, H = box.clientHeight; let best = null;
+      for (let c = 1; c <= N; c++) {
+        if (N % c) continue;
+        const r = N / c; let w = (W - g * (c - 1)) / c, h = (H - g * (r - 1)) / r;
+        if (w / h > 1.45) w = h * 1.45; if (h / w > 1 / .75) h = w / .75;
+        const sc = w * h * (1 - Math.abs(Math.log(w / h)) * .25);
+        if (!best || sc > best.sc) best = { sc, c, r, w, h };
+      }
+      if (!best) return;
+      grid.style.gridTemplateColumns = 'repeat(' + best.c + ',' + Math.floor(best.w) + 'px)';
+      grid.style.gridAutoRows = Math.floor(best.h) + 'px'; grid.style.gap = g + 'px';
+      grid.style.setProperty('--cw', Math.floor(Math.min(best.w, best.h)) + 'px');
+    };
+    const ro = new ResizeObserver(fit); ro.observe(box); return () => ro.disconnect();
+  }
+
   /* ===== شاشة اللعب: نفس الإطار لكل الأنماط =====
      النمط كيوجد اللوحة ويرجع { show, rule, go, stop }. قبل البداية كتبان بطاقة كتشرح القاعدة وزر «ابدأ».
      api.finish(نجوم، { txt, fail }) — 0 نجوم = ما نجحش */
@@ -10648,7 +10668,8 @@ function brdFlash(box, k) {
      فوق: تصاور بالألوان (حيوانات وأشياء). تحت: الظلال ديالهم (بالـ mask ديال نفس التصويرة، بلا تصاور جداد).
      كيضغط على تصويرة ومن بعد على الظل ديالها. الجولة: [عدد التصاور، النوع، ظلال زايدين، ظلال مقلوبين، الوقت]
      ani = حيوانات (كيتشابهو) · voc = أشياء · mix = بجوج. النجوم: 0 أخطاء = 3، 1–2 = 2، كثر = 1 */
-  const SHD = [[3, 'voc'], [4, 'voc'], [4, 'ani'], [5, 'mix'], [5, 'mix', 1], [6, 'ani', 1], [6, 'mix', 1, 2], [6, 'ani', 2, 2], [7, 'mix', 2, 3], [8, 'mix', 2, 4, 75]];
+  // الأعداد مختارين باش الصفوف ديما عامرين: فوق 3/4/6/8، وتحت (مع الزايدين) 3/4/6/8/9/10/12
+  const SHD = [[3, 'voc'], [4, 'voc'], [4, 'ani'], [6, 'mix'], [4, 'mix', 2], [6, 'ani', 2], [6, 'mix', 2, 2], [6, 'ani', 3, 2], [8, 'mix', 2, 3], [8, 'mix', 4, 4, 75]];
   PLAY.shd = function (el, lv, api) {
     const A = window.ASSETS, t = App.t, [N, kind, extra, flips, limit] = SHD[lv - 1];
     const keys = pre => Object.keys(A).filter(k => k.indexOf(pre) === 0);
@@ -10660,7 +10681,7 @@ function brdFlash(box, k) {
     api.board.innerHTML = '<div class="shd"><div class="shd-h"><div class="br-grid shd-top">' + shuf(items.slice()).map(k => '<button class="shd-c pic" data-k="' + k + '"><img alt="" src="' + A[k] + '"></button>').join('') + '</div></div>' +
       '<i class="shd-sep"></i><div class="shd-h"><div class="br-grid shd-bot">' + sh.map(x => '<button class="shd-c sil' + (x.f ? ' flip' : '') + '" data-k="' + x.k + '"><i style="-webkit-mask-image:url(' + A[x.k] + ');mask-image:url(' + A[x.k] + ')"></i><img alt="" src="' + A[x.k] + '"></button>').join('') + '</div></div></div>';
     const H = [...api.board.querySelectorAll('.shd-h')], G1 = H[0].firstChild, G2 = H[1].firstChild;
-    const un1 = fitSquares(H[0], G1, N), un2 = fitSquares(H[1], G2, sh.length);
+    const un1 = fillGrid(H[0], G1, N), un2 = fillGrid(H[1], G2, sh.length);
     let sel = null, done = 0, err = 0, over = false, lock = true, t0 = 0, timer = 0;
     const pr = el.querySelector('.br-pr'), E = el.querySelector('.br-err'), tm = el.querySelector('.br-tm');
     const tick = () => {
