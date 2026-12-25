@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="arqx-v" content="2.7.19">
+<meta name="arqx-v" content="2.7.21">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#fcf3ec">
 <title>Arqam-x</title>
@@ -1396,7 +1396,13 @@ button.plc{cursor:pointer}
 .cx-time.dl-chip{background:linear-gradient(180deg,#ff9a3c,#fd7e0b);border-color:#e86d00;color:#fff}   /* المؤقت برتقالي معبّى بحال الإيقاف: باش ما يتشابهش مع العدادات */
 .cx-time.dl-chip img{filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1px #fff)}
 /* اللسان على قد العدد فقط: العداد لاصق بإطار صاحبو (التحتاني لتحت، الفوقاني المقلوب للفوق) */
-.screen.dl:not(.dlb) .dl-frame{background:none;box-shadow:none;padding:0}   /* نفس التيليفون: بلا إطار، البطاقات وحدها */
+.screen.dl:not(.dlb) .dl-frame{padding:6px;transition:box-shadow .25s}   /* نفس التيليفون: إطار بسيط دار بالبطاقات ديال كل لاعب (بلا لسان)، والضو كيدور فيه */
+.dl-half.o .dl-frame{box-shadow:inset 0 0 0 3px var(--p2)}
+.dl-frame.bad{box-shadow:inset 0 0 0 3px #e5484d,0 0 18px rgba(229,72,77,.45)!important}
+.dl-frame.ok{box-shadow:inset 0 0 0 3px #2fbf6b,0 0 18px rgba(47,191,107,.4)!important}
+.dl-frame.bad .brd-run>i{background:conic-gradient(from var(--ba),rgba(255,80,80,.55),#ff3b3b,rgba(255,80,80,.55))}
+.dl-frame.ok .brd-run>i{background:conic-gradient(from var(--ba),rgba(70,220,130,.5),#2fdc7b,rgba(70,220,130,.5))}
+.dl-frame.bad .brd-run,.dl-frame.ok .brd-run{animation:none}
 .dl-pb{align-self:stretch;flex:none;height:12px;margin:0 2px;border-radius:12px;background:rgba(15,63,79,.12);box-shadow:inset 0 1px 2px rgba(15,63,79,.15);overflow:hidden}
 .dl-pb i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(180deg,color-mix(in srgb,var(--p1) 70%,#fff),var(--p1));transition:width .4s cubic-bezier(.2,.8,.2,1)}
 .dl-half.o .dl-pb i{background:linear-gradient(180deg,color-mix(in srgb,var(--p2) 70%,#fff),var(--p2))}
@@ -2354,9 +2360,6 @@ html[dir=rtl] #ntf-toast i{scale:-1 1}
 .rk-tabs button{height:42px;border:0;border-radius:14px;background:none;font:800 clamp(14px,4.2vw,16px) var(--font);color:#5d7a82;cursor:pointer;white-space:nowrap}
 .rk-tabs button.on{background:linear-gradient(180deg,#ff9a2e,var(--orange));color:#fff;box-shadow:0 3px 0 #d96400}
 /* الفترة */
-.rk-per{display:flex;justify-content:center;gap:8px}
-.rk-per button{height:34px;padding:0 16px;border:2px solid #e3d6c8;border-radius:99px;background:#fffaf4;font:750 14px var(--font);color:#5d7a82;cursor:pointer}
-.rk-per button.on{border-color:var(--teal,#1FA3B3);background:#e3f6f8;color:#0d7f8c}
 .rk-lv{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 0 12px}
 .rk-lv button{height:32px;padding:0 12px;border:0;border-radius:99px;background:#f1ebe3;font:750 13.5px var(--font);color:#5d7a82;cursor:pointer;white-space:nowrap;max-width:46%}
 .rk-lv button.on{background:var(--orange);color:#fff}
@@ -2921,17 +2924,13 @@ window.App = (function () {
     rkTitle: { ar: 'ترتيب اللاعبين', fr: 'Classement', en: 'Leaderboard' },
     rkSub: { ar: 'قسمي · مدرستي · المغرب', fr: 'Ma classe · Mon école · Maroc', en: 'My class · My school · Morocco' },
     rk_class: { ar: 'قسمي', fr: 'Ma classe', en: 'My class' },
-    rk_school: { ar: 'مدرستي', fr: 'Mon école', en: 'My school' },
     rk_all: { ar: 'المغرب', fr: 'Maroc', en: 'Morocco' },
-    rkP_week: { ar: 'هذا الأسبوع', fr: 'Cette semaine', en: 'This week' },
-    rkP_all: { ar: 'كل الأوقات', fr: 'Depuis le début', en: 'All time' },
     rkYou: { ar: 'أنت', fr: 'Toi', en: 'You' },
     rkFirst: { ar: 'أنت الأول! حافظ على مكانك 👑', fr: 'Tu es premier ! Garde ta place 👑', en: 'You are first! Keep your place 👑' },
     rkNeed: { ar: 'تحتاج %n نقطة لتصل إلى الرتبة %r', fr: 'Encore %n points pour la place %r', en: '%n more points to reach place %r' },
     rkOut: { ar: 'العب الجولات لتدخل أول %', fr: 'Joue des niveaux pour entrer dans le top %', en: 'Play levels to enter the top %' },
     rkEmpty: { ar: 'لا أحد في الترتيب بعد. العب الجولات وكن الأول!', fr: 'Personne pour l’instant. Joue et sois le premier !', en: 'Nobody yet. Play and be the first!' },
     rkNone_class: { ar: 'لست مرتبطا بأستاذ بعد، فلا يوجد ترتيب للقسم.', fr: 'Tu n’es pas encore lié à un enseignant : pas de classement de classe.', en: 'You are not linked to a teacher yet, so there is no class ranking.' },
-    rkNone_school: { ar: 'لم تكتب اسم مدرستك، فلا يوجد ترتيب للمدرسة.', fr: 'Ton école n’est pas renseignée : pas de classement d’école.', en: 'Your school is not set, so there is no school ranking.' },
     rkOffline: { ar: 'تعذر تحميل الترتيب. تحقق من الإنترنت.', fr: 'Impossible de charger le classement. Vérifie Internet.', en: 'Could not load the leaderboard. Check your internet.' },
     brLevel: { ar: 'الجولة', fr: 'Niveau', en: 'Level' },
     brGo: { ar: 'ابدأ', fr: 'C’est parti !', en: 'Start' },
@@ -3269,7 +3268,7 @@ window.App = (function () {
     wlOk: { ar: 'رائع! 👍', fr: 'Super ! 👍', en: 'Great! 👍' },
   };
   App.lang = 'ar';
-  App.VERSION = '2.7.19';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
+  App.VERSION = '2.7.21';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
   App.t = function (key, lang) { const e = T[key]; return e ? (e[lang || App.lang] || e.ar) : key; };   // lang: لغة ثابتة (مادة بلغتها)
   /* لغة الواجهة التي اختارها اللاعب. App.lang قد تختلف عنها مؤقتا داخل شاشات مادة لغتها ثابتة (العربية، الفرنسية) */
   App.uiLang = 'ar';
@@ -3919,7 +3918,7 @@ window.App = (function () {
     return p;
   }
   /* تلميذ كما تحتاجه شاشات الأستاذ */
-  const studentOf = (id, d) => ({ uid: id, code: d.code, name: d.name, av: App.data.av(d.avatar), lvl: d.level || 1, rounds: d.rounds || {}, days: d.days || {},
+  const studentOf = (id, d) => ({ uid: id, code: d.code, name: d.name, school: d.school || '', av: App.data.av(d.avatar), lvl: d.level || 1, rounds: d.rounds || {}, days: d.days || {},
     ans: d.ans || {}, last: d.last || null, stars: d.stars || 0, wins: d.wins || 0, losses: d.losses || 0, points: d.points || 0, plays: d.plays || 0, log: d.log || [], appm: d.appm || {}, fix: d.fix || null });
 
   App.api = {
@@ -4004,7 +4003,11 @@ window.App = (function () {
     async refresh() {
       const p = App.store.get('profile'); if (!p || !p.secret) return;
       const d = await App.api.getProfile(); if (!d) return;
-      const q = App.store.get('profile'); ['status', 'name', 'school', 'level', 'tcode', 'indep'].forEach(k => { if (d[k] !== undefined) q[k] = d[k]; });
+      let q = App.store.get('profile');
+      if (d.sv && d.sv > (App.store.get('profSv') || 0) + 1000 && !App.api._sp) {   // الخادم أحدث (لعب فتيليفون آخر): التقدم والنجوم من الخادم
+        q = Object.assign({}, q, d, { code: q.code, secret: q.secret }); App.store.set('profSv', d.sv);
+      }
+      ['status', 'name', 'school', 'level', 'tcode', 'indep'].forEach(k => { if (d[k] !== undefined) q[k] = d[k]; });
       if (q.role === 'teacher') q.tcode = q.code;
       App.store.set('profile', q);
       const f = App.store.get('fixRequest');
@@ -4019,13 +4022,19 @@ window.App = (function () {
     },
 
     /* ---------- التقدم ---------- */
-    /* يُرسل ملف اللاعب (بلا الحقول المحمية) بعد ثانيتين من آخر تغيير */
+    /* يُرسل ملف اللاعب (بلا الحقول المحمية) بعد ثانيتين من آخر تغيير.
+       sv = وقت آخر إرسال: إلا لعب التلميذ فتيليفون آخر، الخادم كيكون أحدث، وrefresh كياخد منو (ما يبقاش التيليفون القديم يمسح النجوم الجداد).
+       وملي كيتسد التطبيق ولا كيمشي للخلفية، كيتصيفط نيشان (ما كيضيعش آخر تبديل) */
     sync(p) {
       clearTimeout(App.api._st);
-      App.api._st = setTimeout(() => {
-        const o = {}; Object.keys(p).forEach(k => { if (LOCKED.indexOf(k) === -1 && p[k] !== undefined) o[k] = p[k]; });
-        App.fire.ready().then(({ db, uid }) => users(db).doc(uid).set(o, { merge: true })).catch(() => {});
-      }, 2000);
+      App.api._sp = p;
+      App.api._st = setTimeout(() => App.api.flush(), 2000);
+    },
+    flush() {
+      const p = App.api._sp; if (!p) return; App.api._sp = null; clearTimeout(App.api._st);
+      const o = {}; Object.keys(p).forEach(k => { if (LOCKED.indexOf(k) === -1 && p[k] !== undefined) o[k] = p[k]; });
+      o.sv = Date.now(); App.store.set('profSv', o.sv);
+      App.fire.ready().then(({ db, uid }) => users(db).doc(uid).set(o, { merge: true })).catch(e => { console.warn('ax sync', e); App.store.set('profSv', 0); });
     },
 
     /* ---------- الأستاذ ---------- */
@@ -4073,7 +4082,9 @@ window.App = (function () {
     /* الأستاذ كيصحح سمية تلميذ ولا المستوى ديالو (قبل ما يقبلو ولا من بعد). التلميذ كياخد التغيير ملي يحل اللعبة */
     async editStudent(uid, o) {
       const { db } = await App.fire.ready(); cache = null;
-      return users(db).doc(uid).update({ name: String(o.name).trim().replace(/\s+/g, ' ').slice(0, 60), level: +o.level });
+      const u = { name: String(o.name).trim().replace(/\s+/g, ' ').slice(0, 60), level: +o.level };
+      if (o.school != null) u.school = String(o.school).trim().replace(/\s+/g, ' ').slice(0, 80);   // الأستاذ كيصحح حتى المؤسسة
+      return users(db).doc(uid).update(u);
     },
     async removeStudent(code) {
       const L = await App.api.myStudents(), s = L.find(x => x.code === code); if (!s) return false;
@@ -4111,6 +4122,10 @@ window.App = (function () {
   /* كل تغيير في ملف الحساب النشط يُحفظ في الخادم */
   const set0 = App.store.set;
   App.store.set = function (k, v) { set0.call(App.store, k, v); if (k === 'profile' && v && v.code && v.secret && App.api.sync) App.api.sync(v); };
+  addEventListener('pagehide', () => App.api.flush());
+  let refreshed = false;   // مرة فكل حلة ديال اللعبة: ناخدو من الخادم إلا كان أحدث (تيليفون آخر) ولا الأستاذ بدل شي حاجة
+  App.onScreen(n => { if (refreshed || n !== 'home') return; const p = App.store.get('profile'); if (!p || !p.secret) return; refreshed = true; setTimeout(() => App.api.refresh().catch(() => {}), 1500); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) App.api.flush(); });
 })();
 
 /* ===== أزواج الجولة =====
@@ -5110,10 +5125,10 @@ window.App = (function () {
    - الفائز: أعلى نقط، وعند التعادل من أنهى أولا. */
 /* الإطار ديال الرقعة فالتحديات: الضو كيحمر ملي كيغلط وكيخضر ملي كيصيب */
 function brdSpeed(box, done, total) {   // الضو ديال الرقعة كيزيد فالسرعة مع التقدم
-  const f = box && box.closest && box.closest('.brd'); if (f && total) f.dataset.spd = Math.min(3, Math.floor(done / total * 4));
+  const f = box && box.closest && box.closest('.brd,.dl-frame'); if (f && total) f.dataset.spd = Math.min(3, Math.floor(done / total * 4));
 }
 function brdFlash(box, k) {
-  const f = box && box.closest && box.closest('.brd'); if (!f) return;
+  const f = box && box.closest && box.closest('.brd,.dl-frame'); if (!f) return;
   f.classList.remove('ok', 'bad'); void f.offsetWidth; f.classList.add(k);
   clearTimeout(f._flT); f._flT = setTimeout(() => f.classList.remove(k), 900);
 }
@@ -5993,21 +6008,19 @@ function brdFlash(box, k) {
       const go = () => { last = Date.now(); App.fire.ready().then(({ db, uid }) => db.collection(COL).doc(uid).set(row(uid))).catch(() => {}); };
       if (Date.now() - last > 20000) go(); else timer = setTimeout(go, 20000);
     },
-    /* scope: class | school | all · period: week | all → { rows, me, none } */
+    /* scope: class | all · period: week | all (الشاشة كتطلب غير all) → { rows, me, none } */
     async list(scope, period) {
       const p = prof(), t = App.duel.isTeacher(p), w = week();
       if (scope === 'class' && !(t ? App.duel.myCode() : p.tcode)) return { rows: [], none: 'class' };
-      if (scope === 'school' && !school(p) && !(t && (App.store.get('teacherAccount') || {}).school)) return { rows: [], none: 'school' };
       const { db, uid } = await App.fire.ready(), k = period === 'week' ? 'wpts' : 'pts';
       let docs;
       if (scope === 'all') {   // المغرب: 50 الأوائل بحقل واحد
         const snap = await db.collection(COL).orderBy(period === 'week' ? wkey(w) : 'pts', 'desc').limit(TOP).get();
         docs = snap.docs.map(d => Object.assign(d.data(), { uid: d.id }));
-      } else {                 // قسمي ولا مدرستي: كاملين، والترتيب هنا
-        const f = scope === 'class' ? ['tcode', t ? App.duel.myCode() : p.tcode] : ['sch', school(p) || school(App.store.get('teacherAccount') || {})];
-        const snap = await db.collection(COL).where(f[0], '==', f[1]).limit(600).get();
+      } else {                 // قسمي: كاملين، والترتيب هنا (التلميذ: غير المستوى ديالو)
+        const snap = await db.collection(COL).where('tcode', '==', t ? App.duel.myCode() : p.tcode).limit(600).get();
         docs = snap.docs.map(d => Object.assign(d.data(), { uid: d.id }));
-        if (scope === 'class' && !t) docs = docs.filter(x => x.lvl === (p.level || 0));
+        if (!t) docs = docs.filter(x => x.lvl === (p.level || 0));
       }
       docs.forEach(x => { if (x.wk !== w) x.wpts = 0; });   // نقاط سيمانة فاتت ما كتحسبش
       docs = docs.filter(x => x[k] > 0).sort((a, b) => b[k] - a[k]).slice(0, TOP);
@@ -8373,7 +8386,7 @@ function brdFlash(box, k) {
       D = { el, prm, qs, res: [null, null], boards: [], timer: 0, t0: 0, paused: 0, over: false, total: qs.length };
       App.cx.lastQs = qs;   // أسئلة الماتش: التفاصيل فشاشة النتيجة كتقرا منها
       // الإطار يضم البطاقات وحدها، واسم اللاعب تحته في الوسط خارج الإطار
-      const half = k => '<div class="dl-half' + (k ? ' rot o' : '') + '" data-p="' + k + '"><div class="dl-pb" data-p="' + k + '"><i></i></div><div class="dl-frame"><div class="dl-box"></div><div class="dl-over" hidden></div></div>' +
+      const half = k => '<div class="dl-half' + (k ? ' rot o' : '') + '" data-p="' + k + '"><div class="dl-pb" data-p="' + k + '"><i></i></div><div class="dl-frame"><i class="brd-run" aria-hidden="true"><i></i></i><div class="dl-box"></div><div class="dl-over" hidden></div></div>' +   // إطار كل لاعب + الضو اللي كيدور
         '<span class="cx-pill' + (k ? ' o' : '') + '"><img alt="" src="' + avOf(prm.avs[k]) + '"><b>' + esc(prm.names[k]) + '</b></span></div>';
       // الوسط (من اليسار): عداد التحتاني (لسان من الإطار ديالو) · الإيقاف · VS · المؤقت · عداد الفوقاني (لسان من الإطار ديالو). كلهم نفس القد، والكومبو كيطلع على عداد صاحبه
       // الوسط: الإيقاف · VS · المؤقت. كل لاعب عندو شريط التقدم ديالو فوق البطاقات ديالو (بلا أرقام وبلا إطار)
@@ -8396,7 +8409,8 @@ function brdFlash(box, k) {
           compact: !prm.bot,   // جوج فنفس التيليفون: البلاصة قليلة
           seq: prm.bot ? D.keys.map((x, i) => i) : App.cx.seq(NT, k % NT), onRound: prm.bot ? (tt, i) => { if (i) App.cx.midRead(el, D.keys[tt], i, D.keys.length, null, hold); } : null,   // ضد Arqamox: جولة بجولة
           onPair: s => { if (prm.bot) { App.cx.plSet(el, 'me', { done: s.done, bad: s.bad }); brdSpeed(h.querySelector('.dl-box'), s.done, s.total); return; }
-            const c = el.querySelector('.dl-pb[data-p="' + k + '"] i'); if (c) c.style.width = Math.round(s.done / Math.max(1, s.total) * 100) + '%'; },
+            const c = el.querySelector('.dl-pb[data-p="' + k + '"] i'); if (c) c.style.width = Math.round(s.done / Math.max(1, s.total) * 100) + '%';
+            brdSpeed(h.querySelector('.dl-box'), s.done, s.total); },
           onDone: r => done(k, r)
         });
       });
@@ -9736,19 +9750,20 @@ function brdFlash(box, k) {
     d.lang = App.lang; d.dir = App.lang === 'ar' ? 'rtl' : 'ltr';
     d.innerHTML = '<div class="box"><h2>✏️ ' + t('tEditSt') + '</h2>' +
       '<label class="ui-label" for="te-name">' + t('tEditName') + '</label><div class="ui-field"><img alt="" src="' + A().icUser + '"><input id="te-name" type="text" maxlength="60" autocomplete="off"></div>' +
+      '<label class="ui-label" for="te-sch">' + t('school') + '</label><div class="ui-field"><img alt="" src="' + A().icSchool + '"><input id="te-sch" type="text" maxlength="80" autocomplete="off"></div>' +
       '<label class="ui-label" for="te-lvl">' + t('level') + '</label><div class="ui-field"><img alt="" src="' + A().icLevel + '"><select id="te-lvl">' +
       (App.t('levels') || []).map((l, i) => '<option value="' + (i + 1) + '">' + esc(l) + '</option>').join('') + '</select><span class="ui-dn"></span></div>' +
       '<div class="ui-err"></div><div class="btns"><button class="ui-btn d-go">' + t('save') + '</button><button class="ui-btn2 d-stay">' + t('cancel') + '</button></div></div>';
-    const nm = d.querySelector('#te-name'), lv = d.querySelector('#te-lvl'), go = d.querySelector('.d-go'), er = d.querySelector('.ui-err');
-    nm.value = o.name || ''; lv.value = String(o.lvl || 1);
+    const nm = d.querySelector('#te-name'), lv = d.querySelector('#te-lvl'), sc = d.querySelector('#te-sch'), go = d.querySelector('.d-go'), er = d.querySelector('.ui-err');
+    nm.value = o.name || ''; lv.value = String(o.lvl || 1); sc.value = o.school || '';
     const chk = () => { const ok = nm.value.trim().length >= 3; go.disabled = !ok; er.textContent = ok || !nm.value.trim() ? '' : t('tNameShort'); return ok; };
     nm.addEventListener('input', chk); chk();
     d.querySelector('.d-stay').onclick = () => d.remove();
     go.onclick = () => {
-      if (!chk()) return; const name = nm.value.trim().replace(/\s+/g, ' '), lvl = +lv.value;
-      if (name === o.name && lvl === +o.lvl) return d.remove();
+      if (!chk()) return; const name = nm.value.trim().replace(/\s+/g, ' '), lvl = +lv.value, school = sc.value.trim().replace(/\s+/g, ' ');
+      if (name === o.name && lvl === +o.lvl && school === (o.school || '')) return d.remove();
       go.disabled = true; er.textContent = '';
-      App.api.editStudent(o.id, { name, level: lvl }).then(() => { App.sound.ok(); d.remove(); if (App.tstats.refresh) App.tstats.refresh(); if (done) done(name, lvl); })
+      App.api.editStudent(o.id, { name, level: lvl, school }).then(() => { App.sound.ok(); d.remove(); if (App.tstats.refresh) App.tstats.refresh(); if (done) done(name, lvl, school); })
         .catch(() => { go.disabled = false; er.textContent = t('tEditErr'); });
     };
     document.body.appendChild(d);
@@ -9960,7 +9975,7 @@ function brdFlash(box, k) {
         title.textContent = App.ui.first(s.name); App.ui.fitTitle(title);
         const mxW = Math.max(1, ...x.week), DN = t('tDays'), today = (new Date().getDay() + 6) % 7;
         body.innerHTML =
-          '<div class="tc-who"><span class="a"><img alt="" src="' + avOf(s.av) + '"></span><span class="tx"><b></b><button class="tc-ed" aria-label="edit">✏️ ' + t('tEdit') + '</button><small>' + lvName(s.lvl) + ' · ' + lastTxt(x.lastDays) + '</small><em class="tc-zn"><img alt="" src="' + A()['zb' + (App.path.zone(s) + 1)] + '">' + App.path.name(App.path.zone(s)) + '</em><i dir="ltr">' + esc(s.code) + '</i></span>' +
+          '<div class="tc-who"><span class="a"><img alt="" src="' + avOf(s.av) + '"></span><span class="tx"><b></b><button class="tc-ed" aria-label="edit">✏️ ' + t('tEdit') + '</button><small>' + lvName(s.lvl) + ' · ' + lastTxt(x.lastDays) + '</small>' + (s.school ? '<small class="tc-sch">🏫 ' + esc(s.school) + '</small>' : '') + '<em class="tc-zn"><img alt="" src="' + A()['zb' + (App.path.zone(s) + 1)] + '">' + App.path.name(App.path.zone(s)) + '</em><i dir="ltr">' + esc(s.code) + '</i></span>' +
             '<img class="rk" alt="" src="' + A()['rank_' + App.rules.rankFace(x.power)] + '"></div>' +
           '<div class="tc-k6">' + [[x.played ? P(x.mast) : '—', t('tAvgMastS')], [x.mastered, t('tMastered')], [fmtN(x.stars) + ' ⭐', t('stars')],
             [fmtN(x.points), '🏆 ' + t('tPoints')], [fmtN(x.plays), t('tPlays')], ['<i class="w">' + t('tWinN') + ' <bdi dir="ltr">' + fmtN(x.wins) + '</bdi></i><i class="l">' + t('tLossN') + ' <bdi dir="ltr">' + fmtN(x.losses) + '</bdi></i>', t('tDuels')],
@@ -9976,7 +9991,7 @@ function brdFlash(box, k) {
           '<button class="tc-btn red tc-rm">🚪 ' + t('tRemove') + '</button>' +
           '<button class="tc-btn del tc-del">🗑 ' + t('tDelete') + '</button>';
         body.querySelector('.tc-who b').textContent = s.name;
-        body.querySelector('.tc-ed').addEventListener('click', () => App.tEdit({ id: s.uid || s.code, name: s.name, lvl: s.lvl }, (n, l) => App.go('student', Object.assign({}, prm, { lvl: l }), true)));
+        body.querySelector('.tc-ed').addEventListener('click', () => App.tEdit({ id: s.uid || s.code, name: s.name, lvl: s.lvl, school: s.school }, (n, l) => App.go('student', Object.assign({}, prm, { lvl: l }), true)));
         // طلب تصحيح من التلميذ (الاسم أو المؤسسة): الأستاذ يقبله أو يرفضه
         App.api.fixRequests().then(F => {
           const f = F.find(x => x.code === s.code); if (!f || !body.isConnected) return;
@@ -10387,7 +10402,7 @@ function brdFlash(box, k) {
         const row = b.closest('.nt-it'), ok = b.classList.contains('ok');
         if (b.classList.contains('ed')) {   // الأستاذ كيكمل السمية ولا كيصحح المستوى قبل ما يقبل
           const r = App.notes.list().req.find(x => x.uid === row.dataset.u); if (!r) return;
-          return App.tEdit({ id: r.uid, name: r.name, lvl: r.lvl }, (n, l) => { const c = App.notes.list().req.find(x => x.uid === r.uid); if (c) { c.name = n; c.lvl = l; } draw(); });   // القائمة الحالية (يقدر يكون تبدل الكائن)
+          return App.tEdit({ id: r.uid, name: r.name, lvl: r.lvl, school: r.school }, (n, l, sch) => { const c = App.notes.list().req.find(x => x.uid === r.uid); if (c) { c.name = n; c.lvl = l; if (sch != null) c.school = sch; } draw(); });   // القائمة الحالية (يقدر يكون تبدل الكائن)
         }
         row.classList.add('busy');
         const job = row.dataset.k === 'r' ? App.api.approve(row.dataset.u, ok) : App.api.answerFix(row.dataset.c, ok);
@@ -11054,19 +11069,19 @@ function brdFlash(box, k) {
     tab: 'challenges',
     mount(el, prm) {
       const t = App.t, A = window.ASSETS, p = App.duel.prof(), tch = App.duel.isTeacher(p);
-      const st = Object.assign({ scope: 'class', period: 'week' }, App.store.get('rankView') || {}, prm || {});
+      // جوج ترتيبات فقط: قسمي، والترتيب العام. ديما بالنقاط ديال كل الأوقات (حيدنا «مدرستي» و«هذا الأسبوع»: سمية المدرسة كتتكتب بطرق مختلفة)
+      const st = Object.assign({ scope: 'class' }, App.store.get('rankView') || {}, prm || {});
+      if (st.scope !== 'all') st.scope = 'class'; st.period = 'all';
       el.classList.add('form', 'rk');
       el.innerHTML = '<div class="form-body">' + App.ui.head(t('rkTitle')) +
-        '<div class="rk-tabs">' + ['class', 'school', 'all'].map(k => '<button data-s="' + k + '">' + t('rk_' + k) + '</button>').join('') + '</div>' +
-        '<div class="rk-per">' + ['week', 'all'].map(k => '<button data-p="' + k + '">' + t('rkP_' + k) + '</button>').join('') + '</div>' +
+        '<div class="rk-tabs">' + ['class', 'all'].map(k => '<button data-s="' + k + '">' + t('rk_' + k) + '</button>').join('') + '</div>' +
         '<div class="rk-body"></div></div>';
       const $ = s => el.querySelector(s), body = $('.rk-body');
       let req = 0;
 
       function paint() {
         el.querySelectorAll('.rk-tabs button').forEach(b => b.classList.toggle('on', b.dataset.s === st.scope));
-        el.querySelectorAll('.rk-per button').forEach(b => b.classList.toggle('on', b.dataset.p === st.period));
-        App.store.set('rankView', { scope: st.scope, period: st.period });
+        App.store.set('rankView', { scope: st.scope });
         body.innerHTML = '<div class="rk-wait"><i></i><i></i><i></i></div>';
         const my = ++req, k = st.period === 'week' ? 'wpts' : 'pts';
         App.rank.list(st.scope, st.period).then(r => { if (my === req && el.isConnected) draw(r, k); })
@@ -11118,7 +11133,6 @@ function brdFlash(box, k) {
       }
 
       el.querySelectorAll('.rk-tabs button').forEach(b => b.addEventListener('click', () => { if (st.scope === b.dataset.s) return; App.sound.sel(); st.scope = b.dataset.s; paint(); }));
-      el.querySelectorAll('.rk-per button').forEach(b => b.addEventListener('click', () => { if (st.period === b.dataset.p) return; App.sound.sel(); st.period = b.dataset.p; paint(); }));
       el.querySelector('.ui-back').addEventListener('click', () => App.back(tch ? 'home' : 'challenges'));
       App.ui.fitTitle(el.querySelector('.ui-title'));
       paint();
