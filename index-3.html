@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="arqx-v" content="2.7.21">
+<meta name="arqx-v" content="2.7.23">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#fcf3ec">
 <title>Arqam-x</title>
@@ -2390,14 +2390,16 @@ html[dir=rtl] #ntf-toast i{scale:-1 1}
 .rk-row .nm,.rk-mine .nm{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
 .rk-row .nm b,.rk-mine .nm b{max-width:100%;font:800 16px/1.2 var(--font);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rk-row .nm b i{font-style:normal;font-size:13px;color:#e06f00}
-.rk-row .nm small{font:750 12px var(--font);color:#c99a00}
+.rk-row .nm small{font:750 12px var(--font);color:#c99a00;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+@media (max-width:360px){.rk-row{gap:7px;padding:6px 9px}.rk-row .pt{font-size:15px}.rk-row .n{min-width:24px;font-size:16px}}
 .rk-row .pt,.rk-mine .pt{flex:none;font:800 17px var(--font);color:#e06f00}
 .rk-row.me{background:#fff3e3;box-shadow:0 0 0 2px #ffb15c,0 2px 0 #ecd3bb}
 /* السطر ديالي: لاصق لتحت فوق شريط التنقل */
 .rk-mine{position:sticky;bottom:96px;z-index:2;margin-top:4px;background:linear-gradient(135deg,#ff9a2e,#f26b1d);box-shadow:0 6px 16px rgba(242,107,29,.35)}
 .rk-mine .n,.rk-mine .pt,.rk-mine .nm b{color:#fff}
 .rk-mine img{box-shadow:0 0 0 3px #fff}
-.rk-mine .nm small{font:700 12.5px/1.3 var(--font);color:#fff3e3;white-space:normal}
+.rk-mine .nm small{font:700 12.5px/1.3 var(--font);color:#fff3e3;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:360px){.rk-mine{gap:7px;padding:6px 9px}.rk-mine .nm small{font-size:11px}.rk-mine .pt{font-size:15px}.rk-mine .n{min-width:24px;font-size:16px}}
 /* الانتظار والفراغ */
 .rk-wait{display:flex;justify-content:center;gap:8px;padding:40px 0}
 .rk-wait i{width:12px;height:12px;border-radius:50%;background:#ffb15c;animation:rk-dot .9s infinite ease-in-out}
@@ -2928,7 +2930,7 @@ window.App = (function () {
     rkYou: { ar: 'أنت', fr: 'Toi', en: 'You' },
     rkFirst: { ar: 'أنت الأول! حافظ على مكانك 👑', fr: 'Tu es premier ! Garde ta place 👑', en: 'You are first! Keep your place 👑' },
     rkNeed: { ar: 'تحتاج %n نقطة لتصل إلى الرتبة %r', fr: 'Encore %n points pour la place %r', en: '%n more points to reach place %r' },
-    rkOut: { ar: 'العب الجولات لتدخل أول %', fr: 'Joue des niveaux pour entrer dans le top %', en: 'Play levels to enter the top %' },
+    rkOut: { ar: 'ينقصك %n نقطة لأول %t', fr: 'Encore %n points pour entrer dans le top %t', en: '%n more points to enter the top %t' },
     rkEmpty: { ar: 'لا أحد في الترتيب بعد. العب الجولات وكن الأول!', fr: 'Personne pour l’instant. Joue et sois le premier !', en: 'Nobody yet. Play and be the first!' },
     rkNone_class: { ar: 'لست مرتبطا بأستاذ بعد، فلا يوجد ترتيب للقسم.', fr: 'Tu n’es pas encore lié à un enseignant : pas de classement de classe.', en: 'You are not linked to a teacher yet, so there is no class ranking.' },
     rkOffline: { ar: 'تعذر تحميل الترتيب. تحقق من الإنترنت.', fr: 'Impossible de charger le classement. Vérifie Internet.', en: 'Could not load the leaderboard. Check your internet.' },
@@ -3268,7 +3270,7 @@ window.App = (function () {
     wlOk: { ar: 'رائع! 👍', fr: 'Super ! 👍', en: 'Great! 👍' },
   };
   App.lang = 'ar';
-  App.VERSION = '2.7.21';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
+  App.VERSION = '2.7.23';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
   App.t = function (key, lang) { const e = T[key]; return e ? (e[lang || App.lang] || e.ar) : key; };   // lang: لغة ثابتة (مادة بلغتها)
   /* لغة الواجهة التي اختارها اللاعب. App.lang قد تختلف عنها مؤقتا داخل شاشات مادة لغتها ثابتة (العربية، الفرنسية) */
   App.uiLang = 'ar';
@@ -4124,7 +4126,7 @@ window.App = (function () {
   App.store.set = function (k, v) { set0.call(App.store, k, v); if (k === 'profile' && v && v.code && v.secret && App.api.sync) App.api.sync(v); };
   addEventListener('pagehide', () => App.api.flush());
   let refreshed = false;   // مرة فكل حلة ديال اللعبة: ناخدو من الخادم إلا كان أحدث (تيليفون آخر) ولا الأستاذ بدل شي حاجة
-  App.onScreen(n => { if (refreshed || n !== 'home') return; const p = App.store.get('profile'); if (!p || !p.secret) return; refreshed = true; setTimeout(() => App.api.refresh().catch(() => {}), 1500); });
+  App.onScreen(n => { if (refreshed || n !== 'home') return; const p = App.store.get('profile'); if (!p || !p.secret) return; refreshed = true; setTimeout(() => App.api.refresh().catch(() => {}).then(() => App.rank && App.rank.push()), 1500); });   // من بعد: السطر ديال الترتيب كيتكتب من جديد (ما يبقاش متجمد حتى يلعب)
   document.addEventListener('visibilitychange', () => { if (document.hidden) App.api.flush(); });
 })();
 
@@ -5978,7 +5980,7 @@ function brdFlash(box, k) {
    - بلا فهارس مركبة (indexes) فـ Firebase: قسمي ومدرستي كيتجابو كاملين وكيترتبو فالتيليفون،
      والمغرب كيترتب بحقل واحد: pts (كل الأوقات) ولا w20261207 (نقاط ديك السيمانة، wkey كيقول سميتو). */
 (function () {
-  const COL = 'ax_rank', TOP = 50;
+  const COL = 'ax_rank', TOP = 20;   // 3 فالمنصة و17 تحت، والسطر ديالي ديما بالرتبة الحقيقية
   const pad = n => String(n).padStart(2, '0');
   function week(d) {
     d = d || new Date();
@@ -5992,7 +5994,7 @@ function brdFlash(box, k) {
   function row(uid) {
     const p = prof(), w = week();
     const r = { uid, n: App.ui.first(p.name), av: App.data.av(p.avatar, p.gender), tcode: p.tcode || '', lvl: p.level || 0, sch: school(p),
-      pts: Math.round(p.points || 0), wpts: Math.round(p.wk === w ? (p.wpts || 0) : 0), wk: w, wkey: wkey(w), st: p.stars || 0, zn: App.path.zone(p), at: Date.now() };
+      pts: Math.round(p.points || 0), wpts: Math.min(Math.round(p.points || 0), Math.round(p.wk === w ? (p.wpts || 0) : 0)), wk: w, wkey: wkey(w), st: p.stars || 0, zn: App.path.zone(p), at: Date.now() };
     r[r.wkey] = r.wpts;   // حقل السيمانة باش يترتب المغرب بلا فهرس مركب
     return r;
   }
@@ -6005,7 +6007,11 @@ function brdFlash(box, k) {
     push() {
       const p = prof(); if (App.duel.isTeacher(p) || !p.name) return;
       clearTimeout(timer);
-      const go = () => { last = Date.now(); App.fire.ready().then(({ db, uid }) => db.collection(COL).doc(uid).set(row(uid))).catch(() => {}); };
+      const go = () => { last = Date.now(); const put = () => App.fire.ready().then(({ db, uid }) => db.collection(COL).doc(uid).set(row(uid)));
+        put().catch(e => {   // مرفوض: غالبا المستوى ولا الأستاذ تبدلو عند الأستاذ. كنجيبو الحساب من الخادم ونعاودو مرة وحدة
+          console.warn('ax rank', e && e.code);
+          if (e && e.code === 'permission-denied' && App.api.refresh) App.api.refresh().then(put).catch(e2 => console.warn('ax rank 2', e2 && e2.code));
+        }); };
       if (Date.now() - last > 20000) go(); else timer = setTimeout(go, 20000);
     },
     /* scope: class | all · period: week | all (الشاشة كتطلب غير all) → { rows, me, none } */
@@ -6017,14 +6023,26 @@ function brdFlash(box, k) {
       if (scope === 'all') {   // المغرب: 50 الأوائل بحقل واحد
         const snap = await db.collection(COL).orderBy(period === 'week' ? wkey(w) : 'pts', 'desc').limit(TOP).get();
         docs = snap.docs.map(d => Object.assign(d.data(), { uid: d.id }));
-      } else {                 // قسمي: كاملين، والترتيب هنا (التلميذ: غير المستوى ديالو)
-        const snap = await db.collection(COL).where('tcode', '==', t ? App.duel.myCode() : p.tcode).limit(600).get();
+      } else if (t) {          // الأستاذ فـ«قسمي»: من الحسابات نيت (نفس الأرقام ديال صفحة التلميذ)، ماشي من سطور الترتيب
+        docs = (await App.api.myStudents()).map(x => ({ uid: x.uid, n: App.ui.first(x.name), av: x.av, lvl: x.lvl, pts: Math.round(x.points || 0), st: x.stars || 0, zn: App.path.zone(x), wk: w, wpts: 0 }));
+      } else {                 // التلميذ فـ«قسمي»: كاملين، والترتيب هنا (غير المستوى ديالو)
+        const snap = await db.collection(COL).where('tcode', '==', p.tcode).limit(600).get();
         docs = snap.docs.map(d => Object.assign(d.data(), { uid: d.id }));
         if (!t) docs = docs.filter(x => x.lvl === (p.level || 0));
       }
       docs.forEach(x => { if (x.wk !== w) x.wpts = 0; });   // نقاط سيمانة فاتت ما كتحسبش
-      docs = docs.filter(x => x[k] > 0).sort((a, b) => b[k] - a[k]).slice(0, TOP);
-      return { rows: docs, me: t ? null : row(uid) };
+      const me = t ? null : row(uid);
+      docs = docs.filter(x => x[k] > 0 && (!me || x.uid !== me.uid));
+      let rk = 0;   // الرتبة الحقيقية ديالي: شحال من واحد عندو كثر مني + 1 (حتى لو كانت 100)
+      if (me) {
+        if (scope === 'all') {
+          const q = db.collection(COL).where(k === 'wpts' ? wkey(w) : 'pts', '>', me[k]);
+          try { rk = (await q.count().get()).data().count + 1; }
+          catch (e) { rk = (await q.limit(3000).get()).size + 1; }   // إلا ما كانش count
+        } else rk = docs.filter(x => x[k] > me[k]).length + 1;
+      }
+      docs = docs.sort((a, b) => b[k] - a[k]).slice(0, TOP);
+      return { rows: docs, me, rk };
     }
   };
 })();
@@ -11114,7 +11132,7 @@ function brdFlash(box, k) {
           '<div class="rk-pod p' + place + (x.isMe ? ' me' : '') + '"><span class="av"><img alt="" src="' + avImg(x.av) + '"><img class="md" alt="" src="' + A['mp_medal' + x.rk] + '"></span>' +
           '<b class="nm" dir="auto">' + (x.isMe ? t('rkYou') : esc(x.n)) + '</b><span class="pt" dir="ltr">' + num(x[k]) + '</span><i class="ped"><em>' + x.rk + '</em></i></div>';
         body.innerHTML = lvTabs + '<div class="rk-podium">' + slot(top[1], 2) + slot(top[0], 1) + slot(top[2], 3) + '</div>' +
-          '<div class="rk-list">' + rest.map(x => line(x, k)).join('') + '</div>' + (me && !top.some(x => x.isMe) ? mine(rows, me, k) : '');   // إلى كنت فالمنصة ما كاينش علاش السطر اللاصق
+          '<div class="rk-list">' + rest.map(x => line(x, k)).join('') + '</div>' + (me && !top.some(x => x.isMe) ? mine(rows, me, k, r.rk) : '');   // إلى كنت فالمنصة ما كاينش علاش السطر اللاصق
         if (!el.__pod) { el.__pod = 1; App.sound.podium(); }   // أول مرة كتبان المنصة
         el.querySelectorAll('.rk-pod .nm').forEach(n => App.ui.fit && App.ui.fit(n, 15, 10));
         lvOn(); el.querySelectorAll('.rk-lv button').forEach(b => App.ui.fit(b, 13.5, 10));
@@ -11122,13 +11140,13 @@ function brdFlash(box, k) {
       const line = (x, k) => '<div class="rk-row' + (x.isMe ? ' me' : '') + '"><b class="n" dir="ltr">' + x.rk + '</b><img alt="" src="' + avImg(x.av) + '">' +
         '<span class="nm"><b dir="auto">' + esc(x.n) + (x.isMe ? ' <i>(' + t('rkYou') + ')</i>' : '') + '</b><small dir="ltr">★ ' + num(x.st) + (x.zn != null ? ' <img class="rk-zb" alt="" title="' + App.path.name(x.zn) + '" src="' + A['zb' + (x.zn + 1)] + '">' : '') + '</small></span><span class="pt" dir="ltr">' + num(x[k]) + '</span></div>';
       /* السطر ديالي اللاصق لتحت: الرتبة، النقاط، وشحال خاصني باش نطلع */
-      function mine(rows, me, k) {
+      function mine(rows, me, k, rk) {
         const x = rows.find(y => y.isMe);
         let msg;
-        if (!x) msg = t('rkOut').replace('%', App.rank.TOP);
+        if (!x) { const last = rows[rows.length - 1]; msg = t('rkOut').replace('%n', num((last ? last[k] : 0) - me[k] + 1)).replace('%t', App.rank.TOP); }
         else if (x.rk === 1) msg = t('rkFirst');
         else { const up = rows.filter(y => y[k] > x[k]).pop(); msg = t('rkNeed').replace('%n', num(up[k] - x[k] + 1)).replace('%r', up.rk); }
-        return '<div class="rk-mine"><b class="n" dir="ltr">' + (x ? x.rk : App.rank.TOP + '+') + '</b><img alt="" src="' + avImg(me.av) + '">' +
+        return '<div class="rk-mine"><b class="n" dir="ltr">' + (x ? x.rk : (rk || App.rank.TOP + '+')) + '</b><img alt="" src="' + avImg(me.av) + '">' +
           '<span class="nm"><b>' + t('rkYou') + '</b><small>' + msg + '</small></span><span class="pt" dir="ltr">' + num(me[k]) + '</span></div>';
       }
 
