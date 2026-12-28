@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="arqx-v" content="2.7.29">
+<meta name="arqx-v" content="2.7.30">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#fcf3ec">
 <title>Arqam-x</title>
@@ -3380,7 +3380,7 @@ window.App = (function () {
     wlOk: { ar: 'رائع! 👍', fr: 'Super ! 👍', en: 'Great! 👍' },
   };
   App.lang = 'ar';
-  App.VERSION = '2.7.29';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
+  App.VERSION = '2.7.30';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
   App.t = function (key, lang) { const e = T[key]; return e ? (e[lang || App.lang] || e.ar) : key; };   // lang: لغة ثابتة (مادة بلغتها)
   /* لغة الواجهة التي اختارها اللاعب. App.lang قد تختلف عنها مؤقتا داخل شاشات مادة لغتها ثابتة (العربية، الفرنسية) */
   App.uiLang = 'ar';
@@ -7424,7 +7424,7 @@ function brdFlash(box, k) {
       const LIST = TT.every(Boolean);
       for (let i = 1; i <= sk.n; i++) {
         const r = App.data.round(p, sub, sk.id, i), prev = i === 1 || ((App.data.round(p, sub, sk.id, i - 1) || {}).acc >= M);
-        const open = prev || App.duel.isTeacher(p), done = r && r.acc >= M;
+        const open = prev || !!r || App.duel.isTeacher(p), done = r && r.acc >= M;   // جولة لعبها من قبل كتبقى مفتوحة (حتى إلا السابقة نقصات من جهاز آخر)
         if (open && !done && !next) next = i;
         tiles += '<button class="rd' + (open ? '' : ' lock') + (done ? ' done' : '') + '" data-n="' + i + '">' + WAVE +
           (sub === 'sci' && App.data.sciRound(i) ? '<img class="rd-ic" alt="" src="' + A[App.data.sciRound(i).img] + '">' : '') +
