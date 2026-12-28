@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="arqx-v" content="2.7.27">
+<meta name="arqx-v" content="2.7.29">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#fcf3ec">
 <title>Arqam-x</title>
@@ -2143,6 +2143,7 @@ html[dir=ltr] .ac-go .go{transform:rotate(-135deg)}
   display:flex;align-items:center;gap:10px;padding:12px 14px;border:3px solid #fff;border-radius:20px;background:linear-gradient(#2fb3c3,#1f8796);color:#fff;
   box-shadow:0 8px 22px rgba(0,0,0,.25);cursor:pointer;text-align:start}
 #ntf-toast.on{translate:-50% 0}
+#ntf-toast:not(.on){translate:-50% calc(-100% - 40px);visibility:hidden;transition:translate .35s,visibility 0s .35s}   /* مخبي كامل (كان كيبان طرف منو فوق فالبيسي) */
 #ntf-toast span{font-size:24px;line-height:1.35;flex:none;display:block;padding-top:3px;overflow:visible}
 #ntf-toast b{flex:1;min-width:0;font:750 15.5px/1.35 var(--font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #ntf-toast i{font-style:normal;font-size:26px;opacity:.85}
@@ -3379,7 +3380,7 @@ window.App = (function () {
     wlOk: { ar: 'رائع! 👍', fr: 'Super ! 👍', en: 'Great! 👍' },
   };
   App.lang = 'ar';
-  App.VERSION = '2.7.27';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
+  App.VERSION = '2.7.29';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
   App.t = function (key, lang) { const e = T[key]; return e ? (e[lang || App.lang] || e.ar) : key; };   // lang: لغة ثابتة (مادة بلغتها)
   /* لغة الواجهة التي اختارها اللاعب. App.lang قد تختلف عنها مؤقتا داخل شاشات مادة لغتها ثابتة (العربية، الفرنسية) */
   App.uiLang = 'ar';
@@ -4115,12 +4116,15 @@ window.App = (function () {
       const p = App.store.get('profile'); if (!p || !p.secret) return;
       const d = await App.api.getProfile(); if (!d) return;
       let q = App.store.get('profile');
-      if (d.sv && d.sv > (App.store.get('profSv') || 0) + 1000 && !App.api._sp) {   // الخادم أحدث (لعب فتيليفون آخر): التقدم والنجوم من الخادم
-        q = Object.assign({}, q, d, { code: q.code, secret: q.secret }); App.store.set('profSv', d.sv);
+      const newer = d.sv && d.sv > (App.store.get('profSv') || 0) + 1000;
+      if (App.api._sp || App.store.get('profDirty')) {   // تبديلات ديالي ما وصلوش: كنصيفطوهم (وإلا الخادم تبدل من جهاز آخر، flush كيجمع)
+        App.api.sync(q); await App.api.flush(); q = App.store.get('profile');
+      } else if (newer) {   // الخادم أحدث (لعب فتيليفون آخر): التقدم والنجوم من الخادم
+        q = Object.assign({}, q, d, { code: q.code, secret: q.secret }); App.store.set('profSv', d.sv); base(q);
       }
       ['status', 'name', 'school', 'level', 'tcode', 'indep'].forEach(k => { if (d[k] !== undefined) q[k] = d[k]; });
       if (q.role === 'teacher') q.tcode = q.code;
-      App.store.set('profile', q);
+      App.api._ns = true; App.store.set('profile', q); App.api._ns = false;   // جاي من الخادم: ما نرجعوهش (بلا ما يتلاعبو جوج أجهزة بالكتابة)
       const f = App.store.get('fixRequest');
       if (f && f.status === 'pending' && (!d.fix || d.fix.status !== 'pending')) {
         App.store.set('fixRequest', null);
@@ -4138,14 +4142,23 @@ window.App = (function () {
        وملي كيتسد التطبيق ولا كيمشي للخلفية، كيتصيفط نيشان (ما كيضيعش آخر تبديل) */
     sync(p) {
       clearTimeout(App.api._st);
-      App.api._sp = p;
+      App.api._sp = p; App.store.set('profDirty', true);
       App.api._st = setTimeout(() => App.api.flush(), 2000);
     },
-    flush() {
+    /* الإرسال: إلا الخادم تبدل من جهاز آخر من بعد آخر مرة (sv أحدث)، ما كنمسحوش داكشي:
+       النجوم والنقاط = ديال الخادم + اللي ربح/صرف هاد الجهاز (من آخر base)، والجولات والمشتريات كيتجمعو */
+    async flush() {
       const p = App.api._sp; if (!p) return; App.api._sp = null; clearTimeout(App.api._st);
-      const o = {}; Object.keys(p).forEach(k => { if (LOCKED.indexOf(k) === -1 && p[k] !== undefined) o[k] = p[k]; });
-      o.sv = Date.now(); App.store.set('profSv', o.sv);
-      App.fire.ready().then(({ db, uid }) => users(db).doc(uid).set(o, { merge: true })).catch(e => { console.warn('ax sync', e); App.store.set('profSv', 0); });
+      try {
+        const { db, uid } = await App.fire.ready(), ref = users(db).doc(uid);
+        const sd = await ref.get().then(x => x.exists ? x.data() : null).catch(() => null);
+        let q = p;
+        if (sd && sd.sv && sd.sv > (App.store.get('profSv') || 0) + 1000) { q = merge(p, sd); App.api._ns = true; App.store.set('profile', Object.assign({}, App.store.get('profile') || {}, q)); App.api._ns = false; }
+        const o = {}; Object.keys(q).forEach(k => { if (LOCKED.indexOf(k) === -1 && q[k] !== undefined) o[k] = q[k]; });
+        o.sv = Date.now();
+        await ref.set(o, { merge: true });
+        App.store.set('profSv', o.sv); App.store.set('profDirty', false); base(q);
+      } catch (e) { console.warn('ax sync', e); App.store.set('profDirty', true); }
     },
 
     /* ---------- الأستاذ ---------- */
@@ -4230,13 +4243,42 @@ window.App = (function () {
     }
   };
 
+  /* base: الأرقام كيفما كانو فآخر مرة تلاقينا مع الخادم (باش نحسبو شنو تبدل فهاد الجهاز) */
+  const CNT = ['stars', 'points', 'plays'];
+  function base(q) { const b = {}; CNT.forEach(k => { b[k] = q[k] || 0; }); App.store.set('profBase', b); }
+  function merge(p, sd) {
+    const b = App.store.get('profBase') || {}, q = Object.assign({}, sd, p);
+    CNT.forEach(k => { q[k] = Math.max(0, (sd[k] || 0) + ((p[k] || 0) - (b[k] !== undefined ? b[k] : (sd[k] || 0)))); });
+    const R = Object.assign({}, sd.rounds || {});
+    Object.keys(p.rounds || {}).forEach(k => { const a = p.rounds[k], c = R[k]; R[k] = !c ? a : { acc: Math.max(a.acc || 0, c.acc || 0), time: Math.min(a.time || Infinity, c.time || Infinity), n: Math.max(a.n || 0, c.n || 0), m: Math.max(a.m || 0, c.m || 0), e: Math.max(a.e || 0, c.e || 0), la: (a.d || 0) > (c.d || 0) ? a.la : c.la, d: Math.max(a.d || 0, c.d || 0) }; });
+    q.rounds = R;
+    q.log = (p.log || []).concat(sd.log || []).filter((x, i, A) => A.findIndex(y => y.k === x.k && y.d === x.d) === i).sort((x, y) => y.d - x.d).slice(0, 30);
+    if (sd.shop || p.shop) { const a = p.shop || {}, c = sd.shop || {}; q.shop = Object.assign({}, c, a, { own: Array.from(new Set((c.own || []).concat(a.own || []))) }); }
+    q.best = Math.max(p.best || 0, sd.best || 0);
+    return q;
+  }
   /* كل تغيير في ملف الحساب النشط يُحفظ في الخادم */
   const set0 = App.store.set;
-  App.store.set = function (k, v) { set0.call(App.store, k, v); if (k === 'profile' && v && v.code && v.secret && App.api.sync) App.api.sync(v); };
+  App.store.set = function (k, v) { set0.call(App.store, k, v); if (k === 'profile' && v && v.code && v.secret && App.api.sync && !App.api._ns) App.api.sync(v); };
   addEventListener('pagehide', () => App.api.flush());
-  let refreshed = false;   // مرة فكل حلة ديال اللعبة: ناخدو من الخادم إلا كان أحدث (تيليفون آخر) ولا الأستاذ بدل شي حاجة
-  App.onScreen(n => { if (refreshed || n !== 'home') return; const p = App.store.get('profile'); if (!p || !p.secret) return; refreshed = true; setTimeout(() => App.api.refresh().catch(() => {}).then(() => App.rank && App.rank.push()), 1500); });   // من بعد: السطر ديال الترتيب كيتكتب من جديد (ما يبقاش متجمد حتى يلعب)
-  document.addEventListener('visibilitychange', () => { if (document.hidden) App.api.flush(); });
+  let refreshed = 0;   // كل مرة كيوصل للرئيسية (ماشي قبل 15 ثانية)، وملي كيرجع للتطبيق: ناخدو من الخادم إلا كان أحدث (تيليفون آخر) ولا الأستاذ بدل شي حاجة
+  App.onScreen(n => { if (n !== 'home' || Date.now() - refreshed < 15000) return; const p = App.store.get('profile'); if (!p || !p.secret) return; refreshed = Date.now(); setTimeout(() => App.api.refresh().catch(() => {}).then(() => App.rank && App.rank.push()), 1500); });   // من بعد: السطر ديال الترتيب كيتكتب من جديد (ما يبقاش متجمد حتى يلعب)
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { App.api.flush(); return; }
+    const p = App.store.get('profile'); if (!p || !p.secret || Date.now() - refreshed < 15000) return;   // رجع للتطبيق (كان مفتوح فجهاز آخر): ناخدو الجديد
+    refreshed = Date.now(); App.api.refresh().catch(() => {});
+  });
+  /* مباشر: إلا الحساب مفتوح فجهاز آخر ولعب تما، هاد الجهاز كياخد الجديد فالحين (النجوم والنقاط والنسب كيبقاو بحال بحال) */
+  let live = null;
+  App.onScreen(n => {
+    const p = App.store.get('profile'); if (live || n !== 'home' || !p || !p.secret || p.role === 'teacher') return;
+    live = true;
+    App.fire.ready().then(({ db, uid }) => { live = users(db).doc(uid).onSnapshot(x => {
+      const d = x.exists ? x.data() : null;
+      if (!d || !d.sv || d.sv <= (App.store.get('profSv') || 0) + 1000 || App.api._sp || App.store.get('profDirty')) return;   // ديالي ولا عندي تبديلات ما وصلوش
+      App.api.refresh().then(() => { if (App.current === 'home' && !document.querySelector('.ui-dlg')) App.go('home'); }).catch(() => {});
+    }, () => { live = null; }); }).catch(() => { live = null; });
+  });
 })();
 
 /* ===== أزواج الجولة =====
