@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="arqx-v" content="2.7.44">
+<meta name="arqx-v" content="2.7.45">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#fcf3ec">
 <title>Arqam-x</title>
@@ -2573,9 +2573,9 @@ img.shbg{display:inline-block;width:1.05em!important;height:1.05em!important;mar
 .mi-paygo{flex:none;border:0;border-radius:99px;padding:8px 14px;background:linear-gradient(180deg,#ff9a2e,var(--orange));box-shadow:0 3px 0 #d96400;color:#fff;font:800 14px var(--font);cursor:pointer}
 .pay-dlg input{letter-spacing:2px;text-transform:uppercase;text-align:center}
 .ad-keys{display:flex;flex-direction:column;gap:12px}
-.ad-kf{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;border-radius:18px;background:#fff;box-shadow:0 3px 0 #ecd3bb}
+.ad-kf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:12px;border-radius:18px;background:#fff;box-shadow:0 3px 0 #ecd3bb}
 .ad-kf label{display:flex;flex-direction:column;gap:4px;font:800 13px var(--font);color:#5d7a82}.ad-kf label.w{grid-column:1/-1}
-.ad-kf input{border:2px solid #eadccf;border-radius:12px;padding:8px 10px;font:700 15px var(--font);min-width:0}
+.ad-kf input{box-sizing:border-box;width:100%;border:2px solid #eadccf;border-radius:12px;padding:8px 10px;font:700 15px var(--font);min-width:0}
 .ad-kf .ui-btn{grid-column:1/-1}
 .ad-k{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:center;padding:10px 12px;border-radius:16px;background:#fff;box-shadow:0 3px 0 #ecd3bb}
 .ad-k b{font:800 17px var(--font);letter-spacing:1px;color:var(--ink)}.ad-k span{font:700 13px var(--font);color:#5d7a82;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -2597,8 +2597,8 @@ img.shbg{display:inline-block;width:1.05em!important;height:1.05em!important;mar
 @keyframes gift-pop{from{transform:scale(0) rotate(-30deg);opacity:0}to{transform:none;opacity:1}}
 .ad-tool{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:18px;background:#fff;box-shadow:0 3px 0 #ecd3bb}
 .ad-tool h3{margin:0;font:800 18px var(--font);color:var(--ink)}.ad-tool .ad-n b{font:800 18px var(--font)}
-.ad-tool input{border:2px solid #eadccf;border-radius:12px;padding:10px;font:700 16px var(--font);text-align:center}
-.ad-msg{margin:0;text-align:center;font:800 14px var(--font);color:var(--ink)}
+.ad-tool input{box-sizing:border-box;width:100%;min-width:0;border:2px solid #eadccf;border-radius:12px;padding:10px;font:700 16px var(--font);text-align:center}
+.ad-msg{margin:0;text-align:center;font:800 15px var(--font);color:var(--ink)}.ad-msg:empty{display:none}
 </style>
 </head>
 <body>
@@ -3466,7 +3466,7 @@ window.App = (function () {
     wlOk: { ar: 'رائع! 👍', fr: 'Super ! 👍', en: 'Great! 👍' },
   };
   App.lang = 'ar';
-  App.VERSION = '2.7.44';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
+  App.VERSION = '2.7.45';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
   App.t = function (key, lang) { const e = T[key]; return e ? (e[lang || App.lang] || e.ar) : key; };   // lang: لغة ثابتة (مادة بلغتها)
   /* لغة الواجهة التي اختارها اللاعب. App.lang قد تختلف عنها مؤقتا داخل شاشات مادة لغتها ثابتة (العربية، الفرنسية) */
   App.uiLang = 'ar';
@@ -11953,14 +11953,19 @@ function brdFlash(box, k) {
   /* اللوحة بعد الدخول */
   /* الأكواد: كود = عدد الاستعمالات (تلميذ واحد = 1، قسم = 30…) × عدد الأيام. كتعطيه للأستاذ ولا للوالدين */
   /* التصفير: كاع التلاميذ كيرجعو لـ 0 (الحساب والأستاذ والمستوى كيبقاو). كيطلب كتابة «تصفير» */
+  let rsBusy = false, rsMsg = '';
   function toolsView(inn, L) {
     const n = L.filter(u => u.role === 'student').length;
     inn.innerHTML = '<div class="ad-tool"><h3>♻️ تصفير كل التلاميذ</h3><p class="ui-p">كيرجعو لـ 0: النجوم، النقاط، الجولات، مساري، التحديات، ألعاب الذكاء، والمتجر. كيبقاو: الحساب، الرمز، كلمة المرور، السمية، الأستاذ والمستوى. ما كيرجعش.</p>' +
       '<p class="ad-n">عدد التلاميذ: <b dir="ltr">' + n + '</b></p><input id="rs-ok" type="text" placeholder="اكتب: تصفير"><button class="tc-btn del rs-go" disabled>♻️ صفّر الآن</button><p class="ad-msg"></p></div>';
-    const ok = inn.querySelector('#rs-ok'), go = inn.querySelector('.rs-go'), msg = inn.querySelector('.ad-msg');
+    const ok = inn.querySelector('#rs-ok'), go = inn.querySelector('.rs-go');
+    const say = m => { rsMsg = m; const e = document.querySelector('.ad-tool .ad-msg'); if (e) e.textContent = m; };
+    inn.querySelector('.ad-msg').textContent = rsMsg; ok.disabled = rsBusy;
     ok.addEventListener('input', () => { go.disabled = ok.value.trim() !== 'تصفير'; });
-    go.addEventListener('click', () => { go.disabled = true; ok.disabled = true; msg.textContent = 'كنصفر… ما تسدش الصفحة';
-      App.admin.resetAll(L, k => { msg.textContent = 'كنصفر… ' + k + ' / ' + n; }).then(r => { msg.textContent = '✅ تصفرو ' + r + ' تلميذ. التيليفونات كيتبدلو ملي يحلو اللعبة.'; }).catch(e => { msg.textContent = '❌ ' + ((e && e.code) || 'خطأ') + ' — عاود'; go.disabled = false; ok.disabled = false; }); });
+    go.addEventListener('click', () => { if (rsBusy) return; rsBusy = true; go.disabled = true; ok.disabled = true; say('⏳ كنصفر… ما تسدش الصفحة');
+      App.admin.resetAll(L, k => say('⏳ كنصفر… ' + k + ' / ' + n))
+        .then(r => { rsBusy = false; say('✅ تم التصفير: ' + r + ' تلميذ'); App.ui.confirm({ dir: 'ar', title: '✅ تم التصفير', text: 'رجعو ' + r + ' تلميذ لـ 0. كل تلميذ كيتصفر فتيليفونو ملي يحل اللعبة.', stay: 'مزيان', go: '' }); })
+        .catch(e => { rsBusy = false; say('❌ ما تمش التصفير (' + ((e && e.code) || 'خطأ') + '). تحقق من الإنترنت وعاود.'); const o = document.querySelector('#rs-ok'); if (o) o.disabled = false; }); });
   }
   function keysView(inn) {
     inn.innerHTML = '<div class="ad-keys"><div class="ad-kf"><label>الأيام<input id="ak-d" type="number" min="1" value="365" dir="ltr"></label><label>عدد التلاميذ<input id="ak-n" type="number" min="1" value="30" dir="ltr"></label>' +
