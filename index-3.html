@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="arqx-v" content="2.7.41">
+<meta name="arqx-v" content="2.7.44">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#fcf3ec">
 <title>Arqam-x</title>
@@ -2580,6 +2580,25 @@ img.shbg{display:inline-block;width:1.05em!important;height:1.05em!important;mar
 .ad-k{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:center;padding:10px 12px;border-radius:16px;background:#fff;box-shadow:0 3px 0 #ecd3bb}
 .ad-k b{font:800 17px var(--font);letter-spacing:1px;color:var(--ink)}.ad-k span{font:700 13px var(--font);color:#5d7a82;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ad-k small{grid-column:1/3;font:700 12px var(--font);color:#8a9aa0}.ad-k .ak-cp{grid-row:1/3;grid-column:3;border:0;border-radius:99px;padding:7px 12px;background:#e6f6f8;color:#1a8796;font:800 13px var(--font)}
+
+.te-ic{font-size:20px;line-height:1}
+
+.pt-cnt{position:absolute;top:34%;z-index:2;display:flex;flex-direction:column;align-items:center;gap:0;min-width:64px;padding:6px 10px;border-radius:16px;background:rgba(255,255,255,.92);box-shadow:0 3px 0 #ecd3bb,0 6px 14px rgba(15,63,79,.12)}
+.pt-isl.l .pt-cnt{inset-inline-start:calc(100% + 6%)}.pt-isl.r .pt-cnt{inset-inline-end:calc(100% + 6%)}
+.pt-cnt i{font-style:normal;font-size:18px;line-height:1.1}.pt-cnt b{font:800 17px/1.1 var(--font);color:var(--ink)}.pt-cnt small{font:700 11px var(--font);color:#7b949a;white-space:nowrap}
+.pt-isl.cur .pt-cnt{background:#fff3e3;box-shadow:0 3px 0 #f3c48c,0 6px 14px rgba(15,63,79,.12)}
+
+.tc-who .tc-gift{margin-inline-start:6px;background:#fff3e3;color:#e06f00;box-shadow:0 0 0 1.5px rgba(253,126,11,.35)}
+.gift-n{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 10px}
+.gift-n button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border:0;border-radius:16px;background:#fff;box-shadow:0 3px 0 #ecd3bb;cursor:pointer}
+.gift-n button img{width:34px;height:34px}.gift-n button b{font:800 20px var(--font);color:#c98200}
+.gift-n button:active{transform:translateY(2px);box-shadow:0 1px 0 #ecd3bb}
+.gift-st{display:flex;justify-content:center;gap:4px;margin:4px 0 8px}.gift-st img{width:44px;height:44px;animation:gift-pop .5s cubic-bezier(.3,1.6,.5,1) both}.gift-st img:nth-child(2){animation-delay:.12s}.gift-st img:nth-child(3){animation-delay:.24s}.gift-st img:nth-child(4){animation-delay:.36s}.gift-st img:nth-child(5){animation-delay:.48s}
+@keyframes gift-pop{from{transform:scale(0) rotate(-30deg);opacity:0}to{transform:none;opacity:1}}
+.ad-tool{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:18px;background:#fff;box-shadow:0 3px 0 #ecd3bb}
+.ad-tool h3{margin:0;font:800 18px var(--font);color:var(--ink)}.ad-tool .ad-n b{font:800 18px var(--font)}
+.ad-tool input{border:2px solid #eadccf;border-radius:12px;padding:10px;font:700 16px var(--font);text-align:center}
+.ad-msg{margin:0;text-align:center;font:800 14px var(--font);color:var(--ink)}
 </style>
 </head>
 <body>
@@ -2844,6 +2863,16 @@ window.App = (function () {
     payOn: { ar: 'حسابك مفعّل حتى %', fr: 'Compte activé jusqu’au %', en: 'Account active until %' },
     payGrace: { ar: 'هدية: كل الجولات مفتوحة حتى %', fr: 'Cadeau : tout est ouvert jusqu’au %', en: 'Gift: everything is open until %' },
     payOff: { ar: 'حسابك غير مفعّل (20 جولة مجانية)', fr: 'Compte non activé (20 manches gratuites)', en: 'Account not activated (20 free rounds)' },
+    tTk: { ar: 'التحديات عبر الإنترنت اليوم', fr: 'Défis en ligne aujourd’hui', en: 'Online challenges today' },
+    ptKids: { ar: 'تلاميذ هنا', fr: 'élèves ici', en: 'pupils here' },
+    ptKid1: { ar: 'تلميذ هنا', fr: 'élève ici', en: 'pupil here' },
+    tGift: { ar: 'مكافأة', fr: 'Récompense', en: 'Reward' },
+    tGiftT: { ar: 'مكافأة بالنجوم', fr: 'Récompense en étoiles', en: 'Star reward' },
+    tGiftS: { ar: 'كم نجمة تعطي % مكافأة على اجتهاده؟', fr: 'Combien d’étoiles pour % ?', en: 'How many stars for %?' },
+    tGiftOk: { ar: 'تم! 🎁', fr: 'C’est fait ! 🎁', en: 'Done! 🎁' },
+    tGiftOkS: { ar: 'أعطيت %s %n، وستظهر له عند فتح اللعبة.', fr: '%s reçoit %n.', en: '%s gets %n.' },
+    giftT: { ar: 'مكافأة من أستاذك! 🎉', fr: 'Récompense de ton enseignant ! 🎉', en: 'A reward from your teacher! 🎉' },
+    giftS: { ar: 'أعطاك أستاذك % لأنك تجتهد وتتقن. واصل!', fr: 'Ton enseignant t’offre % pour tes efforts. Continue !', en: 'Your teacher gave you % for your effort. Keep going!' },
     stkSnd: { ar: 'أصوات الملصقات', fr: 'Sons des stickers', en: 'Sticker sounds' },
     stkSndSub: { ar: 'ضحك وتصفيق مع الملصقات', fr: 'Rires et applaudissements avec les stickers', en: 'Laughs and claps with stickers in challenges' },
     musicSub: { ar: 'موسيقى هادئة أثناء اللعب', fr: 'Musique douce pendant le jeu', en: 'Soft music while playing' },
@@ -3437,7 +3466,7 @@ window.App = (function () {
     wlOk: { ar: 'رائع! 👍', fr: 'Super ! 👍', en: 'Great! 👍' },
   };
   App.lang = 'ar';
-  App.VERSION = '2.7.41';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
+  App.VERSION = '2.7.44';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
   App.t = function (key, lang) { const e = T[key]; return e ? (e[lang || App.lang] || e.ar) : key; };   // lang: لغة ثابتة (مادة بلغتها)
   /* لغة الواجهة التي اختارها اللاعب. App.lang قد تختلف عنها مؤقتا داخل شاشات مادة لغتها ثابتة (العربية، الفرنسية) */
   App.uiLang = 'ar';
@@ -4076,6 +4105,10 @@ window.App = (function () {
    الحقول المحمية (لا يغيرها صاحب الحساب، والقواعد تمنعه): الدور، الرمز، الحالة، الاسم، المؤسسة، المستوى، رمز الأستاذ، البريد. */
 (function () {
   const CODE_RE = /^ARQ-[A-Z0-9]{6}$/;
+  /* التصفير (من الإدارة): الحساب كيبقى، والتقدم كامل كيرجع 0. rst = وقت التصفير: أي تقدم قديم فالتيليفون كيترمى */
+  const RESET = () => ({ stars: 0, points: 0, plays: 0, rounds: {}, log: [], best: 0, wins: 0, losses: 0, tkn: 2, tkd: '', bsn: 0, bsd: '', brain: {},
+    shop: { own: [], fr: '', bd: '', bg: '' }, zn2: 0, wpts: 0, wk: '', days: 0, ans: 0, appm: 0 });
+  App.RESET = RESET;
   const LOCKED = ['role', 'code', 'status', 'name', 'school', 'level', 'tcode', 'mail', 'indep', 'secret', 'uid', 'fix', 'paid', 'pkey'];
   const users = db => db.collection('ax_users'), codes = db => db.collection('ax_codes');
   let mailCode = null, cache = null;
@@ -4087,7 +4120,7 @@ window.App = (function () {
     return p;
   }
   /* تلميذ كما تحتاجه شاشات الأستاذ */
-  const studentOf = (id, d) => ({ uid: id, code: d.code, name: d.name, school: d.school || '', av: App.data.av(d.avatar), fr: (d.shop && d.shop.fr) || '', bg: (d.shop && d.shop.bg) || '', lvl: d.level || 1, rounds: d.rounds || {}, days: d.days || {},
+  const studentOf = (id, d) => ({ uid: id, code: d.code, name: d.name, tkn: d.tkn, tkd: d.tkd, school: d.school || '', av: App.data.av(d.avatar), fr: (d.shop && d.shop.fr) || '', bg: (d.shop && d.shop.bg) || '', lvl: d.level || 1, rounds: d.rounds || {}, days: d.days || {},
     ans: d.ans || {}, last: d.last || null, stars: d.stars || 0, wins: d.wins || 0, losses: d.losses || 0, points: d.points || 0, plays: d.plays || 0, log: d.log || [], appm: d.appm || {}, fix: d.fix || null });
 
   App.api = {
@@ -4174,6 +4207,13 @@ window.App = (function () {
       const code = p.code, d = await App.api.getProfile(); if (!d) return;
       let q = App.store.get('profile');
       if (!q || q.code !== code) return;   // تبدل الحساب فهاد اللحظة: هاد المعلومات ديال حساب آخر
+      if ((d.rst || 0) > (q.rst || 0)) {   // الإدارة صفرات الحسابات: كنرميو كلشي محلي (التقدم والعمليات اللي فالطريق)
+        App.wallet.drop(code); SK.set('Dirty', code, false); if (App.api._sp && App.api._sp.code === code) { App.api._sp = null; clearTimeout(App.api._st); }
+        q = Object.assign({}, q, RESET(), d, { code: q.code, secret: q.secret }); SK.set('Sv', code, d.sv || Date.now());
+        App.api._ns = true; App.store.set('profile', q); App.api._ns = false;
+        if (App.current === 'home') App.go('home');
+        return;
+      }
       const newer = d.sv && d.sv > (SK.get('Sv', code) || 0) + 1000;
       if ((App.api._sp && App.api._sp.code === code) || SK.get('Dirty', code)) {   // تبديلات ديالي (الجولات، المتجر…) ما وصلوش: كنصيفطوهم
         App.api.sync(q); await App.api.flush(); q = App.store.get('profile');
@@ -4181,7 +4221,9 @@ window.App = (function () {
         q = Object.assign({}, q, d, { code: q.code, secret: q.secret }); SK.set('Sv', code, d.sv);
       }
       CNT.forEach(k => { q[k] = Math.max(0, (d[k] || 0) + App.wallet.pend(code, k)); });   // النجوم والنقاط = ديال الخادم + العمليات اللي مازال كتصيفط
-      ['status', 'name', 'school', 'level', 'tcode', 'indep', 'paid', 'pkey', 'gr'].forEach(k => { if (d[k] !== undefined) q[k] = d[k]; });
+      ['status', 'name', 'school', 'level', 'tcode', 'indep', 'paid', 'pkey', 'gr', 'rst'].forEach(k => { if (d[k] !== undefined) q[k] = d[k]; });
+      if (d.gift && d.gift.at > (q.giftSeen || 0) && Date.now() - d.gift.at < 3 * 864e5) { q.giftSeen = d.gift.at; setTimeout(() => App.giftShow(d.gift.n), 800); }   // مكافأة من الأستاذ
+      if (d.tkT && d.tkT > (q.tkT || 0)) { q.tkn = d.tkn; q.tkd = d.tkd; q.tkT = d.tkT; }   // الأستاذ بدل التحديات عبر الإنترنت
       if (q.role === 'teacher') q.tcode = q.code;
       App.api._ns = true; App.store.set('profile', q); App.api._ns = false;   // جاي من الخادم: ما نرجعوهش (بلا ما يتلاعبو جوج أجهزة بالكتابة)
       const f = App.store.get('fixRequest');
@@ -4204,6 +4246,13 @@ window.App = (function () {
       await b.commit().catch(e => { throw new Error(e && e.code === 'permission-denied' ? 'used' : 'net'); });
       p.paid = until; p.pkey = code; App.api._ns = true; App.store.set('profile', p); App.api._ns = false;
       return until;
+    },
+    /* الأستاذ كيعطي نجوم مكافأة (1–5). كتزاد بـ increment (ما كتمسحش اللي ربح التلميذ فنفس اللحظة)، وgift كيوري للتلميذ احتفال */
+    async giftStars(uid, n) {
+      const { db } = await App.fire.ready(), inc = window.firebase.firestore.FieldValue.increment;
+      n = Math.max(1, Math.min(5, Math.round(n)));
+      await users(db).doc(uid).set({ stars: inc(n), gift: { n, at: Date.now() }, sv: Date.now() }, { merge: true });
+      return n;
     },
     async getProfile() {
       const { db, uid } = await App.fire.ready(), s = await users(db).doc(uid).get();
@@ -4231,6 +4280,7 @@ window.App = (function () {
         const ref = users(db).doc(uid);
         const sd = await ref.get().then(x => x.exists ? x.data() : null);
         if (!mine()) return;
+        if (sd && (sd.rst || 0) > (App.store.get('profile').rst || 0)) { SK.set('Dirty', code, false); App.api.refresh().catch(() => {}); return; }   // تصفير: التقدم المحلي قديم
         const cur = App.store.get('profile');
         const o = {}; Object.keys(cur).forEach(k => { if (LOCKED.indexOf(k) === -1 && CNT.indexOf(k) === -1 && k !== 'lev' && cur[k] !== undefined) o[k] = cur[k]; });
         if (sd) Object.assign(o, merge(cur, sd));
@@ -4286,7 +4336,8 @@ window.App = (function () {
     async editStudent(uid, o) {
       const { db } = await App.fire.ready(); cache = null;
       const u = { name: String(o.name).trim().replace(/\s+/g, ' ').slice(0, 60), level: +o.level };
-      ['stars', 'points'].forEach(k => { if (o[k] != null && isFinite(o[k])) u[k] = Math.max(0, Math.round(+o[k])); });   // تصحيح النجوم والنقاط (كيبان فالتيليفون ديال التلميذ بوحدو)
+      ['stars', 'points'].forEach(k => { if (o[k] != null && isFinite(o[k])) u[k] = Math.max(0, Math.round(+o[k])); });
+      if (o.tk != null && isFinite(o.tk)) { u.tkn = Math.max(0, Math.min(999, Math.round(+o.tk))); u.tkd = App.tstats.dayKey(new Date()); u.tkT = Date.now(); u.sv = Date.now(); }   // التحديات عبر الإنترنت ديال اليوم   // تصحيح النجوم والنقاط (كيبان فالتيليفون ديال التلميذ بوحدو)
       if (u.stars != null || u.points != null) u.sv = Date.now();
       if (o.school != null) u.school = String(o.school).trim().replace(/\s+/g, ' ').slice(0, 80);   // الأستاذ كيصحح حتى المؤسسة
       return users(db).doc(uid).update(u);
@@ -4342,11 +4393,12 @@ window.App = (function () {
       if (st < 0) st = -Math.min(-st, p.stars || 0);   // النجوم ما كيهبطوش تحت 0
       if (!st && !pt && !pl) return;
       const id = t + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-      const L = EVQ.get(p.code); L.push({ id, t, st, pt, pl, at: Date.now() }); EVQ.set(p.code, L);
+      const L = EVQ.get(p.code); L.push({ id, t, st, pt, pl, at: Date.now(), r: p.rst || 0 }); EVQ.set(p.code, L);
       p.stars = Math.max(0, (p.stars || 0) + st); p.points = (p.points || 0) + pt; p.plays = (p.plays || 0) + pl;
       App.api._ns = true; App.store.set('profile', p); App.api._ns = false;
       App.wallet.send();
     },
+    drop: c => EVQ.set(c, []),
     pend: (c, k) => EVQ.get(c).reduce((a, e) => a + (k === 'stars' ? e.st : k === 'points' ? e.pt : e.pl), 0),
     /* كيصيفط العمليات وحدة بوحدة (للحساب النشط فقط) */
     async send() {
@@ -4358,6 +4410,7 @@ window.App = (function () {
         for (;;) {
           const a = App.store.get('profile'); if (!a || a.code !== code) break;
           const e = EVQ.get(code)[0]; if (!e) break;
+          if ((e.r || 0) !== (a.rst || 0)) { EVQ.set(code, EVQ.get(code).slice(1)); continue; }   // عملية من قبل التصفير
           const uref = users(db).doc(uid), eref = uref.collection('ev').doc(e.id);
           const b = db.batch();
           b.set(eref, { t: e.t, st: e.st, pt: e.pt, pl: e.pl, at: e.at });
@@ -4374,9 +4427,20 @@ window.App = (function () {
       } catch (er) { console.warn('ax wallet', er && er.code); retry = setTimeout(() => App.wallet.send(), 15000); }
       finally { sending = false; }
       const a = App.store.get('profile');
-      if (a && a.code === code && !EVQ.get(code).length) App.api.refresh().catch(() => {});   // الرقم الصحيح من الخادم
+      if (a && a.code === code && !EVQ.get(code).length) { App.api.refresh().catch(() => {}); App.wallet.clean(code); }   // الرقم الصحيح من الخادم
+    },
+    /* الدفتر ما يتعمرش: كل تيليفون كيمسح 20 ورقة ديالو فاتها 30 يوم (مرة وحدة فكل فتحة). النجوم ما كيتبدلوش */
+    async clean(code) {
+      if (cleaned[code]) return; cleaned[code] = 1;
+      try {
+        const { db, uid } = await App.fire.ready(), a = App.store.get('profile'); if (!a || a.code !== code) return;
+        const q = await users(db).doc(uid).collection('ev').where('at', '<', Date.now() - 30 * 864e5).limit(20).get();
+        if (!q.docs.length) return;
+        const b = db.batch(); q.docs.forEach(d => b.delete(d.ref)); await b.commit();
+      } catch (er) { /* ماشي مهم: كتعاود فالفتحة الجاية */ }
     }
   };
+  const cleaned = {};
   window.addEventListener('online', () => App.wallet.send());
   /* حالة التزامن لكل حساب بوحدو (فالتيليفون كاينين بزاف ديال الحسابات: ما خاصش يتخلطو) */
   const SK = { get: (k, c) => (App.store.get('sync') || {})[c + ':' + k], set(k, c, v) { if (!c) return; const o = App.store.get('sync') || {}; o[c + ':' + k] = v; App.store.set('sync', o); } };
@@ -5103,6 +5167,21 @@ window.App = (function () {
   };
   App.onScreen(n => { if (n === 'home') App.pay.grace(); });
 })();
+/* «نجمة / نجمتين / 3 نجوم / 11 نجمة» */
+App.starsTxt = function (n) {
+  if (App.lang !== 'ar') return n + (App.lang === 'fr' ? ' étoile' : ' star') + (n > 1 ? 's' : '');
+  return n === 1 ? 'نجمة واحدة' : n === 2 ? 'نجمتين' : n <= 10 ? n + ' نجوم' : n + ' نجمة';
+};
+/* مكافأة الأستاذ: احتفال صغير عند التلميذ */
+App.giftShow = function (n) {
+  if (document.querySelector('.gift-dlg')) return;
+  const t = App.t, A = window.ASSETS, d = document.createElement('div'); d.className = 'ui-dlg gift-dlg'; App.sound.star && App.sound.star();
+  d.lang = App.lang; d.dir = App.lang === 'ar' ? 'rtl' : 'ltr';
+  d.innerHTML = '<div class="box"><div class="gift-st">' + Array.from({ length: n }, () => '<img alt="" src="' + A.icStar + '">').join('') + '</div><h2>' + t('giftT') + '</h2><p></p><div class="btns"><button class="ui-btn d-stay">' + t('nwOk') + '</button></div></div>';
+  d.querySelector('p').textContent = t('giftS').replace('%', App.starsTxt(n));
+  d.querySelector('.d-stay').onclick = () => d.remove();
+  document.body.appendChild(d);
+};
 /* ===== «الجديد في Arqam-X» =====
    كل فيرسيون فيها حاجة كتبان: سطر هنا (الأحدث فالآخر). كتبان مرة وحدة فالرئيسية، والحساب الجديد ما كيشوفش الجديد اللي قبل.
    s للتلميذ، t للأستاذ · كل سطر: [أيقونة، مفتاح النص (والشرح = المفتاح + S)، الشاشة اللي كيديه ليها «جرّب»] */
@@ -5681,9 +5760,9 @@ function brdFlash(box, k) {
     tickets(p) {
       p = p || App.duel.prof();
       if (App.duel.isTeacher(p) || App.pay.on(p)) return Infinity;
-      return p.tkd === App.tstats.dayKey(new Date()) ? Math.max(0, p.tkn || 0) : Math.max(App.duel.TK_DAY, Math.min(App.duel.TK_MAX, p.tkn || 0));
+      return p.tkd === App.tstats.dayKey(new Date()) ? Math.max(0, p.tkn || 0) : Math.max(App.duel.TK_DAY, p.tkn || 0);   // نهار جديد: أقل من 2 كيولي 2 (اللي عطاه الأستاذ كيبقى)
     },
-    tkSet(p, n) { p.tkd = App.tstats.dayKey(new Date()); p.tkn = Math.max(0, Math.min(App.duel.TK_MAX, n)); },
+    tkSet(p, n) { p.tkd = App.tstats.dayKey(new Date()); p.tkn = Math.max(0, Math.min(999, n)); },
     useTicket() {
       const p = App.duel.prof(), n = App.duel.tickets(p);
       if (n === Infinity) return true; if (n <= 0) return false;
@@ -6021,7 +6100,7 @@ function brdFlash(box, k) {
       else if (!(n === 4 && rank === 2) && (p.stars || 0) > 0) stars = -1;
       // الرصيد: الأول كترجع ليه المباراة وكتزاد وحدة (+1، حتى 5). الباقين: المباراة اللي تنقصات فالبداية مشات
       const left = App.duel.tickets(p), tk = rank === 1 && left !== Infinity && left < App.duel.TK_MAX ? 1 : 0;
-      if (rank === 1 && left !== Infinity) App.duel.tkSet(p, left + 2);
+      if (rank === 1 && left !== Infinity) { let k = left + 1; if (k < App.duel.TK_MAX) k++; App.duel.tkSet(p, k); }   // كترجع المباراة، وكتزاد وحدة غير إلا كان أقل من 5
       if (rank <= Math.floor(n / 2)) p.wins = (p.wins || 0) + 1; else if (rank > Math.ceil(n / 2)) p.losses = (p.losses || 0) + 1;
       App.store.set('profile', p);
       App.wallet.add('d', stars);   // نتيجة التحدي
@@ -6486,6 +6565,18 @@ function brdFlash(box, k) {
     /* رابط تغيير كلمة السر كيمشي لبريد الإدارة */
     async reset() { const b = await base(); return b.auth.sendPasswordResetEmail(EMAIL); },
     async signOut() { const b = await base(); return b.auth.signOut(); },
+    async resetAll(L, step) {
+      const b = await base(), db = b.db, rst = Date.now(), S = L.filter(u => u.role === 'student');
+      let done = 0;
+      for (let i = 0; i < S.length; i += 400) {
+        const B = db.batch();
+        S.slice(i, i + 400).forEach(u => B.update(db.collection('ax_users').doc(u.uid), Object.assign(App.RESET(), { rst, sv: rst })));   // update: كيبدل الخانة كاملة (rounds/shop) ماشي كيدمجها
+        await B.commit(); done += Math.min(400, S.length - i); if (step) step(done);
+      }
+      const R = await db.collection('ax_rank').get();   // الترتيب: كيتعاود يتكتب ملي يلعبو
+      for (let i = 0; i < R.docs.length; i += 400) { const B = db.batch(); R.docs.slice(i, i + 400).forEach(d => B.delete(d.ref)); await B.commit(); }
+      return done;
+    },
     async keys() { const b = await base(), q = await b.db.collection('ax_keys').get(); return q.docs.map(d => Object.assign({ id: d.id }, d.data())).sort((x, y) => (y.at || 0) - (x.at || 0)); },
     async newKey(days, n, c) {
       const b = await base(), A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; let id = '';
@@ -6687,6 +6778,16 @@ function brdFlash(box, k) {
       }
       road(); [...trip.querySelectorAll('.pt-pic')].forEach(im => { if (!im.complete) im.addEventListener('load', road, { once: true }); });
       if (window.ResizeObserver) { const ro = new ResizeObserver(road); ro.observe(trip); el._ro = ro; }
+      /* شحال من تلميذ فكل مكان (المغرب كامل، من سطور الترتيب). كيتحفظ 10 دقايق باش ما نقراوش بزاف */
+      const paintCnt = C => trip.querySelectorAll('.pt-isl').forEach(x => {
+        const n = C[+x.dataset.z] || 0; let b = x.querySelector('.pt-cnt');
+        if (!b) { b = document.createElement('span'); b.className = 'pt-cnt'; x.appendChild(b); }
+        b.innerHTML = '<i>👥</i><b dir="ltr">' + App.ui.num(n) + '</b><small>' + t(App.lang === 'ar' ? (n % 100 >= 3 && n % 100 <= 10 ? 'ptKids' : 'ptKid1') : n === 1 ? 'ptKid1' : 'ptKids') + '</small>';
+      });
+      const cc = App.store.get('ptCnt');
+      if (cc && Date.now() - cc.at < 6e5) paintCnt(cc.c);
+      else App.fire.ready().then(({ db }) => Promise.all(ORDER.slice().reverse().map(z => db.collection('ax_rank').where('zn', '==', z).count().get().then(r => r.data().count).catch(() => 0))))
+        .then(L => { const c = L; App.store.set('ptCnt', { at: Date.now(), c }); if (el.isConnected) paintCnt(c); }).catch(() => {});
       const cur = el.querySelector('.pt-isl.cur');   // الشاشة كتنزل حتى يبان المكان ديالو فالوسط
       requestAnimationFrame(() => { road(); if (cur) el.scrollTop = Math.max(0, cur.getBoundingClientRect().top - el.getBoundingClientRect().top + el.scrollTop - el.clientHeight * .35); });
     },
@@ -10186,21 +10287,24 @@ function brdFlash(box, k) {
       '<label class="ui-label" for="te-lvl">' + t('level') + '</label><div class="ui-field"><img alt="" src="' + A().icLevel + '"><select id="te-lvl">' +
       (App.t('levels') || []).map((l, i) => '<option value="' + (i + 1) + '">' + esc(l) + '</option>').join('') + '</select><span class="ui-dn"></span></div>' +
       (o.stars != null ? '<div class="te-two"><div><label class="ui-label" for="te-st">' + t('stars') + '</label><div class="ui-field"><img alt="" src="' + A().icStar + '"><input id="te-st" type="number" min="0" inputmode="numeric"></div></div>' +
-        '<div><label class="ui-label" for="te-pt">' + t('points') + '</label><div class="ui-field"><img alt="" src="' + A().icTrophy + '"><input id="te-pt" type="number" min="0" inputmode="numeric"></div></div></div>' : '') +
+        '<div><label class="ui-label" for="te-pt">' + t('points') + '</label><div class="ui-field"><img alt="" src="' + A().icTrophy + '"><input id="te-pt" type="number" min="0" inputmode="numeric"></div></div></div>' +
+        (o.tk != null && o.tk !== Infinity ? '<label class="ui-label" for="te-tk">' + t('tTk') + '</label><div class="ui-field"><span class="te-ic">🎮</span><input id="te-tk" type="number" min="0" max="999" inputmode="numeric"></div>' : '') : '') +
       '<div class="ui-err"></div><div class="btns"><button class="ui-btn d-go">' + t('save') + '</button><button class="ui-btn2 d-stay">' + t('cancel') + '</button></div></div>';
     const nm = d.querySelector('#te-name'), lv = d.querySelector('#te-lvl'), sc = d.querySelector('#te-sch'), go = d.querySelector('.d-go'), er = d.querySelector('.ui-err');
-    const stI = d.querySelector('#te-st'), ptI = d.querySelector('#te-pt');
+    const stI = d.querySelector('#te-st'), ptI = d.querySelector('#te-pt'), tkI = d.querySelector('#te-tk');
     nm.value = o.name || ''; lv.value = String(o.lvl || 1); sc.value = o.school || '';
     if (stI) { stI.value = o.stars || 0; ptI.value = Math.round(o.points || 0); }
+    if (tkI) tkI.value = o.tk;
     const chk = () => { const ok = nm.value.trim().length >= 3; go.disabled = !ok; er.textContent = ok || !nm.value.trim() ? '' : t('tNameShort'); return ok; };
     nm.addEventListener('input', chk); chk();
     d.querySelector('.d-stay').onclick = () => d.remove();
     go.onclick = () => {
       if (!chk()) return; const name = nm.value.trim().replace(/\s+/g, ' '), lvl = +lv.value, school = sc.value.trim().replace(/\s+/g, ' ');
       const st = stI && stI.value !== '' && +stI.value !== (o.stars || 0) ? +stI.value : null, pt = ptI && ptI.value !== '' && +ptI.value !== Math.round(o.points || 0) ? +ptI.value : null;
-      if (name === o.name && lvl === +o.lvl && school === (o.school || '') && st == null && pt == null) return d.remove();
+      const tk = tkI && tkI.value !== '' && +tkI.value !== o.tk ? +tkI.value : null;
+      if (name === o.name && lvl === +o.lvl && school === (o.school || '') && st == null && pt == null && tk == null) return d.remove();
       go.disabled = true; er.textContent = '';
-      App.api.editStudent(o.id, { name, level: lvl, school, stars: st, points: pt }).then(() => { App.sound.ok(); d.remove(); if (App.tstats.refresh) App.tstats.refresh(); if (done) done(name, lvl, school); })
+      App.api.editStudent(o.id, { name, level: lvl, school, stars: st, points: pt, tk }).then(() => { App.sound.ok(); d.remove(); if (App.tstats.refresh) App.tstats.refresh(); if (done) done(name, lvl, school); })
         .catch(() => { go.disabled = false; er.textContent = t('tEditErr'); });
     };
     document.body.appendChild(d);
@@ -10412,7 +10516,7 @@ function brdFlash(box, k) {
         title.textContent = App.ui.first(s.name); App.ui.fitTitle(title);
         const mxW = Math.max(1, ...x.week), DN = t('tDays'), today = (new Date().getDay() + 6) % 7;
         body.innerHTML =
-          '<div class="tc-who"><span class="a"><img alt="" src="' + avOf(s.av) + '"></span><span class="tx"><b></b><button class="tc-ed" aria-label="edit">✏️ ' + t('tEdit') + '</button><small>' + lvName(s.lvl) + ' · ' + lastTxt(x.lastDays) + '</small>' + (s.school ? '<small class="tc-sch">🏫 ' + esc(s.school) + '</small>' : '') + '<em class="tc-zn"><img alt="" src="' + A()['zb' + (App.path.zone(s) + 1)] + '">' + App.path.name(App.path.zone(s)) + '</em><i dir="ltr">' + esc(s.code) + '</i></span>' +
+          '<div class="tc-who"><span class="a"><img alt="" src="' + avOf(s.av) + '"></span><span class="tx"><b></b><button class="tc-ed" aria-label="edit">✏️ ' + t('tEdit') + '</button><button class="tc-ed tc-gift">🎁 ' + t('tGift') + '</button><small>' + lvName(s.lvl) + ' · ' + lastTxt(x.lastDays) + '</small>' + (s.school ? '<small class="tc-sch">🏫 ' + esc(s.school) + '</small>' : '') + '<em class="tc-zn"><img alt="" src="' + A()['zb' + (App.path.zone(s) + 1)] + '">' + App.path.name(App.path.zone(s)) + '</em><i dir="ltr">' + esc(s.code) + '</i></span>' +
             '<img class="rk" alt="" src="' + A()['rank_' + App.rules.rankFace(x.power)] + '"></div>' +
           '<div class="tc-k6">' + [[x.played ? P(x.mast) : '—', t('tAvgMastS')], [x.mastered, t('tMastered')], [fmtN(x.stars) + ' ⭐', t('stars')],
             [fmtN(x.points), '🏆 ' + t('tPoints')], [fmtN(x.plays), t('tPlays')], ['<i class="w">' + t('tWinN') + ' <bdi dir="ltr">' + fmtN(x.wins) + '</bdi></i><i class="l">' + t('tLossN') + ' <bdi dir="ltr">' + fmtN(x.losses) + '</bdi></i>', t('tDuels')],
@@ -10428,7 +10532,20 @@ function brdFlash(box, k) {
           '<button class="tc-btn red tc-rm">🚪 ' + t('tRemove') + '</button>' +
           '<button class="tc-btn del tc-del">🗑 ' + t('tDelete') + '</button>';
         body.querySelector('.tc-who b').textContent = s.name;
-        body.querySelector('.tc-ed').addEventListener('click', () => App.tEdit({ id: s.uid || s.code, name: s.name, lvl: s.lvl, school: s.school, stars: s.stars || 0, points: s.points || 0 }, (n, l) => App.go('student', Object.assign({}, prm, { lvl: l }), true)));
+        body.querySelector('.tc-gift').addEventListener('click', () => {   // مكافأة: 1، 2، 3 ولا 5 نجوم
+          const d = document.createElement('div'); d.className = 'ui-dlg gift-pick'; App.sound.open();
+          d.lang = App.lang; d.dir = App.lang === 'ar' ? 'rtl' : 'ltr';
+          d.innerHTML = '<div class="box"><h2>🎁 ' + t('tGiftT') + '</h2><p class="ui-p"></p><div class="gift-n">' + [1, 2, 3, 5].map(n => '<button data-n="' + n + '"><img alt="" src="' + window.ASSETS.icStar + '"><b>' + n + '</b></button>').join('') + '</div><div class="ui-err"></div><div class="btns"><button class="ui-btn2 d-stay">' + t('cancel') + '</button></div></div>';
+          d.querySelector('.ui-p').textContent = t('tGiftS').replace('%', App.ui.first(s.name));
+          d.querySelector('.d-stay').onclick = () => d.remove();
+          d.querySelectorAll('.gift-n button').forEach(b => b.onclick = () => {
+            d.querySelectorAll('.gift-n button').forEach(x => { x.disabled = true; });
+            App.api.giftStars(s.uid, +b.dataset.n).then(n => { d.remove(); App.sound.ok(); s.stars = (s.stars || 0) + n; App.ui.confirm({ title: t('tGiftOk'), text: t('tGiftOkS').replace('%n', App.starsTxt(n)).replace('%s', App.ui.first(s.name)), stay: t('ok'), go: '' }); })
+              .catch(() => { d.querySelectorAll('.gift-n button').forEach(x => { x.disabled = false; }); d.querySelector('.ui-err').textContent = t('tEditErr'); });
+          });
+          document.body.appendChild(d);
+        });
+        body.querySelector('.tc-ed').addEventListener('click', () => App.tEdit({ id: s.uid || s.code, name: s.name, lvl: s.lvl, school: s.school, stars: s.stars || 0, points: s.points || 0, tk: App.duel.tickets(Object.assign({ role: 'student' }, s)) }, (n, l) => App.go('student', Object.assign({}, prm, { lvl: l }), true)));
         // طلب تصحيح من التلميذ (الاسم أو المؤسسة): الأستاذ يقبله أو يرفضه
         App.api.fixRequests().then(F => {
           const f = F.find(x => x.code === s.code); if (!f || !body.isConnected) return;
@@ -11835,6 +11952,16 @@ function brdFlash(box, k) {
 
   /* اللوحة بعد الدخول */
   /* الأكواد: كود = عدد الاستعمالات (تلميذ واحد = 1، قسم = 30…) × عدد الأيام. كتعطيه للأستاذ ولا للوالدين */
+  /* التصفير: كاع التلاميذ كيرجعو لـ 0 (الحساب والأستاذ والمستوى كيبقاو). كيطلب كتابة «تصفير» */
+  function toolsView(inn, L) {
+    const n = L.filter(u => u.role === 'student').length;
+    inn.innerHTML = '<div class="ad-tool"><h3>♻️ تصفير كل التلاميذ</h3><p class="ui-p">كيرجعو لـ 0: النجوم، النقاط، الجولات، مساري، التحديات، ألعاب الذكاء، والمتجر. كيبقاو: الحساب، الرمز، كلمة المرور، السمية، الأستاذ والمستوى. ما كيرجعش.</p>' +
+      '<p class="ad-n">عدد التلاميذ: <b dir="ltr">' + n + '</b></p><input id="rs-ok" type="text" placeholder="اكتب: تصفير"><button class="tc-btn del rs-go" disabled>♻️ صفّر الآن</button><p class="ad-msg"></p></div>';
+    const ok = inn.querySelector('#rs-ok'), go = inn.querySelector('.rs-go'), msg = inn.querySelector('.ad-msg');
+    ok.addEventListener('input', () => { go.disabled = ok.value.trim() !== 'تصفير'; });
+    go.addEventListener('click', () => { go.disabled = true; ok.disabled = true; msg.textContent = 'كنصفر… ما تسدش الصفحة';
+      App.admin.resetAll(L, k => { msg.textContent = 'كنصفر… ' + k + ' / ' + n; }).then(r => { msg.textContent = '✅ تصفرو ' + r + ' تلميذ. التيليفونات كيتبدلو ملي يحلو اللعبة.'; }).catch(e => { msg.textContent = '❌ ' + ((e && e.code) || 'خطأ') + ' — عاود'; go.disabled = false; ok.disabled = false; }); });
+  }
   function keysView(inn) {
     inn.innerHTML = '<div class="ad-keys"><div class="ad-kf"><label>الأيام<input id="ak-d" type="number" min="1" value="365" dir="ltr"></label><label>عدد التلاميذ<input id="ak-n" type="number" min="1" value="30" dir="ltr"></label>' +
       '<label class="w">ملاحظة (المدرسة، الأستاذ…)<input id="ak-c" type="text" maxlength="60"></label><button class="ui-btn ak-go">توليد كود</button></div><div class="ad-kl"><div class="ad-wait"><i></i></div></div></div>';
@@ -11846,7 +11973,7 @@ function brdFlash(box, k) {
   }
   function panel(el, body, email) {
     body.innerHTML = '<div class="ad-me"><span dir="ltr">' + esc(email) + '</span><button class="ad-out">خروج</button></div>' +
-      '<div class="tc-tabs ad-tabs"><button data-t="req">الطلبات <em></em></button><button data-t="stat">الإحصائيات</button><button data-t="teach">الأساتذة</button><button data-t="keys">الأكواد</button></div>' +
+      '<div class="tc-tabs ad-tabs"><button data-t="req">الطلبات <em></em></button><button data-t="stat">الإحصائيات</button><button data-t="teach">الأساتذة</button><button data-t="keys">الأكواد</button><button data-t="tools">أدوات</button></div>' +
       '<div class="ad-in"><div class="ad-wait"><i></i></div></div>';
     const inn = body.querySelector('.ad-in');
     let L = null;
@@ -11860,6 +11987,7 @@ function brdFlash(box, k) {
       body.querySelectorAll('.ad-tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
       const em = body.querySelector('.ad-tabs em'); em.textContent = w ? N(w) : ''; em.hidden = !w;
       if (tab === 'keys') return keysView(inn);
+      if (tab === 'tools') return toolsView(inn, L);
       inn.innerHTML = tab === 'req' ? reqView(L) : tab === 'stat' ? statView(L) : teachView(L);
       inn.querySelectorAll('.tc-kp span').forEach(x => App.ui.fit(x, 12.5, 9));
       inn.querySelectorAll('.ad-req .nm, .ad-t .nm').forEach(x => App.ui.fit2(x, 18, 14));
