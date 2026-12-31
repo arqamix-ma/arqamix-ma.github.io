@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="arqx-v" content="2.7.45">
+<meta name="arqx-v" content="2.7.46">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#fcf3ec">
 <title>Arqam-x</title>
@@ -673,6 +673,7 @@ html[dir=rtl] .hm-subs .hm-sub:not(.brain) .hm-go::after{left:7px}
 .pl-res img{width:30px;height:30px;object-fit:contain}
 .pl-res b{font:700 20px/1.1 var(--font);color:var(--ink)}
 .pl-res span{font:700 12px/1.2 var(--font);color:#5d7a82}
+.pl-tk{margin:-2px 0 8px;text-align:center;font:800 15px/1.3 var(--font);color:#1a8796}
 .pl-stars{display:flex;align-items:center;justify-content:center;gap:6px;font:700 15px/1.3 var(--font);color:#b7791f;margin-bottom:8px}
 .pl-stars img{width:24px;height:24px}
 .pl-note{font:700 14px/1.5 var(--font);color:#5d7a82;margin-bottom:10px}
@@ -2863,7 +2864,7 @@ window.App = (function () {
     payOn: { ar: 'حسابك مفعّل حتى %', fr: 'Compte activé jusqu’au %', en: 'Account active until %' },
     payGrace: { ar: 'هدية: كل الجولات مفتوحة حتى %', fr: 'Cadeau : tout est ouvert jusqu’au %', en: 'Gift: everything is open until %' },
     payOff: { ar: 'حسابك غير مفعّل (20 جولة مجانية)', fr: 'Compte non activé (20 manches gratuites)', en: 'Account not activated (20 free rounds)' },
-    tTk: { ar: 'التحديات عبر الإنترنت اليوم', fr: 'Défis en ligne aujourd’hui', en: 'Online challenges today' },
+    tTk: { ar: 'التحديات عبر الإنترنت المتبقية', fr: 'Défis en ligne restants', en: 'Online challenges left' },
     ptKids: { ar: 'تلاميذ هنا', fr: 'élèves ici', en: 'pupils here' },
     ptKid1: { ar: 'تلميذ هنا', fr: 'élève ici', en: 'pupil here' },
     tGift: { ar: 'مكافأة', fr: 'Récompense', en: 'Reward' },
@@ -3014,9 +3015,10 @@ window.App = (function () {
     lvMid: { ar: 'متوسط', fr: 'Moyen', en: 'Medium' },
     lvHard: { ar: 'صعب', fr: 'Difficile', en: 'Hard' },
     cxYourRound: { ar: 'اختر جولتك', fr: 'Choisis ta manche', en: 'Choose your round' },
-    cxTickets: { ar: 'تحديات متبقية اليوم', fr: 'défis restants aujourd’hui', en: 'challenges left today' },
-    cxNoTickets: { ar: 'انتهت تحديات اليوم. عد غدًا أو فعّل حسابك', fr: 'Plus de défis aujourd’hui. Reviens demain ou active ton compte', en: 'No more challenges today. Come back tomorrow or activate your account' },
-    cxTkWin: { ar: 'ربحت: +1 تحدٍّ اليوم', fr: 'Gagné : +1 défi aujourd’hui', en: 'You won: +1 challenge today' },
+    cxTickets: { ar: 'تحديات متبقية', fr: 'défis restants', en: 'challenges left' },
+    cxNoTickets: { ar: 'انتهت تحدياتك. أتقن جولة جديدة لتربح تحديًا', fr: 'Plus de défis. Maîtrise une nouvelle manche pour en gagner un', en: 'No challenges left. Master a new round to earn one' },
+    tkGot: { ar: 'تحدٍّ عبر الإنترنت', fr: 'défi en ligne', en: 'online challenge' },
+    cxTkWin: { ar: 'ربحت: +1 تحدٍّ', fr: 'Gagné : +1 défi', en: 'You won: +1 challenge' },
     cxUnlimited: { ar: 'مباريات بلا حدود', fr: 'Matchs illimités', en: 'Unlimited matches' },
     cxChampions: { ar: 'تحدي الأبطال', fr: 'Défi des champions', en: 'Champions challenge' },
     cxLocal: { ar: 'نفس الهاتف', fr: 'Même téléphone', en: 'Same phone' },
@@ -3466,7 +3468,7 @@ window.App = (function () {
     wlOk: { ar: 'رائع! 👍', fr: 'Super ! 👍', en: 'Great! 👍' },
   };
   App.lang = 'ar';
-  App.VERSION = '2.7.45';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
+  App.VERSION = '2.7.46';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
   App.t = function (key, lang) { const e = T[key]; return e ? (e[lang || App.lang] || e.ar) : key; };   // lang: لغة ثابتة (مادة بلغتها)
   /* لغة الواجهة التي اختارها اللاعب. App.lang قد تختلف عنها مؤقتا داخل شاشات مادة لغتها ثابتة (العربية، الفرنسية) */
   App.uiLang = 'ar';
@@ -4106,7 +4108,7 @@ window.App = (function () {
 (function () {
   const CODE_RE = /^ARQ-[A-Z0-9]{6}$/;
   /* التصفير (من الإدارة): الحساب كيبقى، والتقدم كامل كيرجع 0. rst = وقت التصفير: أي تقدم قديم فالتيليفون كيترمى */
-  const RESET = () => ({ stars: 0, points: 0, plays: 0, rounds: {}, log: [], best: 0, wins: 0, losses: 0, tkn: 2, tkd: '', bsn: 0, bsd: '', brain: {},
+  const RESET = () => ({ stars: 0, points: 0, plays: 0, rounds: {}, log: [], best: 0, wins: 0, losses: 0, tkn: 0, tkd: '', bsn: 0, bsd: '', brain: {},
     shop: { own: [], fr: '', bd: '', bg: '' }, zn2: 0, wpts: 0, wk: '', days: 0, ans: 0, appm: 0 });
   App.RESET = RESET;
   const LOCKED = ['role', 'code', 'status', 'name', 'school', 'level', 'tcode', 'mail', 'indep', 'secret', 'uid', 'fix', 'paid', 'pkey'];
@@ -4225,7 +4227,13 @@ window.App = (function () {
       if (d.gift && d.gift.at > (q.giftSeen || 0) && Date.now() - d.gift.at < 3 * 864e5) { q.giftSeen = d.gift.at; setTimeout(() => App.giftShow(d.gift.n), 800); }   // مكافأة من الأستاذ
       if (d.tkT && d.tkT > (q.tkT || 0)) { q.tkn = d.tkn; q.tkd = d.tkd; q.tkT = d.tkT; }   // الأستاذ بدل التحديات عبر الإنترنت
       if (q.role === 'teacher') q.tcode = q.code;
+      let tkFix = false;
+      if (q.role === 'student' && !d.tkm && !q.tkm) {   // مرة وحدة: كل جولة متقنة قبل هاد النسخة كتعطي تحدٍّ
+        const m = App.duel.mastered(q).m, tk = App.duel.tickets(q); q.tkm = 1; tkFix = true;
+        if (tk !== Infinity) App.duel.tkSet(q, m);
+      }
       App.api._ns = true; App.store.set('profile', q); App.api._ns = false;   // جاي من الخادم: ما نرجعوهش (بلا ما يتلاعبو جوج أجهزة بالكتابة)
+      if (tkFix) { App.api.sync(q); App.api.flush().catch(() => {}); }
       const f = App.store.get('fixRequest');
       if (f && f.status === 'pending' && (!d.fix || d.fix.status !== 'pending')) {
         App.store.set('fixRequest', null);
@@ -4557,9 +4565,12 @@ window.App = (function () {
       const p = App.store.get('profile') || {};
       p.rounds = p.rounds || {};
       const key = sub + '.' + sk + '.' + n, old = p.rounds[key], M = App.data.MASTERY;
-      let stars = 0; const why = [];
+      let stars = 0, gotTk = 0; const why = [];
       if (acc >= M) {
-        if (!old || old.acc < M) { stars += 1; why.push('firstMastery'); }
+        if (!old || old.acc < M) {
+          stars += 1; why.push('firstMastery');
+          const tk = App.duel.tickets(p); if (tk !== Infinity) { App.duel.tkSet(p, tk + 1); gotTk = 1; }   // تحدٍّ عبر الإنترنت على هاد الجولة (مرة وحدة)
+        }
         else if (old.time && time < old.time) {
           const d = old.time - time; stars += d > 10 ? 3 : d > 5 ? 2 : 1; why.push('faster');
         }
@@ -4588,7 +4599,7 @@ window.App = (function () {
       App.store.set('profile', p);
       App.wallet.add('r', evSt, evPt, 1);   // النجوم والنقاط والجولة: عملية وحدة برقم خاص
       App.rank.push();
-      return { stars, why };
+      return { stars, why, tk: gotTk };
     }
   };
 })();
@@ -5760,7 +5771,8 @@ function brdFlash(box, k) {
     tickets(p) {
       p = p || App.duel.prof();
       if (App.duel.isTeacher(p) || App.pay.on(p)) return Infinity;
-      return p.tkd === App.tstats.dayKey(new Date()) ? Math.max(0, p.tkn || 0) : Math.max(App.duel.TK_DAY, p.tkn || 0);   // نهار جديد: أقل من 2 كيولي 2 (اللي عطاه الأستاذ كيبقى)
+      if (!App.pay.ENABLED) return Math.max(0, p.tkn || 0);   // دابا: التحديات كيتربحو غير بالإتقان (جولة متقنة = تحدٍّ) وبالفوز
+      return p.tkd === App.tstats.dayKey(new Date()) ? Math.max(0, p.tkn || 0) : Math.max(App.duel.TK_DAY, p.tkn || 0);   // مع التفعيل: اللي ما فعلش عندو 2 فالنهار   // نهار جديد: أقل من 2 كيولي 2 (اللي عطاه الأستاذ كيبقى)
     },
     tkSet(p, n) { p.tkd = App.tstats.dayKey(new Date()); p.tkn = Math.max(0, Math.min(999, n)); },
     useTicket() {
@@ -6099,8 +6111,7 @@ function brdFlash(box, k) {
       if (rank === 1) stars = others.filter(o => (o.st || 0) > 0).length;
       else if (!(n === 4 && rank === 2) && (p.stars || 0) > 0) stars = -1;
       // الرصيد: الأول كترجع ليه المباراة وكتزاد وحدة (+1، حتى 5). الباقين: المباراة اللي تنقصات فالبداية مشات
-      const left = App.duel.tickets(p), tk = rank === 1 && left !== Infinity && left < App.duel.TK_MAX ? 1 : 0;
-      if (rank === 1 && left !== Infinity) { let k = left + 1; if (k < App.duel.TK_MAX) k++; App.duel.tkSet(p, k); }   // كترجع المباراة، وكتزاد وحدة غير إلا كان أقل من 5
+      const tk = 0;   // الفوز ما كيعطيش تحديات: التحديات كيتربحو غير بإتقان جولات جديدة، وكل مباراة كتنقص وحدة
       if (rank <= Math.floor(n / 2)) p.wins = (p.wins || 0) + 1; else if (rank > Math.ceil(n / 2)) p.losses = (p.losses || 0) + 1;
       App.store.set('profile', p);
       App.wallet.add('d', stars);   // نتيجة التحدي
@@ -8546,6 +8557,7 @@ function brdFlash(box, k) {
         '<div><img alt="" src="' + A.icTrophy + '"><b dir="ltr">+' + st.pts + '</b><span>' + t('points') + '</span></div>' +
       '</div>' +
       (r.stars ? '<p class="pl-stars"><img alt="" src="' + A.icStar + '"> <b dir="ltr">+' + r.stars + '</b> ' + r.why.map(w => t(w)).join(' · ') + '</p>' : '') +
+      (r.tk ? '<p class="pl-tk">🎮 <b dir="ltr">+1</b> ' + t('tkGot') + '</p>' : '') +
       (!m ? '<p class="pl-note">' + t('needMastery') + '</p>' : '') +
       '<div class="pl-btns">' +
         (next ? '<button class="ui-btn pl-next">' + t('nextRound') + '</button>' : '') +
