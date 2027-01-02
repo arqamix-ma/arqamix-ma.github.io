@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="arqx-v" content="2.7.50">
+<meta name="arqx-v" content="2.7.52">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#fcf3ec">
 <title>Arqam-x</title>
@@ -3509,7 +3509,7 @@ window.App = (function () {
     wlOk: { ar: 'رائع! 👍', fr: 'Super ! 👍', en: 'Great! 👍' },
   };
   App.lang = 'ar';
-  App.VERSION = '2.7.50';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
+  App.VERSION = '2.7.52';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
   App.t = function (key, lang) { const e = T[key]; return e ? (e[lang || App.lang] || e.ar) : key; };   // lang: لغة ثابتة (مادة بلغتها)
   /* لغة الواجهة التي اختارها اللاعب. App.lang قد تختلف عنها مؤقتا داخل شاشات مادة لغتها ثابتة (العربية، الفرنسية) */
   App.uiLang = 'ar';
@@ -4303,7 +4303,7 @@ window.App = (function () {
     /* الأستاذ كيعطي نجوم مكافأة (1–5). كتزاد بـ increment (ما كتمسحش اللي ربح التلميذ فنفس اللحظة)، وgift كيوري للتلميذ احتفال */
     async giftStars(uid, n) {
       const { db } = await App.fire.ready(), inc = window.firebase.firestore.FieldValue.increment;
-      n = Math.max(1, Math.min(20, Math.round(n)));
+      n = Math.max(1, Math.min(10, Math.round(n)));
       await users(db).doc(uid).set({ stars: inc(n), gift: { n, at: Date.now() }, sv: Date.now() }, { merge: true });
       return n;
     },
@@ -6251,6 +6251,33 @@ function brdFlash(box, k) {
     const r = S.room; if (!r || (r.start && r.start.live) || present(r).length > 1) return 'busy';
     return 'room';
   }
+  /* الحماية: أي حاجة كتجي من تيليفون لاعب آخر (الغرفة، الدعوات، الحاضرين) كنتأكدو منها قبل ما تبان:
+     اللون لون بصح، المعرفات حروف وأرقام فقط، الأرقام أرقام، والسمية نص قصير (وكتتنقى من بعد ملي كتبان) */
+  const SF = {
+    s: (v, n) => String(v == null ? '' : v).slice(0, n || 40),
+    c: v => /^#[0-9a-fA-F]{3,8}$/.test(String(v || '')) ? v : '#1FA3B3',
+    id: v => { v = String(v == null ? '' : v); return /^[\w.\-:]{0,80}$/.test(v) ? v : ''; },
+    n: v => (typeof v === 'number' && isFinite(v)) ? v : (isFinite(+v) && v !== '' && v != null && typeof v !== 'object' ? +v : 0)
+  };
+  function cleanP(o) {
+    if (!o || typeof o !== 'object') return {};
+    const q = Object.assign({}, o);
+    ['n'].forEach(k => { if (k in q) q[k] = SF.s(q[k], 40); });
+    if ('c' in q) q.c = SF.c(q.c);
+    ['av', 'g', 'pick', 'bot', 'uid', 'code', 'tcode', 'role'].forEach(k => { if (k in q) q[k] = SF.id(q[k]); });
+    ['pw', 'st', 'pts', 'done', 'ok', 'bad', 'lvl', 'w', 'at', 'rv', 'ch', 'size'].forEach(k => { if (k in q && typeof q[k] !== 'boolean') q[k] = SF.n(q[k]); });
+    if (q.ev && typeof q.ev === 'object') { const E = {}; Object.keys(q.ev).forEach(k => { const v = q.ev[k]; if (!SF.id(k)) return; E[k] = typeof v === 'number' || typeof v === 'boolean' ? v : typeof v === 'string' ? SF.id(v) : null; }); q.ev = E; }   // ملصق/قوة: كل قيمة معرف ولا رقم
+    return q;
+  }
+  function cleanRoom(r) {
+    if (!r || typeof r !== 'object') return r;
+    const q = Object.assign({}, r);
+    if ('size' in q) q.size = Math.max(2, Math.min(4, SF.n(q.size) || 2));
+    if (Array.isArray(q.uids)) q.uids = q.uids.map(SF.id).filter(Boolean);
+    if (q.p && typeof q.p === 'object') { const P = {}; Object.keys(q.p).forEach(u => { if (SF.id(u)) P[u] = cleanP(q.p[u]); }); q.p = P; }
+    return q;
+  }
+  App.net_clean = { cleanP, cleanRoom };
   function onRoomData(room) {
     const prev = S.room; S.room = room;
     if (S.beatNow && S.lastSt !== myState()) S.beatNow();   // تبدلات الحالة كتوصل للآخرين ديريكت، ماشي حتى البيت الجاي
@@ -6278,7 +6305,7 @@ function brdFlash(box, k) {
     return fb().then(({ db }) => { S.got = false; S.unRoom = db.collection(ROOMS).doc(code).onSnapshot(d => {
       /* الغرفة اللي يالاه تصاوبات: الصورة الأولى من التيليفون قد تجي فارغة قبل ما يوصل الحفظ. ما نقولوش «تعذّر» حتى يبان الحفظ فشل */
       if (d.exists) S.got = true; else if (!S.got && !S.err) return;
-      onRoomData(d.exists ? d.data() : null);
+      onRoomData(d.exists ? cleanRoom(d.data()) : null);
     }, e => { S.err = (e && e.code) || 'err'; console.warn('ax room read', e); onRoomData(null); }); });
   }
   /* بطاقة Arqamox: موضوع عشوائي من المواضيع اللي مفتوحة عند صاحب الغرفة */
@@ -6320,7 +6347,7 @@ function brdFlash(box, k) {
       S.unInv = db.collection(INV).where('to', '==', uid).onSnapshot(q => q.docChanges().forEach(c => {
         const d = c.doc.data();
         if (c.type !== 'removed' && d.st === 'pending' && Date.now() - d.at < INV_TTL && !S.seen[c.doc.id]) {
-          S.seen[c.doc.id] = 1; if (App.net.onInvite) App.net.onInvite(Object.assign({ id: c.doc.id }, d));
+          S.seen[c.doc.id] = 1; if (App.net.onInvite) App.net.onInvite(Object.assign({ id: c.doc.id }, d, { from: cleanP(d.from), size: Math.max(2, Math.min(4, SF.n(d.size) || 2)) }));
         }
       }), () => {});
     },
@@ -6338,8 +6365,8 @@ function brdFlash(box, k) {
           const nat = B.filter(o => ok(o) && !seen.has(o.uid) && o.tcode !== me.tcode).sort((x, y) => y.at - x.at).slice(0, 20).map(o => Object.assign({ nat: 1 }, o));
           cb(mine.concat(nat));
         };
-        un = [db.collection(PRES).where('tcode', '==', me.tcode || '-').onSnapshot(q => { A = q.docs.map(d => d.data()); out(); }, () => cb([]))];
-        if (me.ch) un.push(db.collection(PRES).where('ch', '==', 1).limit(80).onSnapshot(q => { B = q.docs.map(d => d.data()); out(); }, () => {}));
+        un = [db.collection(PRES).where('tcode', '==', me.tcode || '-').onSnapshot(q => { A = q.docs.map(d => cleanP(d.data())); out(); }, () => cb([]))];
+        if (me.ch) un.push(db.collection(PRES).where('ch', '==', 1).limit(80).onSnapshot(q => { B = q.docs.map(d => cleanP(d.data())); out(); }, () => {}));
       }).catch(() => cb(null));
       return () => { alive = false; if (un) un.forEach(f => f()); };
     },
@@ -6547,6 +6574,10 @@ function brdFlash(box, k) {
         docs = snap.docs.map(d => Object.assign(d.data(), { uid: d.id }));
         if (!t) docs = docs.filter(x => x.lvl === (p.level || 0));
       }
+      // الحماية: السطور كيكتبهم التلاميذ: الأرقام أرقام، والمعرفات حروف وأرقام، والسمية نص قصير (كتتنقى ملي كتبان)
+      const N = v => (typeof v === 'number' && isFinite(v)) ? v : 0, I = v => /^[\w.\-:]{0,80}$/.test(String(v == null ? '' : v)) ? String(v == null ? '' : v) : '';
+      docs = docs.map(x => Object.assign({}, x, { n: String(x.n == null ? '' : x.n).slice(0, 30), av: I(x.av), fr: I(x.fr), bg: I(x.bg), tcode: I(x.tcode), wk: I(x.wk),
+        pts: N(x.pts), wpts: N(x.wpts), st: N(x.st), lvl: N(x.lvl), zn: typeof x.zn === 'number' && x.zn >= 0 && x.zn < 10 ? Math.floor(x.zn) : null }));
       docs.forEach(x => { if (x.wk !== w) x.wpts = 0; });   // نقاط سيمانة فاتت ما كتحسبش
       const me = t ? null : row(uid);
       docs = docs.filter(x => x[k] > 0 && (!me || x.uid !== me.uid));
@@ -7674,7 +7705,7 @@ function brdFlash(box, k) {
             '<button class="hm-av' + (App.shop.fr(App.shop.get(p).fr) ? ' has-fr' : '') + '" aria-label="avatar"><img alt="" src="' + App.avSrc(App.data.av(p.avatar, p.gender)) + '">' + App.shop.fr(App.shop.get(p).fr) + '</button>' +
           '</div>' +
           '<div class="hm-stats">' +
-            stat(A.icStar, t('stars'), short(p.stars || 0), tch ? '' : 'shop') +   // النجوم كيحلو المتجر
+            stat(A.icStar, t('stars'), short(p.stars || 0), 'shop') +   // النجوم كيحلو المتجر (حتى للأستاذ: كلشي ديالو)
             stat(A.icTrophy, t('points'), short(p.points || 0), 'pts') +
             stat(A['rank_' + App.rules.rankFace(pw)], t('power'), App.ui.pct(pw)) +
             (tch ? stat(A.icMastered, t('progress'), App.ui.pct(p.progress || 0)) : stat(A['zb' + (App.path.zone(p) + 1)], t('ptTitle'), App.path.name(App.path.zone(p), true), 'path')) +   // مساري: المكان اللي وصل ليه
@@ -9198,7 +9229,8 @@ function brdFlash(box, k) {
     const sq = k => r => r.sp ? r.sp[k] : '–', nb = 'nb';
     const rows = [['rsPts', r => r.pts], ['rsOk', r => r.ok], ['rsBad', r => r.bad, 1], ['rsTime', r => r.time, 1, r => fmt(r.time)], ['rsSpeed', sp, 1, r => spd(r)],
       ['rsHow', null], ['rsP4', sq(0), nb], ['rsP3', sq(1), nb], ['rsP2', sq(2), nb], ['rsP1', sq(3), nb], ['rsCb', r => r.cb != null ? r.cb : '–', nb], ['rsPb', r => r.bad, nb]];
-    const ans = (v, html) => html && /^(<img class="mf"|\d[\d ]*<sup>[23]<\/sup>$)/.test(v) ? v : esc(v);
+    const okA = new Set(Q.filter(o => o.html).map(o => o.a));   // الأجوبة اللي فيها صور/أسس: غير اللي كاينين فبنك الأسئلة ديالنا (ماشي اللي جا من تيليفون آخر)
+    const ans = (v, html) => html && okA.has(v) ? v : esc(v);
     const qtx = o => o.img ? '<img alt="" src="' + o.img + '">' : o.html ? o.q : esc(o.q);
     const errs = k => {
       const E = ((PL[k].r || {}).errs || []).filter(e => byId[e.id] || e.q != null);   // الجولات الخاصة: الغلطة فيها السؤال والجواب الصحيح
@@ -10637,20 +10669,17 @@ function brdFlash(box, k) {
         body.querySelector('.tc-gift').addEventListener('click', () => {   // مكافأة: 1، 2، 3 ولا 5 نجوم
           const d = document.createElement('div'); d.className = 'ui-dlg gift-pick'; App.sound.open();
           d.lang = App.lang; d.dir = App.lang === 'ar' ? 'rtl' : 'ltr';
-          const GMAX = 20; let gn = 1;
+          const GMAX = 10; let gn = 1;   // المكافأة: من 1 حتى 10
           d.innerHTML = '<div class="box"><h2>🎁 ' + t('tGiftT') + '</h2><p class="ui-p"></p>' +
             '<div class="gift-ct" dir="ltr"><button class="g-m" aria-label="-">−</button><span class="g-v"><img alt="" src="' + window.ASSETS.icStar + '"><b dir="ltr">1</b></span><button class="g-p" aria-label="+">+</button></div>' +
-            '<div class="gift-q">' + [1, 2, 3, 5, 10].map(n => '<button data-n="' + n + '" dir="ltr">' + n + '</button>').join('') + '</div>' +
             '<div class="ui-err"></div><div class="btns"><button class="ui-btn g-go"></button><button class="ui-btn2 d-stay">' + t('cancel') + '</button></div></div>';
           d.querySelector('.ui-p').textContent = t('tGiftS').replace('%', App.ui.first(s.name));
           const show = () => {
             d.querySelector('.g-v b').textContent = gn; d.querySelector('.g-m').disabled = gn <= 1; d.querySelector('.g-p').disabled = gn >= GMAX;
-            d.querySelectorAll('.gift-q button').forEach(b => b.classList.toggle('on', +b.dataset.n === gn));
             d.querySelector('.g-go').textContent = '🎁 ' + t('tGiftGo').replace('%', App.starsTxt(gn));
           };
           const setN = n => { gn = Math.max(1, Math.min(GMAX, n)); App.sound.tap && App.sound.tap(); show(); };
           d.querySelector('.g-m').onclick = () => setN(gn - 1); d.querySelector('.g-p').onclick = () => setN(gn + 1);
-          d.querySelectorAll('.gift-q button').forEach(b => b.onclick = () => setN(+b.dataset.n));
           d.querySelector('.d-stay').onclick = () => d.remove();
           d.querySelector('.g-go').onclick = () => {
             const all = d.querySelectorAll('button'); all.forEach(x => { x.disabled = true; });
@@ -11750,7 +11779,9 @@ function brdFlash(box, k) {
     };
     const KINDS = ['fr', 'bd', 'sk', 'bg'], TAB = { fr: 1, bd: 2, sk: 3, bg: 4 };
     const prof = () => App.store.get('profile') || {};
-    const get = p => { const s = (p || prof()).shop || {}; return { own: Array.isArray(s.own) ? s.own.slice() : [], fr: s.fr || '', bd: s.bd || '', bg: s.bg || '' }; };
+    const ALL = () => KINDS.reduce((a, k) => a.concat(IT[k].map(x => x[0])), []);
+    const get = p => { p = p || prof(); const s = p.shop || {};   // الأستاذ: المتجر كامل ديالو بلا ما يشري
+      return { own: p.role === 'teacher' ? ALL() : Array.isArray(s.own) ? s.own.slice() : [], fr: s.fr || '', bd: s.bd || '', bg: s.bg || '' }; };
     const kindOf = id => KINDS.find(k => IT[k].some(x => x[0] === id));
     const priceOf = id => { const k = kindOf(id); return k ? IT[k].find(x => x[0] === id)[1] : 0; };
     const ok = (k, id) => !!id && IT[k].some(x => x[0] === id);
