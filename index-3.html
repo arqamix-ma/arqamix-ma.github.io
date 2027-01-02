@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="arqx-v" content="2.7.49">
+<meta name="arqx-v" content="2.7.50">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#fcf3ec">
 <title>Arqam-x</title>
@@ -3509,7 +3509,7 @@ window.App = (function () {
     wlOk: { ar: 'رائع! 👍', fr: 'Super ! 👍', en: 'Great! 👍' },
   };
   App.lang = 'ar';
-  App.VERSION = '2.7.49';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
+  App.VERSION = '2.7.50';   // كتبدل مع كل نسخة كترفع، وكتبان فالإعدادات ← حول اللعبة
   App.t = function (key, lang) { const e = T[key]; return e ? (e[lang || App.lang] || e.ar) : key; };   // lang: لغة ثابتة (مادة بلغتها)
   /* لغة الواجهة التي اختارها اللاعب. App.lang قد تختلف عنها مؤقتا داخل شاشات مادة لغتها ثابتة (العربية، الفرنسية) */
   App.uiLang = 'ar';
@@ -3528,7 +3528,7 @@ window.App = (function () {
   App.rules = {
     /* القوة = نقط المرتبة ÷ (المباريات + 5) × 100. نقط المرتبة فكل ماتش: الأول 1، الأخير 0، واللي بيناتهم بالحساب
        (الثاني من 4 = 0.67، الثالث من 4 = 0.33، الثاني من 3 = 0.5). هكا اللي جا الثاني ماشي بحال اللي جا الأخير */
-    power(x) { x = x || {}; const pp = x.pp != null ? +x.pp : (x.wins || 0), n = Math.max(x.om || 0, (x.wins || 0) + (x.losses || 0)); return Math.round(Math.max(0, pp) / (n + 5) * 100); },
+    power(x) { x = x || {}; const pp = x.pp != null ? +x.pp : (x.wins || 0), n = Math.max(x.om || 0, (x.wins || 0) + (x.losses || 0)); return Math.round(Math.max(0, Math.min(pp, n)) / (n + 5) * 100); },
     /* وجه الرتبة حسب القوة: <30 أخضر · 30–49 أصفر · 50–70 برتقالي · 71–89 أحمر · 90+ أسطورة */
     rankFace(p) { return p >= 90 ? 'legend' : p >= 71 ? 'red' : p >= 50 ? 'orange' : p >= 30 ? 'yellow' : 'green'; }
   };
@@ -4153,6 +4153,7 @@ window.App = (function () {
   const RESET = () => ({ stars: 0, points: 0, plays: 0, rounds: {}, log: [], best: 0, wins: 0, losses: 0, om: 0, pp: 0, tkb: 0, tkn: 0, tkd: '', bsn: 0, bsd: '', brain: {},
     shop: { own: [], fr: '', bd: '', bg: '' }, zn2: 0, wpts: 0, wk: '', days: 0, ans: 0, appm: 0 });
   App.RESET = RESET;
+  const TK_CUT = Date.UTC(2027, 0, 2, 1, 20);   // وقت النسخة 2.7.49: تبديلات الأستاذ للرصيد من بعدو كتبقى
   const LOCKED = ['role', 'code', 'status', 'name', 'school', 'level', 'tcode', 'mail', 'indep', 'secret', 'uid', 'fix', 'paid', 'pkey'];
   const users = db => db.collection('ax_users'), codes = db => db.collection('ax_codes');
   let mailCode = null, cache = null;
@@ -4271,10 +4272,10 @@ window.App = (function () {
       if (d.tkT && d.tkT > (q.tkT || 0)) { q.tkn = d.tkn; q.tkd = d.tkd; q.tkb = d.tkb || 0; q.tkT = d.tkT; }   // الأستاذ بدل التحديات عبر الإنترنت
       if (q.role === 'teacher') q.tcode = q.code;
       let tkFix = false;
-      if (q.role === 'student' && !d.tkm2 && !q.tkm2) {   // مرة وحدة: الرصيد ديال دابا كيبقى هو هو، والمعادلة كتبدا من هنا
-        const old = App.pay.ENABLED ? 0 : Math.max(0, q.tkn || 0);
+      if (q.role === 'student' && !d.tkm3 && !q.tkm3) {   // مرة وحدة: الرصيد = الجولات المتقنة − المباريات (الرصيد القديم كان يقدر يكون غالط، ما كنخليوهش)
         q.om = Math.max(q.om || 0, (q.wins || 0) + (q.losses || 0)); App.duel.wl(q);
-        q.tkb = old - (App.duel.mastered(q).m - q.om); q.tkm2 = 1; q.tkm = 1; tkFix = true;
+        q.tkb = (d.tkT || 0) > TK_CUT ? (d.tkb || 0) : 0;   // غير اللي زادو الأستاذ من بعد 2.7.49 كيبقى
+        q.tkm3 = q.tkm2 = q.tkm = 1; tkFix = true;
       }
       App.api._ns = true; App.store.set('profile', q); App.api._ns = false;   // جاي من الخادم: ما نرجعوهش (بلا ما يتلاعبو جوج أجهزة بالكتابة)
       if (tkFix) { App.api.sync(q); App.api.flush().catch(() => {}); }
